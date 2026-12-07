@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bInv" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </radialGradient>
+    <filter id="bInvSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#E65100" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#bInvSh)">
+    <polygon points="22,34 16,56 26,50 32,56 30,34" fill="#E65100"/>
+    <polygon points="42,34 48,56 38,50 32,56 34,34" fill="#BF360C"/>
+    <circle cx="32" cy="28" r="20" fill="url(#bInv)" stroke="#D84315" stroke-width="2"/>
+    <circle cx="32" cy="28" r="16" fill="none" stroke="#FFE082" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <!-- Gear & Lightbulb -->
+    <circle cx="32" cy="28" r="8" fill="#FFF" stroke="#FF9800" stroke-width="1.5"/>
+    <path d="M32 24 v8 M28 28 h8" stroke="#FF9800" stroke-width="2"/>
+  </g>
+</svg>

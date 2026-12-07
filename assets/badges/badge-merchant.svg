@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bMerch" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </radialGradient>
+    <filter id="bMerchSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#E65100" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#bMerchSh)">
+    <!-- Ribbon -->
+    <polygon points="22,34 16,56 26,50 32,56 30,34" fill="#0288D1"/>
+    <polygon points="42,34 48,56 38,50 32,56 34,34" fill="#0277BD"/>
+    <!-- Medallion -->
+    <circle cx="32" cy="28" r="20" fill="url(#bMerch)" stroke="#FF6F00" stroke-width="2"/>
+    <circle cx="32" cy="28" r="16" fill="none" stroke="#FFE082" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <!-- Balance Scale Symbol -->
+    <path d="M32 18 v18 M24 22 h16 M24 22 l-3 8 h6 z M40 22 l-3 8 h6 z" fill="#E65100" stroke="#E65100" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+</svg>

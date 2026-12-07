@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM5_5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </linearGradient>
+    <filter id="locShM5_5" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM5_5)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80DEEA" opacity="0.4"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM5_1)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#263238"/>
+
+    <!-- Monumental Metropolis Plaza Circle with Compass Star -->
+    <ellipse cx="100" cy="98" rx="46" ry="15" fill="#37474F" stroke="#00BCD4" stroke-width="1.2"/>
+    <ellipse cx="100" cy="98" rx="28" ry="9" fill="#263238"/>
+
+    <!-- Four Projection Obelisks with Golden Light Beams -->
+    <polygon points="98,90 102,90 100,56" fill="#FFD54F"/>
+    <line x1="100" y1="56" x2="100" y2="40" stroke="#FFF" stroke-width="2"/>
+    <circle cx="100" cy="38" r="4" fill="#00E5FF"/>
+
+    <polygon points="70,94 74,94 72,68" fill="#FFD54F"/>
+    <polygon points="126,94 130,94 128,68" fill="#FFD54F"/>
+
+    <!-- Kinetic Rings Floating over Plaza Center -->
+    <ellipse cx="100" cy="46" rx="18" ry="6" fill="none" stroke="#00BCD4" stroke-width="1.5" transform="rotate(-15 100 46)"/>
+    <ellipse cx="100" cy="46" rx="18" ry="6" fill="none" stroke="#FFD54F" stroke-width="1.5" transform="rotate(15 100 46)"/>
+    <circle cx="100" cy="46" r="4" fill="#FFF"/>
+
+    <!-- Ambient Digital Neon Path -->
+    <path d="M54 104 Q100 112 146 104" stroke="#00E5FF" stroke-width="2" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="lightBeam" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="60%" stop-color="#FFEE58"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </radialGradient>
+    <filter id="lightSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#01579B" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#lightSh)">
+    <!-- Rocky Base -->
+    <ellipse cx="40" cy="74" rx="20" ry="5" fill="#78909C"/>
+    <!-- Lighthouse Tower Body -->
+    <polygon points="30,74 50,74 46,26 34,26" fill="#FFFFFF" stroke="#CFD8DC" stroke-width="1"/>
+    <!-- Red Spiral Bands -->
+    <polygon points="32,60 48,60 46,46 34,46" fill="#E53935"/>
+    <!-- Lantern Room -->
+    <rect x="34" y="18" width="12" height="8" fill="url(#lightBeam)" stroke="#455A64" stroke-width="1"/>
+    <!-- Gallery Railing -->
+    <line x1="30" y1="26" x2="50" y2="26" stroke="#263238" stroke-width="1.5"/>
+    <!-- Roof Dome -->
+    <polygon points="32,18 48,18 40,8" fill="#E53935"/>
+    <circle cx="40" cy="7" r="1.5" fill="#FFC107"/>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.3s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="pengDark" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="60%" stop-color="#263238"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </radialGradient>
+    <radialGradient id="pengWhite" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </radialGradient>
+    <linearGradient id="pengScarf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00BCD4"/>
+      <stop offset="50%" stop-color="#0288D1"/>
+      <stop offset="100%" stop-color="#01579B"/>
+    </linearGradient>
+    <filter id="pengShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#102027" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#pengShadow)">
+    <!-- Ice Floe Base -->
+    <ellipse cx="60" cy="104" rx="44" ry="10" fill="#E0F7FA" stroke="#B2EBF2" stroke-width="1.5"/>
+
+    <!-- Penguin Flippers -->
+    <ellipse cx="28" cy="74" rx="8" ry="18" fill="url(#pengDark)" transform="rotate(25 28 74)"/>
+    <ellipse cx="92" cy="74" rx="8" ry="18" fill="url(#pengDark)" transform="rotate(-25 92 74)"/>
+
+    <!-- Orange Webbed Feet -->
+    <ellipse cx="48" cy="100" rx="9" ry="5" fill="#FF9800"/>
+    <ellipse cx="72" cy="100" rx="9" ry="5" fill="#FF9800"/>
+
+    <!-- Body -->
+    <ellipse cx="60" cy="72" rx="30" ry="28" fill="url(#pengDark)"/>
+    <!-- White Belly -->
+    <ellipse cx="60" cy="76" rx="20" ry="22" fill="url(#pengWhite)"/>
+
+    <!-- Head -->
+    <circle cx="60" cy="42" r="22" fill="url(#pengDark)"/>
+    <!-- White Face Mask -->
+    <ellipse cx="50" cy="42" rx="8" ry="10" fill="url(#pengWhite)"/>
+    <ellipse cx="70" cy="42" rx="8" ry="10" fill="url(#pengWhite)"/>
+
+    <!-- Cute Eyes -->
+    <g class="eye-blink">
+      <circle cx="51" cy="42" r="3.5" fill="#0D1B2A"/>
+      <circle cx="69" cy="42" r="3.5" fill="#0D1B2A"/>
+      <circle cx="50" cy="40.5" r="1.3" fill="#FFFFFF"/>
+      <circle cx="68" cy="40.5" r="1.3" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Beak -->
+    <polygon points="56,46 64,46 60,54" fill="#FFA000"/>
+
+    <!-- Cheerful Earmuffs -->
+    <path d="M38 40 C38 18 82 18 82 40" stroke="#FFD54F" stroke-width="3" fill="none"/>
+    <circle cx="38" cy="40" r="7" fill="#FFCA28" stroke="#FFA000" stroke-width="1.5"/>
+    <circle cx="82" cy="40" r="7" fill="#FFCA28" stroke="#FFA000" stroke-width="1.5"/>
+
+    <!-- Cozy Warm Scarf with Gold Pin -->
+    <path d="M40 56 Q60 62 80 56 Q78 64 60 66 Q42 64 40 56 Z" fill="url(#pengScarf)"/>
+    <path d="M68 62 L74 84 L64 84 L62 64 Z" fill="url(#pengScarf)"/>
+    <circle cx="60" cy="61" r="3.5" fill="#FFD700" stroke="#FF9800" stroke-width="0.8"/>
+  </g>
+</svg>

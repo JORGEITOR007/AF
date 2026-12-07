@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bTitan" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E040FB"/>
+      <stop offset="50%" stop-color="#7C4DFF"/>
+      <stop offset="100%" stop-color="#311B92"/>
+    </radialGradient>
+    <filter id="bTitanSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#311B92" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#bTitanSh)">
+    <polygon points="22,34 16,56 26,50 32,56 30,34" fill="#FFD54F"/>
+    <polygon points="42,34 48,56 38,50 32,56 34,34" fill="#FFA000"/>
+    <circle cx="32" cy="28" r="20" fill="url(#bTitan)" stroke="#FFD54F" stroke-width="2"/>
+    <circle cx="32" cy="28" r="16" fill="none" stroke="#E1BEE7" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <!-- Grand Crown of Mastery -->
+    <path d="M22 34 L25 24 L32 29 L39 24 L42 34 Z" fill="#FFD54F" stroke="#FFA000" stroke-width="1.2"/>
+    <circle cx="25" cy="23" r="1.5" fill="#FFF"/>
+    <circle cx="32" cy="28" r="1.5" fill="#FFF"/>
+    <circle cx="39" cy="23" r="1.5" fill="#FFF"/>
+  </g>
+</svg>

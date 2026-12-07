@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .yuzu-bob { transform-box: fill-box; transform-origin: center; animation: afYuzuBob 3.2s ease-in-out infinite; }
+      @keyframes afYuzuBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    </style>
+    <radialGradient id="capiFur" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#BCAAA4"/>
+      <stop offset="60%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </radialGradient>
+    <radialGradient id="capiSnout" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="100%" stop-color="#A1887F"/>
+    </radialGradient>
+    <radialGradient id="orangeFruit" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+    <filter id="capiShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#4E342E" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#capiShadow)">
+    <!-- Small Round Ears -->
+    <circle cx="34" cy="36" r="6" fill="#5D4037"/>
+    <circle cx="34" cy="36" r="3.5" fill="#8D6E63"/>
+    <circle cx="86" cy="36" r="6" fill="#5D4037"/>
+    <circle cx="86" cy="36" r="3.5" fill="#8D6E63"/>
+
+    <!-- Calm Capybara Body -->
+    <ellipse cx="60" cy="78" rx="38" ry="30" fill="url(#capiFur)"/>
+
+    <!-- Paws resting peacefully -->
+    <ellipse cx="42" cy="98" rx="8" ry="6" fill="#5D4037"/>
+    <ellipse cx="78" cy="98" rx="8" ry="6" fill="#5D4037"/>
+
+    <!-- Characteristic Boxy Capybara Head -->
+    <rect x="36" y="32" width="48" height="42" rx="16" fill="url(#capiFur)"/>
+    <!-- Muzzle / Snout -->
+    <rect x="42" y="52" width="36" height="26" rx="12" fill="url(#capiSnout)"/>
+
+    <!-- Calm, Chill Half-Closed Eyes -->
+    <path d="M44 48 Q50 44 56 48" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <path d="M64 48 Q70 44 76 48" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Nostrils -->
+    <ellipse cx="54" cy="62" rx="2.5" ry="3" fill="#3E2723"/>
+    <ellipse cx="66" cy="62" rx="2.5" ry="3" fill="#3E2723"/>
+
+    <!-- Gentle Zen Mouth -->
+    <path d="M54 70 Q60 74 66 70" stroke="#4E342E" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Citrus / Yuzu fruit on head (traditional peaceful capybara) -->
+    <g transform="translate(60, 24)">
+      <g class="yuzu-bob">
+        <circle cx="0" cy="0" r="10" fill="url(#orangeFruit)" stroke="#E65100" stroke-width="1.2"/>
+        <!-- Green Leaf -->
+        <path d="M0 -8 Q6 -14 10 -10 Q8 -6 0 -8" fill="#4CAF50"/>
+        <!-- Little Golden Coin Medallion on Orange -->
+        <circle cx="0" cy="0" r="4.5" fill="#FFF9C4" stroke="#FFA000" stroke-width="0.8"/>
+        <text x="0" y="2.5" font-family="Arial" font-size="5" font-weight="bold" fill="#E65100" text-anchor="middle">$</text>
+      </g>
+    </g>
+  </g>
+</svg>

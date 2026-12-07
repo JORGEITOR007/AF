@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF176"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="islCliff6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <filter id="islShadow6" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#F57F17" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow6)">
+    <!-- Base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="#81D4FA" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="58" ry="11" fill="#E1F5FE" opacity="0.6"/>
+
+    <!-- Rock Cliff -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff6)"/>
+
+    <!-- Island Sand / Market Floor -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass6)"/>
+
+    <!-- Wooden Harbor Pier extending to the water -->
+    <rect x="88" y="100" width="24" height="24" rx="2" fill="#8D6E63" stroke="#4E342E" stroke-width="1.5"/>
+    <line x1="94" y1="102" x2="94" y2="124" stroke="#4E342E" stroke-width="1.5"/>
+    <line x1="106" y1="102" x2="106" y2="124" stroke="#4E342E" stroke-width="1.5"/>
+
+    <!-- Market Stall A (Red & White Striped Awning - Quality vs Price) -->
+    <rect x="42" y="66" width="32" height="20" fill="#FFE0B2" stroke="#5D4037" stroke-width="1.5"/>
+    <!-- Awning A -->
+    <path d="M38 66 L44 52 L78 52 L78 66 Z" fill="#D32F2F"/>
+    <polygon points="46,66 54,66 54,52 46,52" fill="#FFFFFF"/>
+    <polygon points="62,66 70,66 70,52 62,52" fill="#FFFFFF"/>
+    <!-- Price Tag Stall A -->
+    <rect x="48" y="74" width="12" height="6" rx="1" fill="#FFEB3B"/>
+    <text x="54" y="79" font-size="5" font-weight="bold" fill="#B71C1C" text-anchor="middle">\$40</text>
+
+    <!-- Market Stall B (Blue & White Striped Awning - Smart Bargain) -->
+    <rect x="84" y="60" width="34" height="24" fill="#E0F2F1" stroke="#37474F" stroke-width="1.5"/>
+    <!-- Awning B -->
+    <path d="M80 60 L86 46 L122 46 L122 60 Z" fill="#1976D2"/>
+    <polygon points="90,60 98,60 98,46 90,46" fill="#FFFFFF"/>
+    <polygon points="106,60 114,60 114,46 106,46" fill="#FFFFFF"/>
+    <!-- Price Tag Stall B (Best Unit Price Badge) -->
+    <rect x="94" y="70" width="14" height="7" rx="1" fill="#4CAF50"/>
+    <text x="101" y="76" font-size="5.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">MEJOR</text>
+
+    <!-- Brass Magnifying Glass on Right inspecting deals -->
+    <circle cx="146" cy="68" r="14" fill="#E0F7FA" stroke="#FFA000" stroke-width="3" opacity="0.9"/>
+    <line x1="156" y1="78" x2="168" y2="92" stroke="#6D4C41" stroke-width="5" stroke-linecap="round"/>
+    <text x="146" y="72" font-size="9" font-weight="bold" fill="#0277BD" text-anchor="middle">%</text>
+
+    <!-- Crate of goods on grass -->
+    <rect x="122" y="84" width="12" height="10" fill="#BCAAA4" stroke="#5D4037" stroke-width="1"/>
+    <line x1="122" y1="84" x2="134" y2="94" stroke="#5D4037" stroke-width="1"/>
+  </g>
+</svg>

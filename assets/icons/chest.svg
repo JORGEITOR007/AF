@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="woodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="50%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+  </defs>
+  <!-- Chest Base -->
+  <rect x="8" y="28" width="48" height="26" rx="4" fill="url(#woodGrad)" stroke="#3E2723" stroke-width="2"/>
+  <!-- Gold Bands -->
+  <rect x="14" y="28" width="6" height="26" fill="url(#goldTrim)"/>
+  <rect x="44" y="28" width="6" height="26" fill="url(#goldTrim)"/>
+  <!-- Lid -->
+  <path d="M8 28 C8 16 16 12 32 12 C48 12 56 16 56 28 Z" fill="url(#woodGrad)" stroke="#3E2723" stroke-width="2"/>
+  <path d="M14 28 C14 18 18 14 20 14 L20 28 Z" fill="url(#goldTrim)"/>
+  <path d="M44 28 C44 18 48 14 50 14 L50 28 Z" fill="url(#goldTrim)"/>
+  <!-- Lock Plate -->
+  <rect x="27" y="24" width="10" height="12" rx="2" fill="url(#goldTrim)" stroke="#E65100" stroke-width="1.5"/>
+  <circle cx="32" cy="29" r="2" fill="#3E2723"/>
+  <rect x="31" y="29" width="2" height="4" fill="#3E2723"/>
+</svg>

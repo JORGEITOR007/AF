@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg301b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2F1"/>
+      <stop offset="100%" stop-color="#B2DFDB"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg301b)" stroke="#00897B" stroke-width="2.5"/>
+  <!-- Camino de progreso por meses -->
+  <path d="M24 110 Q90 95 156 110" stroke="#80CBC4" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- Bicicleta Meta Mediano Plazo -->
+  <circle cx="54" cy="84" r="18" fill="none" stroke="#263238" stroke-width="4"/>
+  <circle cx="54" cy="84" r="4" fill="#FF6500"/>
+  <circle cx="126" cy="84" r="18" fill="none" stroke="#263238" stroke-width="4"/>
+  <circle cx="126" cy="84" r="4" fill="#FF6500"/>
+  <path d="M54 84 L78 56 L112 56 L90 84 Z" fill="none" stroke="#FF6500" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M112 56 L126 84 M78 56 L72 44 M66 44 L80 44" stroke="#37474F" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M112 56 L108 42 L120 40" fill="none" stroke="#37474F" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Etiqueta 18 Semanas -->
+  <rect x="46" y="16" width="88" height="18" rx="9" fill="#00796B"/>
+  <text x="90" y="28" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">META: 18 SEMANAS</text>
+</svg>

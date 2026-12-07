@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.5s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="pandaWhite" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="75%" stop-color="#F5F5F5"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </radialGradient>
+    <radialGradient id="pandaBlack" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#424242"/>
+      <stop offset="75%" stop-color="#212121"/>
+      <stop offset="100%" stop-color="#121212"/>
+    </radialGradient>
+    <linearGradient id="bambooGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="50%" stop-color="#4CAF50"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <filter id="pandaShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#212121" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#pandaShadow)">
+    <!-- Ears -->
+    <circle cx="34" cy="30" r="12" fill="url(#pandaBlack)"/>
+    <circle cx="86" cy="30" r="12" fill="url(#pandaBlack)"/>
+
+    <!-- Body -->
+    <ellipse cx="60" cy="80" rx="36" ry="28" fill="url(#pandaWhite)"/>
+
+    <!-- Black Shoulder Patch & Back Feet -->
+    <path d="M26 70 Q60 58 94 70 L96 90 Q60 102 24 90 Z" fill="url(#pandaBlack)"/>
+    <ellipse cx="38" cy="98" rx="10" ry="7" fill="url(#pandaBlack)"/>
+    <ellipse cx="82" cy="98" rx="10" ry="7" fill="url(#pandaBlack)"/>
+
+    <!-- Head -->
+    <circle cx="60" cy="50" r="28" fill="url(#pandaWhite)"/>
+
+    <!-- Eye Patches (Tilted ovals) -->
+    <ellipse cx="46" cy="48" rx="9" ry="11" fill="url(#pandaBlack)" transform="rotate(-15 46 48)"/>
+    <ellipse cx="74" cy="48" rx="9" ry="11" fill="url(#pandaBlack)" transform="rotate(15 74 48)"/>
+
+    <!-- Eyes inside patches -->
+    <g class="eye-blink">
+      <circle cx="47" cy="48" r="3.5" fill="#FFFFFF"/>
+      <circle cx="73" cy="48" r="3.5" fill="#FFFFFF"/>
+      <circle cx="47" cy="48" r="2.2" fill="#0D1B2A"/>
+      <circle cx="73" cy="48" r="2.2" fill="#0D1B2A"/>
+      <circle cx="46" cy="47" r="1" fill="#FFFFFF"/>
+      <circle cx="72" cy="47" r="1" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Nose & Mouth -->
+    <ellipse cx="60" cy="58" rx="5" ry="3.5" fill="url(#pandaBlack)"/>
+    <path d="M56 62 Q60 66 64 62" stroke="#212121" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <!-- Front Paws -->
+    <ellipse cx="36" cy="74" rx="8" ry="12" fill="url(#pandaBlack)" transform="rotate(20 36 74)"/>
+    <ellipse cx="84" cy="74" rx="8" ry="12" fill="url(#pandaBlack)" transform="rotate(-20 84 74)"/>
+
+    <!-- Lucky Golden Bamboo Stick with Coin Nodes -->
+    <g transform="translate(68, 54) rotate(-15)">
+      <rect x="0" y="0" width="7" height="42" rx="3.5" fill="url(#bambooGrad)"/>
+      <rect x="-1" y="10" width="9" height="2.5" rx="1" fill="#1B5E20"/>
+      <rect x="-1" y="22" width="9" height="2.5" rx="1" fill="#1B5E20"/>
+      <rect x="-1" y="34" width="9" height="2.5" rx="1" fill="#1B5E20"/>
+      <!-- Bamboo Coin Sprout -->
+      <circle cx="12" cy="12" r="5" fill="#FFD54F" stroke="#FF9800" stroke-width="1"/>
+      <path d="M7 11 Q12 6 17 11" stroke="#388E3C" stroke-width="1.5" fill="none"/>
+    </g>
+  </g>
+</svg>

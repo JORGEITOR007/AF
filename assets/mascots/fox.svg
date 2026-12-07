@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.8s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="foxFur" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FF7043"/>
+      <stop offset="55%" stop-color="#F4511E"/>
+      <stop offset="100%" stop-color="#D84315"/>
+    </radialGradient>
+    <radialGradient id="foxWhite" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#ECEFF1"/>
+    </radialGradient>
+    <filter id="foxShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#BF360C" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#foxShadow)">
+    <!-- Pointy Fox Ears -->
+    <!-- Left Ear -->
+    <polygon points="26,14 18,48 44,40" fill="url(#foxFur)" stroke="#BF360C" stroke-width="2"/>
+    <polygon points="26,18 22,44 38,38" fill="#37474F"/>
+    <polygon points="26,24 24,42 34,38" fill="#FFFFFF"/>
+    <!-- Right Ear -->
+    <polygon points="94,14 102,48 76,40" fill="url(#foxFur)" stroke="#BF360C" stroke-width="2"/>
+    <polygon points="94,18 98,44 82,38" fill="#37474F"/>
+    <polygon points="94,24 96,42 86,38" fill="#FFFFFF"/>
+
+    <!-- Head Shape (Diamond/Fox Cheek Fluffs) -->
+    <path d="M60 28 C78 28 98 42 104 60 C108 72 96 82 86 86 C76 96 68 100 60 102 C52 100 44 96 34 86 C24 82 12 72 16 60 C22 42 42 28 60 28 Z" fill="url(#foxFur)" stroke="#BF360C" stroke-width="2"/>
+
+    <!-- White Cheek Fur & Muzzle Mask -->
+    <path d="M60 62 C68 62 88 56 100 62 C104 70 94 80 84 84 C74 94 66 98 60 100 C54 98 46 94 36 84 C26 80 16 70 20 62 C32 56 52 62 60 62 Z" fill="url(#foxWhite)"/>
+
+    <!-- Smart Golden Amber Eyes -->
+    <g class="eye-blink">
+      <ellipse cx="44" cy="54" rx="7" ry="8.5" fill="#3E2723"/>
+      <ellipse cx="44" cy="54" rx="5" ry="7" fill="#FFA000"/>
+      <ellipse cx="45" cy="54" rx="2.5" ry="6" fill="#212121"/>
+      <circle cx="42" cy="50" r="2.5" fill="#FFFFFF"/>
+
+      <ellipse cx="76" cy="54" rx="7" ry="8.5" fill="#3E2723"/>
+      <ellipse cx="76" cy="54" rx="5" ry="7" fill="#FFA000"/>
+      <ellipse cx="75" cy="54" rx="2.5" ry="6" fill="#212121"/>
+      <circle cx="74" cy="50" r="2.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Clever Black Nose -->
+    <path d="M56 94 C56 91 64 91 64 94 C64 97 60 100 60 100 C60 100 56 97 56 94 Z" fill="#212121"/>
+
+    <!-- Subtle Smile -->
+    <path d="M52 100 Q60 106 68 100" fill="none" stroke="#3E2723" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Scholar / Strategist Little Golden Glasses / Monocle on Left Eye -->
+    <circle cx="44" cy="54" r="10" fill="none" stroke="#FFD54F" stroke-width="2"/>
+    <path d="M54 52 L62 50" stroke="#FFD54F" stroke-width="1.8"/>
+  </g>
+</svg>

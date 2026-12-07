@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="treeGoldGrad" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </radialGradient>
+    <filter id="treeSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#5D4037" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#treeSh)">
+    <!-- Soil mound -->
+    <ellipse cx="40" cy="72" rx="20" ry="6" fill="#8D6E63"/>
+    <!-- Trunk -->
+    <path d="M37 72 L37 46 Q40 44 43 46 L43 72 Z" fill="#5D4037"/>
+    <!-- Golden Foliage (Coin Leaves) -->
+    <circle cx="40" cy="38" r="20" fill="url(#treeGoldGrad)" stroke="#FFA000" stroke-width="1.5"/>
+    <circle cx="28" cy="40" r="14" fill="url(#treeGoldGrad)" stroke="#FFA000" stroke-width="1.2"/>
+    <circle cx="52" cy="40" r="14" fill="url(#treeGoldGrad)" stroke="#FFA000" stroke-width="1.2"/>
+    <circle cx="40" cy="24" r="15" fill="url(#treeGoldGrad)" stroke="#FFA000" stroke-width="1.2"/>
+    <!-- Hanging Coins on Branches -->
+    <circle cx="34" cy="42" r="3.5" fill="#FFF" stroke="#FF8F00" stroke-width="0.8"/>
+    <circle cx="46" cy="44" r="3.5" fill="#FFF" stroke="#FF8F00" stroke-width="0.8"/>
+    <circle cx="40" cy="28" r="3.5" fill="#FFF" stroke="#FF8F00" stroke-width="0.8"/>
+  </g>
+</svg>

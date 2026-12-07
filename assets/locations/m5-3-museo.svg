@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM5_3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </linearGradient>
+    <filter id="locShM5_3" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM5_3)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80DEEA" opacity="0.4"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM5_3)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#607D8B"/>
+
+    <!-- Neo-Classical Museum of Money Building -->
+    <rect x="58" y="62" width="84" height="40" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="1.2"/>
+    <!-- Grand Pediment -->
+    <polygon points="52,62 148,62 100,42" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.2"/>
+    <!-- Giant Historical Coin Emblem in Pediment -->
+    <circle cx="100" cy="52" r="6" fill="#FFD54F" stroke="#FFA000" stroke-width="1"/>
+    <text x="100" y="54.5" font-family="Arial" font-size="5" font-weight="bold" fill="#B45309" text-anchor="middle">🪙</text>
+
+    <!-- Museum Columns -->
+    <line x1="68" y1="62" x2="68" y2="102" stroke="#78909C" stroke-width="3"/>
+    <line x1="84" y1="62" x2="84" y2="102" stroke="#78909C" stroke-width="3"/>
+    <line x1="100" y1="62" x2="100" y2="102" stroke="#78909C" stroke-width="3"/>
+    <line x1="116" y1="62" x2="116" y2="102" stroke="#78909C" stroke-width="3"/>
+    <line x1="132" y1="62" x2="132" y2="102" stroke="#78909C" stroke-width="3"/>
+
+    <!-- Grand Marble Steps -->
+    <rect x="52" y="102" width="96" height="4" fill="#ECEFF1"/>
+    <rect x="48" y="106" width="104" height="4" fill="#CFD8DC"/>
+  </g>
+</svg>

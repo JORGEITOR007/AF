@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 5.1s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="turtShell" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#4CAF50"/>
+      <stop offset="60%" stop-color="#2E7D32"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </radialGradient>
+    <radialGradient id="turtSkin" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="70%" stop-color="#66BB6A"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </radialGradient>
+    <linearGradient id="turtPlate" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <filter id="turtShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1B5E20" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#turtShadow)">
+    <!-- Back Flippers/Feet -->
+    <ellipse cx="32" cy="84" rx="10" ry="7" fill="url(#turtSkin)" transform="rotate(-20 32 84)"/>
+    <ellipse cx="88" cy="84" rx="10" ry="7" fill="url(#turtSkin)" transform="rotate(20 88 84)"/>
+    <!-- Tail -->
+    <polygon points="56,92 64,92 60,102" fill="url(#turtSkin)"/>
+
+    <!-- Front Flippers/Feet -->
+    <ellipse cx="26" cy="62" rx="12" ry="7" fill="url(#turtSkin)" transform="rotate(-30 26 62)"/>
+    <ellipse cx="94" cy="62" rx="12" ry="7" fill="url(#turtSkin)" transform="rotate(30 94 62)"/>
+
+    <!-- Shell Base -->
+    <ellipse cx="60" cy="66" rx="36" ry="30" fill="url(#turtShell)" stroke="#81C784" stroke-width="2"/>
+
+    <!-- Shell Plates (Coin / Hexagon shaped) -->
+    <polygon points="60,44 72,50 72,64 60,70 48,64 48,50" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.8"/>
+    <polygon points="60,70 72,76 72,86 60,92 48,86 48,76" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.8"/>
+    <polygon points="48,50 60,44 48,38 38,44" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.5"/>
+    <polygon points="72,50 82,44 72,38 60,44" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.5"/>
+    <polygon points="48,64 36,66 34,76 48,76" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.5"/>
+    <polygon points="72,64 84,66 86,76 72,76" fill="url(#turtPlate)" stroke="#A5D6A7" stroke-width="1.5"/>
+
+    <!-- Gold Center Emblem in Middle Hexagon -->
+    <circle cx="60" cy="57" r="5" fill="#FFD54F" stroke="#FF9800" stroke-width="1"/>
+    <text x="60" y="60" font-family="Arial" font-size="6" font-weight="bold" fill="#E65100" text-anchor="middle">$</text>
+
+    <!-- Head & Neck -->
+    <ellipse cx="60" cy="30" rx="18" ry="16" fill="url(#turtSkin)"/>
+
+    <!-- Cute Eyes -->
+    <g class="eye-blink">
+      <ellipse cx="52" cy="28" rx="4" ry="5" fill="#0B1E36"/>
+      <ellipse cx="68" cy="28" rx="4" ry="5" fill="#0B1E36"/>
+      <circle cx="51" cy="26" r="1.5" fill="#FFFFFF"/>
+      <circle cx="67" cy="26" r="1.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Cheerful Smile -->
+    <path d="M54 36 Q60 41 66 36" stroke="#1B5E20" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <circle cx="48" cy="34" r="3" fill="#FF8A80" opacity="0.6"/>
+    <circle cx="72" cy="34" r="3" fill="#FF8A80" opacity="0.6"/>
+  </g>
+</svg>

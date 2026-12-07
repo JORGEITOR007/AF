@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="60%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="islCliff4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="60%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="goldFall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </linearGradient>
+    <filter id="islShadow4" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#E65100" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow4)">
+    <!-- Base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="#FFE082" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="58" ry="11" fill="#FFF9C4" opacity="0.6"/>
+
+    <!-- Rock Cliff -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff4)"/>
+
+    <!-- Island Top -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="#C8E6C9"/>
+
+    <!-- Golden Rock Formation with Coin Waterfall -->
+    <path d="M50 88 L65 40 L95 44 L110 88 Z" fill="#FFB74D" stroke="#F57C00" stroke-width="2"/>
+    <polygon points="65,40 80,32 95,44" fill="#FFE082"/>
+
+    <!-- Coin Waterfall cascading down -->
+    <path d="M78 44 C76 60 72 75 74 94 L88 94 C86 75 88 60 84 44 Z" fill="url(#goldFall)"/>
+
+    <!-- Golden Coin Pool at the bottom -->
+    <ellipse cx="85" cy="96" rx="26" ry="10" fill="#FFB300" stroke="#FF8F00" stroke-width="1.5"/>
+
+    <!-- Individual Floating / Flying Gold Coins -->
+    <circle cx="82" cy="56" r="4" fill="#FFF176" stroke="#FFA000" stroke-width="1"/>
+    <circle cx="76" cy="74" r="5" fill="#FFD54F" stroke="#FFA000" stroke-width="1"/>
+    <circle cx="92" cy="80" r="4.5" fill="#FFE082" stroke="#FF8F00" stroke-width="1"/>
+    <circle cx="68" cy="95" r="4" fill="#FFCA28" stroke="#FF8F00" stroke-width="1"/>
+    <circle cx="98" cy="96" r="4" fill="#FFCA28" stroke="#FF8F00" stroke-width="1"/>
+
+    <!-- Giant Piggy Bank on Right Plateau -->
+    <ellipse cx="138" cy="82" rx="18" ry="14" fill="#FF8A80" stroke="#D32F2F" stroke-width="1.5"/>
+    <ellipse cx="123" cy="83" rx="5" ry="4" fill="#FF5252"/>
+    <circle cx="132" cy="76" r="2" fill="#212121"/>
+    <path d="M148 70 L144 76" stroke="#D32F2F" stroke-width="2"/>
+    <rect x="134" y="68" width="8" height="2" fill="#B71C1C"/>
+
+    <!-- Sparkles -->
+    <path d="M110 50 L112 55 L117 57 L112 59 L110 64 L108 59 L103 57 L108 55 Z" fill="#FFF9C4"/>
+    <path d="M60 48 L61 52 L65 53 L61 54 L60 58 L59 54 L55 53 L59 52 Z" fill="#FFF9C4"/>
+  </g>
+</svg>

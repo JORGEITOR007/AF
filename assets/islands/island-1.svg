@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <linearGradient id="islCliff1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="60%" stop-color="#5D4037"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="seaGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4FC3F7"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </linearGradient>
+    <filter id="islShadow1" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#01579B" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow1)">
+    <!-- Water ripples / floating cloud base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="url(#seaGrad1)" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="60" ry="12" fill="#E1F5FE" opacity="0.6"/>
+
+    <!-- Island Rock Cliff (Floating Bottom) -->
+    <path d="M30 92 Q100 82 170 92 L148 136 Q100 156 54 136 Z" fill="url(#islCliff1)"/>
+    <!-- Rock Stratas -->
+    <path d="M42 110 Q100 102 158 110" stroke="#795548" stroke-width="2.5" fill="none"/>
+    <path d="M50 126 Q100 120 144 126" stroke="#4E342E" stroke-width="2.5" fill="none"/>
+
+    <!-- Island Top Green Plateau -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass1)"/>
+    <ellipse cx="100" cy="88" rx="60" ry="18" fill="#A5D6A7" opacity="0.4"/>
+
+    <!-- Pathway -->
+    <path d="M60 96 Q100 90 135 102" stroke="#FFF59D" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+    <!-- Palm Tree on Left (Need / Nature / Water) -->
+    <!-- Trunk -->
+    <path d="M50 90 Q44 65 52 45" stroke="#795548" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <!-- Palm Leaves -->
+    <path d="M52 45 Q30 35 20 48" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M52 45 Q50 20 42 15" stroke="#2E7D32" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M52 45 Q70 25 78 35" stroke="#388E3C" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <path d="M52 45 Q64 48 74 60" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <circle cx="51" cy="46" r="3" fill="#FFE082"/>
+
+    <!-- Signpost in Center: "Necesidad vs Deseo" -->
+    <rect x="98" y="66" width="4" height="24" fill="#6D4C41"/>
+    <!-- Need Sign (Left pointing - Apple / Fresh Water) -->
+    <rect x="74" y="66" width="24" height="9" rx="2" fill="#4CAF50"/>
+    <text x="86" y="73" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">VITAL</text>
+    <!-- Want Sign (Right pointing - Toy/Game) -->
+    <rect x="102" y="76" width="24" height="9" rx="2" fill="#FF9800"/>
+    <text x="114" y="83" font-size="7" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GUSTO</text>
+
+    <!-- Essential Apple & Bread on Grass -->
+    <circle cx="68" cy="96" r="6" fill="#F44336"/>
+    <circle cx="66" cy="94" r="2" fill="#FFCDD2"/>
+    <!-- Toy Teddy / Gift on Right -->
+    <rect x="136" y="88" width="14" height="13" rx="3" fill="#BA68C8"/>
+    <rect x="136" y="93" width="14" height="3" fill="#FFD54F"/>
+    <rect x="141" y="88" width="3" height="13" fill="#FFD54F"/>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bBank" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="50%" stop-color="#81D4FA"/>
+      <stop offset="100%" stop-color="#0288D1"/>
+    </radialGradient>
+    <filter id="bBankSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#01579B" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#bBankSh)">
+    <polygon points="22,34 16,56 26,50 32,56 30,34" fill="#388E3C"/>
+    <polygon points="42,34 48,56 38,50 32,56 34,34" fill="#2E7D32"/>
+    <circle cx="32" cy="28" r="20" fill="url(#bBank)" stroke="#01579B" stroke-width="2"/>
+    <circle cx="32" cy="28" r="16" fill="none" stroke="#E0F7FA" stroke-width="1.2" stroke-dasharray="2,2"/>
+    <!-- Vault / Piggy Bank Symbol -->
+    <ellipse cx="32" cy="28" rx="10" ry="8" fill="#FF8A80" stroke="#C2185B" stroke-width="1"/>
+    <circle cx="38" cy="28" r="2" fill="#E91E63"/>
+    <rect x="30" y="22" width="4" height="1.5" fill="#C2185B"/>
+  </g>
+</svg>

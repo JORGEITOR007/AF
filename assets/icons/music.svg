@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="noteGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#AB47BC"/>
+      <stop offset="100%" stop-color="#6A1B9A"/>
+    </linearGradient>
+  </defs>
+  <path d="M22 46 A7 5 0 1 1 15 41 L22 41 L22 18 L48 12 L48 38 A7 5 0 1 1 41 33 L48 33 L48 18 L22 24 Z" fill="url(#noteGrad)"/>
+</svg>

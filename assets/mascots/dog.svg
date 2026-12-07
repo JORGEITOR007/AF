@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.6s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="dogFur" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE0B2"/>
+      <stop offset="60%" stop-color="#FFB74D"/>
+      <stop offset="100%" stop-color="#FB8C00"/>
+    </radialGradient>
+    <radialGradient id="dogEar" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="100%" stop-color="#5D4037"/>
+    </radialGradient>
+    <filter id="dogShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#4E342E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#dogShadow)">
+    <!-- Floppy Ears -->
+    <!-- Left Ear -->
+    <path d="M26 32 C12 36 10 70 24 74 C32 76 34 50 30 36 Z" fill="url(#dogEar)" stroke="#3E2723" stroke-width="2"/>
+    <!-- Right Ear -->
+    <path d="M94 32 C108 36 110 70 96 74 C88 76 86 50 90 36 Z" fill="url(#dogEar)" stroke="#3E2723" stroke-width="2"/>
+
+    <!-- Head -->
+    <ellipse cx="60" cy="58" rx="42" ry="38" fill="url(#dogFur)" stroke="#E65100" stroke-width="2"/>
+
+    <!-- Cheeks Blush -->
+    <circle cx="34" cy="66" r="7" fill="#FF7043" opacity="0.3"/>
+    <circle cx="86" cy="66" r="7" fill="#FF7043" opacity="0.3"/>
+
+    <!-- Snout Muzzle Area (Cream White) -->
+    <ellipse cx="60" cy="68" rx="22" ry="16" fill="#FFF9C4" stroke="#FFE082" stroke-width="1.5"/>
+
+    <!-- Cute Doggy Eyes -->
+    <g class="eye-blink">
+      <ellipse cx="44" cy="50" rx="6.5" ry="8" fill="#3E2723"/>
+      <circle cx="42" cy="48" r="3" fill="#FFFFFF"/>
+      <circle cx="46" cy="53" r="1.2" fill="#FFFFFF"/>
+      <ellipse cx="76" cy="50" rx="6.5" ry="8" fill="#3E2723"/>
+      <circle cx="74" cy="48" r="3" fill="#FFFFFF"/>
+      <circle cx="78" cy="53" r="1.2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Nose -->
+    <path d="M54 62 C54 58 66 58 66 62 C66 66 60 70 60 70 C60 70 54 66 54 62 Z" fill="#212121"/>
+
+    <!-- Happy Tongue Smile -->
+    <path d="M60 70 L60 76 M52 74 Q60 82 68 74" fill="none" stroke="#3E2723" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M57 76 Q60 86 63 76 Z" fill="#FF5252"/>
+
+    <!-- Turquoise Bandanna (Adventurer Collar) -->
+    <path d="M30 84 Q60 98 90 84 L60 108 Z" fill="#00BCD4" stroke="#00838F" stroke-width="2"/>
+    <circle cx="60" cy="98" r="4" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+  </g>
+</svg>

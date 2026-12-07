@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg304" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8F5E9"/>
+      <stop offset="100%" stop-color="#C8E6C9"/>
+    </linearGradient>
+    <linearGradient id="shield304" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#F57F17"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg304)" stroke="#2E7D32" stroke-width="2.5"/>
+  <!-- Escudo Protector de Emergencias -->
+  <path d="M90 20 L134 36 V70 C134 98 114 114 90 124 C66 114 46 98 46 70 V36 Z" fill="url(#shield304)" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M90 30 L124 42 V68 C124 90 108 103 90 112 C72 103 56 90 56 68 V42 Z" fill="#10B981"/>
+  <!-- Cruz de Auxilio y Reserva -->
+  <rect x="84" y="50" width="12" height="36" rx="3" fill="#FFFFFF"/>
+  <rect x="72" y="62" width="36" height="12" rx="3" fill="#FFFFFF"/>
+</svg>

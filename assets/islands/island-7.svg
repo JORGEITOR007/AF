@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass7" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80CBC4"/>
+      <stop offset="100%" stop-color="#00897B"/>
+    </linearGradient>
+    <linearGradient id="islCliff7" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="100%" stop-color="#37474F"/>
+    </linearGradient>
+    <filter id="islShadow7" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#004D40" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow7)">
+    <!-- Base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="#80DEEA" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="58" ry="11" fill="#E0F7FA" opacity="0.6"/>
+
+    <!-- Rock Cliff -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff7)"/>
+
+    <!-- Island Top -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass7)"/>
+
+    <!-- 4 Stepping Stones / Atoll Pads connected by Wooden Bridges (Week 1 to 4) -->
+    <!-- Week 1 Pad -->
+    <ellipse cx="50" cy="98" rx="16" ry="10" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1.5"/>
+    <text x="50" y="101" font-size="7" font-weight="bold" fill="#F57F17" text-anchor="middle">SEM 1</text>
+
+    <!-- Bridge 1-2 -->
+    <path d="M66 96 Q76 90 82 86" stroke="#8D6E63" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- Week 2 Pad -->
+    <ellipse cx="90" cy="82" rx="16" ry="9" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1.5"/>
+    <text x="90" y="85" font-size="7" font-weight="bold" fill="#F57F17" text-anchor="middle">SEM 2</text>
+
+    <!-- Bridge 2-3 -->
+    <path d="M106 82 Q116 88 122 94" stroke="#8D6E63" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- Week 3 Pad -->
+    <ellipse cx="132" cy="98" rx="16" ry="10" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1.5"/>
+    <text x="132" y="101" font-size="7" font-weight="bold" fill="#F57F17" text-anchor="middle">SEM 3</text>
+
+    <!-- Bridge 3-4 (leads to Summit Trophy) -->
+    <path d="M130 88 Q118 68 108 58" stroke="#8D6E63" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+    <!-- Week 4 Final Goal Summit (Day 30 Milestone) -->
+    <ellipse cx="104" cy="54" rx="20" ry="11" fill="#FFD54F" stroke="#FFA000" stroke-width="2"/>
+    <text x="104" y="57" font-size="7.5" font-weight="bold" fill="#E65100" text-anchor="middle">30 DÍAS</text>
+
+    <!-- Calendar Monument in background -->
+    <rect x="88" y="22" width="28" height="24" rx="3" fill="#FFFFFF" stroke="#D32F2F" stroke-width="1.5"/>
+    <rect x="88" y="22" width="28" height="8" rx="2" fill="#D32F2F"/>
+    <circle cx="95" cy="26" r="1.5" fill="#FFFFFF"/>
+    <circle cx="109" cy="26" r="1.5" fill="#FFFFFF"/>
+    <text x="102" y="40" font-size="10" font-weight="bold" fill="#1565C0" text-anchor="middle">30</text>
+
+    <!-- Sparkles of Consistency -->
+    <circle cx="68" cy="74" r="2" fill="#FFF9C4"/>
+    <circle cx="148" cy="78" r="2" fill="#FFF9C4"/>
+  </g>
+</svg>

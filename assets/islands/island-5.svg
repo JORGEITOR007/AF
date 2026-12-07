@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="islCliff5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#78909C"/>
+      <stop offset="60%" stop-color="#455A64"/>
+      <stop offset="100%" stop-color="#263238"/>
+    </linearGradient>
+    <linearGradient id="flagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D50000"/>
+    </linearGradient>
+    <filter id="islShadow5" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#1B5E20" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow5)">
+    <!-- Base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="#C8E6C9" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="58" ry="11" fill="#E8F5E9" opacity="0.6"/>
+
+    <!-- Rock Cliff -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff5)"/>
+
+    <!-- Island Plateau -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass5)"/>
+
+    <!-- Mountain Pyramid Peak (Saving for a Goal) -->
+    <polygon points="100,28 62,88 138,88" fill="#546E7A" stroke="#37474F" stroke-width="2"/>
+    <polygon points="100,28 100,88 138,88" fill="#455A64"/>
+    <!-- Snow / Gold Cap on peak -->
+    <polygon points="100,28 88,48 100,44 112,48" fill="#FFFFFF"/>
+
+    <!-- Winding Trail up the mountain -->
+    <path d="M66 94 Q82 86 78 74 Q94 66 88 56 Q104 46 100 36" stroke="#FFE082" stroke-width="3" stroke-linecap="round" stroke-dasharray="3,3" fill="none"/>
+
+    <!-- Checkpoint Step Flags on trail (Step 1, Step 2) -->
+    <circle cx="78" cy="74" r="3.5" fill="#4CAF50" stroke="#FFF" stroke-width="1"/>
+    <circle cx="88" cy="56" r="3.5" fill="#2196F3" stroke="#FFF" stroke-width="1"/>
+
+    <!-- Summit Victory Flag & Star -->
+    <line x1="100" y1="28" x2="100" y2="12" stroke="#FFD54F" stroke-width="2.5" stroke-linecap="round"/>
+    <polygon points="100,14 122,20 100,26" fill="url(#flagGrad)"/>
+    <!-- Star on flagpole tip -->
+    <polygon points="100,8 101.5,12 105,12 102,14.5 103,18 100,16 97,18 98,14.5 95,12 98.5,12" fill="#FFEB3B"/>
+
+    <!-- Little Pine Trees at base -->
+    <polygon points="46,84 40,94 52,94" fill="#2E7D32"/>
+    <polygon points="46,78 42,86 50,86" fill="#388E3C"/>
+    <polygon points="148,82 142,92 154,92" fill="#2E7D32"/>
+
+    <!-- Target Bullseye Sign on Grass -->
+    <circle cx="135" cy="88" r="8" fill="#F44336" stroke="#FFF" stroke-width="1.5"/>
+    <circle cx="135" cy="88" r="5" fill="#FFF"/>
+    <circle cx="135" cy="88" r="2.5" fill="#F44336"/>
+  </g>
+</svg>

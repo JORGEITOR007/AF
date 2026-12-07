@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM5_1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="60%" stop-color="#263238"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </linearGradient>
+    <linearGradient id="glassSky1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00BCD4"/>
+      <stop offset="50%" stop-color="#B2EBF2"/>
+      <stop offset="100%" stop-color="#0097A7"/>
+    </linearGradient>
+    <filter id="locShM5_1" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM5_1)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80DEEA" opacity="0.4"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM5_1)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#455A64"/>
+
+    <!-- Modern Skyscraper Complex (Centro Financiero) -->
+    <!-- Tower 1 (Left) -->
+    <rect x="64" y="44" width="26" height="58" rx="2" fill="url(#glassSky1)" stroke="#00838F" stroke-width="1"/>
+    <polygon points="64,44 77,32 90,44" fill="#0097A7"/>
+    <line x1="77" y1="44" x2="77" y2="102" stroke="#006064" stroke-width="0.8"/>
+
+    <!-- Tower 2 (Center - Tallest) -->
+    <rect x="88" y="28" width="30" height="74" rx="2" fill="url(#glassSky1)" stroke="#00838F" stroke-width="1.2"/>
+    <line x1="103" y1="28" x2="103" y2="12" stroke="#FFD54F" stroke-width="2"/>
+    <circle cx="103" cy="11" r="2" fill="#FFC107"/>
+    <!-- Horizontal glass lines -->
+    <line x1="88" y1="48" x2="118" y2="48" stroke="#FFF" stroke-width="0.8"/>
+    <line x1="88" y1="68" x2="118" y2="68" stroke="#FFF" stroke-width="0.8"/>
+    <line x1="88" y1="88" x2="118" y2="88" stroke="#FFF" stroke-width="0.8"/>
+
+    <!-- Tower 3 (Right) -->
+    <rect x="116" y="52" width="24" height="50" rx="2" fill="url(#glassSky1)" stroke="#00838F" stroke-width="1"/>
+    <polygon points="116,52 140,42 140,52" fill="#0097A7"/>
+
+    <!-- Skybridge connecting Towers -->
+    <rect x="82" y="56" width="40" height="6" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="0.8"/>
+
+    <!-- Polished Plaza Base with Digital Ground Lights -->
+    <ellipse cx="100" cy="104" rx="38" ry="10" fill="#263238"/>
+    <circle cx="70" cy="106" r="2" fill="#00E5FF"/>
+    <circle cx="100" cy="108" r="2" fill="#00E5FF"/>
+    <circle cx="130" cy="106" r="2" fill="#00E5FF"/>
+  </g>
+</svg>

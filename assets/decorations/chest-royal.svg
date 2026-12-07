@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="chestWood" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="60%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </radialGradient>
+    <radialGradient id="chestGold" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </radialGradient>
+    <filter id="chestSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#3E2723" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#chestSh)">
+    <!-- Chest Lower Box -->
+    <rect x="16" y="40" width="48" height="26" rx="3" fill="url(#chestWood)" stroke="#3E2723" stroke-width="1.5"/>
+
+    <!-- Gold Reinforced Corner Bands -->
+    <rect x="16" y="40" width="6" height="26" fill="url(#chestGold)"/>
+    <rect x="58" y="40" width="6" height="26" fill="url(#chestGold)"/>
+    <rect x="37" y="40" width="6" height="26" fill="url(#chestGold)"/>
+
+    <!-- Rounded Curved Chest Lid -->
+    <path d="M14 40 Q40 22 66 40 Z" fill="url(#chestWood)" stroke="#3E2723" stroke-width="1.5"/>
+    <path d="M14 40 Q40 22 66 40 Z" fill="none" stroke="url(#chestGold)" stroke-width="3"/>
+
+    <!-- Large Keyhole Latch -->
+    <circle cx="40" cy="46" r="5" fill="url(#chestGold)" stroke="#E65100" stroke-width="1"/>
+    <polygon points="38,48 42,48 41,53 39,53" fill="#212121"/>
+    <circle cx="40" cy="46" r="1.5" fill="#212121"/>
+
+    <!-- Sparkling Gems / Coins Peeking -->
+    <circle cx="28" cy="38" r="3" fill="#00E5FF"/>
+    <circle cx="52" cy="38" r="3" fill="#FFD54F"/>
+  </g>
+</svg>

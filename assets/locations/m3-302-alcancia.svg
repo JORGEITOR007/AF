@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg302a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE4EC"/>
+      <stop offset="100%" stop-color="#F8BBD0"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg302a)" stroke="#EC407A" stroke-width="2.5"/>
+  <!-- Alcancía Pigcoin Protegida -->
+  <ellipse cx="86" cy="82" rx="40" ry="28" fill="#FF80AB" stroke="#D81B60" stroke-width="2.5"/>
+  <ellipse cx="124" cy="82" rx="9" ry="7" fill="#F06292" stroke="#D81B60" stroke-width="2"/>
+  <polygon points="66,58 78,58 72,44" fill="#F06292" stroke="#D81B60" stroke-width="1.5"/>
+  <polygon points="92,58 104,58 98,44" fill="#F06292" stroke="#D81B60" stroke-width="1.5"/>
+  <circle cx="108" cy="74" r="3.5" fill="#1A237E"/>
+  <rect x="74" y="106" width="8" height="12" rx="3" fill="#D81B60"/>
+  <rect x="96" y="106" width="8" height="12" rx="3" fill="#D81B60"/>
+  <!-- Ranura y Moneda de Oro Prioritaria -->
+  <rect x="74" y="54" width="22" height="4" rx="2" fill="#880E4F"/>
+  <circle cx="85" cy="34" r="15" fill="#FFD54F" stroke="#FF8F00" stroke-width="2"/>
+  <text x="85" y="39" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#E65100" text-anchor="middle">1°</text>
+  <!-- Candado de Seguridad -->
+  <rect x="132" y="92" width="22" height="18" rx="4" fill="#FFB300" stroke="#E65100" stroke-width="1.5"/>
+  <path d="M137 92 V86 A6 6 0 0 1 149 86 V92" fill="none" stroke="#E65100" stroke-width="2.5"/>
+</svg>

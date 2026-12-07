@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afProfBlink 4.6s ease-in-out infinite; }
+      @keyframes afProfBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="profSkin" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#FFC6D0"/>
+      <stop offset="52%" stop-color="#FFA2B0"/>
+      <stop offset="100%" stop-color="#F47C8C"/>
+    </radialGradient>
+    <radialGradient id="profSnout" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFD0DA"/>
+      <stop offset="55%" stop-color="#FF92A6"/>
+      <stop offset="100%" stop-color="#E85D75"/>
+    </radialGradient>
+    <linearGradient id="profCoin" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="48%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <radialGradient id="profPaw" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFC2CD"/>
+      <stop offset="100%" stop-color="#FF94A4"/>
+    </radialGradient>
+    <linearGradient id="capTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="55%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#071226"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="55%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="bowRed" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="50%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#9F1239"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft grounded shadow -->
+  <ellipse cx="64" cy="116" rx="40" ry="8.5" fill="#0F172A" opacity="0.22"/>
+
+  <g transform="translate(4, 10)">
+    <!-- Ears -->
+    <path d="M28 34 C18 14 36 8 42 24 Z" fill="#F47C8C" stroke="#D81B60" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M30 30 C24 18 34 14 38 24 Z" fill="#FFC5CF"/>
+    <path d="M92 34 C102 14 84 8 78 24 Z" fill="#F47C8C" stroke="#D81B60" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M90 30 C96 18 86 14 82 24 Z" fill="#FFC5CF"/>
+
+    <!-- Chibi Round Head & Body -->
+    <ellipse cx="60" cy="64" rx="43" ry="39" fill="url(#profSkin)" stroke="#D81B60" stroke-width="2.6"/>
+
+    <!-- Rosy Cheeks -->
+    <circle cx="30" cy="70" r="8.5" fill="#FF4081" opacity="0.34"/>
+    <circle cx="90" cy="70" r="8.5" fill="#FF4081" opacity="0.34"/>
+
+    <!-- Big Kawaii Eyes -->
+    <g class="eye-blink">
+      <ellipse cx="44" cy="54" rx="6.6" ry="8.4" fill="#2E1C2B"/>
+      <circle cx="42" cy="51.2" r="3.2" fill="#FFFFFF"/>
+      <circle cx="46" cy="56.8" r="1.4" fill="#FFFFFF"/>
+
+      <ellipse cx="76" cy="54" rx="6.6" ry="8.4" fill="#2E1C2B"/>
+      <circle cx="74" cy="51.2" r="3.2" fill="#FFFFFF"/>
+      <circle cx="78" cy="56.8" r="1.4" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Round Golden Academic Glasses with subtle glass sheen -->
+    <g>
+      <circle cx="43.5" cy="54" r="12.5" fill="rgba(186,230,253,0.18)" stroke="url(#goldTrim)" stroke-width="2.7"/>
+      <circle cx="76.5" cy="54" r="12.5" fill="rgba(186,230,253,0.18)" stroke="url(#goldTrim)" stroke-width="2.7"/>
+      <!-- Bridge & side temples -->
+      <path d="M56 54 Q60 51 64 54" fill="none" stroke="url(#goldTrim)" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="31" y1="53" x2="20" y2="50" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="89" y1="53" x2="100" y2="50" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Glass reflections -->
+      <path d="M36 47.5 L40.5 44.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+      <path d="M69 47.5 L73.5 44.5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+    </g>
+
+    <!-- Snout & Nostrils -->
+    <ellipse cx="60" cy="70" rx="17.5" ry="12.5" fill="url(#profSnout)" stroke="#C2185B" stroke-width="2.1"/>
+    <ellipse cx="53.2" cy="70" rx="3.4" ry="4.3" fill="#880E4F"/>
+    <ellipse cx="66.8" cy="70" rx="3.4" ry="4.3" fill="#880E4F"/>
+
+    <!-- Dapper Academic Bowtie right above the coin -->
+    <g transform="translate(60, 84.5)">
+      <path d="M-2 0 L-12 -5.5 L-12 5.5 Z" fill="url(#bowRed)" stroke="#881337" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M2 0 L12 -5.5 L12 5.5 Z" fill="url(#bowRed)" stroke="#881337" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="0" cy="0" r="3.4" fill="url(#goldTrim)" stroke="#92400E" stroke-width="1.1"/>
+    </g>
+
+    <!-- Golden Coin held symmetrically -->
+    <circle cx="60" cy="98" r="14.2" fill="url(#profCoin)" stroke="#FFA000" stroke-width="2.1"/>
+    <circle cx="60" cy="98" r="10.4" fill="none" stroke="#E67E00" stroke-width="1.4" stroke-dasharray="2,2.1"/>
+    <text x="60" y="103.3" font-family="'Bahnschrift', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="900" fill="#E65100" text-anchor="middle">$</text>
+
+    <!-- Symmetrical Paws framing the coin -->
+    <ellipse cx="40.5" cy="97" rx="7.8" ry="6.8" fill="url(#profPaw)" stroke="#D81B60" stroke-width="1.8"/>
+    <ellipse cx="79.5" cy="97" rx="7.8" ry="6.8" fill="url(#profPaw)" stroke="#D81B60" stroke-width="1.8"/>
+
+    <!-- Academic Graduation Mortarboard Cap (Birrete) perched cleanly on crown -->
+    <g transform="translate(60, 17) rotate(-5)">
+      <!-- Skullcap base -->
+      <path d="M-21 7 C-16 14 16 14 21 7 L19 -2 L-19 -2 Z" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- Flat Diamond Mortarboard -->
+      <polygon points="0,-16 37,-3 0,8 -37,-3" fill="url(#capTop)" stroke="url(#goldTrim)" stroke-width="2" stroke-linejoin="round"/>
+      <!-- Subtle top highlight bevel -->
+      <polygon points="0,-13 28,-3 0,4 -28,-3" fill="rgba(56,189,248,0.14)"/>
+      <!-- Golden center button & hanging tassel -->
+      <path d="M0,-3 Q18,-2 31,4 L31,19" fill="none" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="0" cy="-3" r="3.2" fill="url(#goldTrim)"/>
+      <path d="M27.5,19 L34.5,19 L36,27 L26,27 Z" fill="url(#goldTrim)" stroke="#B45309" stroke-width="1"/>
+    </g>
+
+    <!-- Golden Sparkle near cap -->
+    <path d="M104 14 L106.2 19 L111 21.2 L106.2 23.4 L104 28.4 L101.8 23.4 L97 21.2 L101.8 19 Z" fill="#FEF08A"/>
+  </g>
+</svg>

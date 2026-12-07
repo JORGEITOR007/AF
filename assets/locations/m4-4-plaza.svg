@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM4_4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00897B"/>
+      <stop offset="100%" stop-color="#004D40"/>
+    </linearGradient>
+    <filter id="locShM4_4" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#004D40" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM4_4)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80CBC4" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM4_4)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#AED581"/>
+
+    <!-- Central Meeting & Project Planning Circle -->
+    <ellipse cx="100" cy="98" rx="44" ry="15" fill="#CFD8DC" stroke="#90A4AE" stroke-width="1.2"/>
+    <ellipse cx="100" cy="98" rx="26" ry="9" fill="#FFF9C4"/>
+
+    <!-- Entrepreneur Teamwork Monument: Interlocking Gears with Coin -->
+    <!-- Gear 1 (Left - Blue) -->
+    <circle cx="92" cy="74" r="10" fill="#0288D1" stroke="#01579B" stroke-width="1.2"/>
+    <circle cx="92" cy="74" r="5" fill="#CFD8DC"/>
+    <!-- Gear 2 (Right - Green) -->
+    <circle cx="108" cy="72" r="9" fill="#43A047" stroke="#2E7D32" stroke-width="1.2"/>
+    <circle cx="108" cy="72" r="4.5" fill="#CFD8DC"/>
+    <!-- Golden Coin on Top of Gears -->
+    <circle cx="100" cy="62" r="7.5" fill="#FFD54F" stroke="#FF9800" stroke-width="1.2"/>
+    <text x="100" y="65" font-family="Arial" font-size="6" font-weight="bold" fill="#E65100" text-anchor="middle">$</text>
+
+    <!-- Meeting Discussion Desks around Plaza -->
+    <rect x="58" y="90" width="16" height="8" rx="2" fill="#8D6E63"/>
+    <rect x="126" y="90" width="16" height="8" rx="2" fill="#8D6E63"/>
+
+    <!-- Little Solar Light Poles -->
+    <line x1="74" y1="78" x2="74" y2="98" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="74" cy="77" r="3" fill="#FFEE58"/>
+    <line x1="126" y1="78" x2="126" y2="98" stroke="#37474F" stroke-width="1.5"/>
+    <circle cx="126" cy="77" r="3" fill="#FFEE58"/>
+  </g>
+</svg>

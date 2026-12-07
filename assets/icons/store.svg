@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="awningRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FF5252"/>
+      <stop offset="100%" stop-color="#D50000"/>
+    </linearGradient>
+  </defs>
+  <!-- Shop Building -->
+  <rect x="10" y="26" width="44" height="28" rx="2" fill="#ECEFF1" stroke="#37474F" stroke-width="2"/>
+  <rect x="24" y="36" width="16" height="18" fill="#455A64"/>
+  <rect x="14" y="34" width="8" height="10" fill="#80D8FF" stroke="#37474F" stroke-width="1.5"/>
+  <rect x="42" y="34" width="8" height="10" fill="#80D8FF" stroke="#37474F" stroke-width="1.5"/>
+  <!-- Awning -->
+  <path d="M6 26 L12 12 L52 12 L58 26 Z" fill="#FFFFFF" stroke="#37474F" stroke-width="2"/>
+  <polygon points="6,26 14,26 18,12 12,12" fill="url(#awningRed)"/>
+  <polygon points="22,26 30,26 32,12 26,12" fill="url(#awningRed)"/>
+  <polygon points="38,26 46,26 46,12 40,12" fill="url(#awningRed)"/>
+  <polygon points="52,26 58,26 52,12 48,12" fill="url(#awningRed)"/>
+</svg>

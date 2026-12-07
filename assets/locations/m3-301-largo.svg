@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg301c" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="100%" stop-color="#FFECB3"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg301c)" stroke="#FFA000" stroke-width="2.5"/>
+  <!-- Templo Universitario / Futuro -->
+  <rect x="44" y="68" width="92" height="42" fill="#FFFFFF" stroke="#5C6BC0" stroke-width="2"/>
+  <line x1="58" y1="68" x2="58" y2="110" stroke="#7986CB" stroke-width="4"/>
+  <line x1="78" y1="68" x2="78" y2="110" stroke="#7986CB" stroke-width="4"/>
+  <line x1="102" y1="68" x2="102" y2="110" stroke="#7986CB" stroke-width="4"/>
+  <line x1="122" y1="68" x2="122" y2="110" stroke="#7986CB" stroke-width="4"/>
+  <polygon points="38,68 142,68 90,42" fill="#3949AB"/>
+  <!-- Birrete de Graduación -->
+  <polygon points="90,16 124,28 90,40 56,28" fill="#1A237E" stroke="#FFD54F" stroke-width="1.5"/>
+  <path d="M116 31 L116 46" stroke="#FFD54F" stroke-width="2.5"/>
+  <circle cx="116" cy="47" r="3" fill="#FF6500"/>
+  <!-- Estrellas de Largo Plazo -->
+  <circle cx="34" cy="36" r="4" fill="#FFB300"/>
+  <circle cx="146" cy="36" r="4" fill="#FFB300"/>
+</svg>

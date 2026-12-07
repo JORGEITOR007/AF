@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="fireGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#D50000"/>
+      <stop offset="35%" stop-color="#FF3D00"/>
+      <stop offset="70%" stop-color="#FF9100"/>
+      <stop offset="100%" stop-color="#FFEA00"/>
+    </linearGradient>
+    <linearGradient id="innerFire" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#FF6D00"/>
+      <stop offset="50%" stop-color="#FFD600"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 C32 4 39 16 35 25 C41 21 47 27 47 36 C47 48 39 58 30 58 C18 58 13 46 17 35 C19 30 19 24 16 20 C23 20 28 27 28 27 C28 27 30 15 32 4 Z" fill="url(#fireGrad)"/>
+  <path d="M31 22 C31 22 36 30 33 36 C37 34 40 38 40 43 C40 50 35 55 30 55 C23 55 20 48 22 41 C23 37 23 33 21 31 C26 31 29 36 29 36 C29 36 30 28 31 22 Z" fill="url(#innerFire)" opacity="0.9"/>
+</svg>

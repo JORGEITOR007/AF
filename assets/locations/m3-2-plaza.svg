@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM3_2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <filter id="locShM3_2" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A237E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM3_2)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#C5CAE9" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM3_2)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#AED581"/>
+
+    <!-- Concentric Cobblestone Plaza -->
+    <ellipse cx="100" cy="98" rx="42" ry="14" fill="#ECEFF1" stroke="#CFD8DC" stroke-width="1.2"/>
+    <ellipse cx="100" cy="98" rx="28" ry="9" fill="#FFF9C4" stroke="#FFE082" stroke-width="1"/>
+
+    <!-- Monumental Piggy Bank Centerpiece in Plaza -->
+    <ellipse cx="100" cy="74" rx="22" ry="16" fill="#FF8A80" stroke="#E57373" stroke-width="1.5"/>
+    <!-- Snout & Ears -->
+    <ellipse cx="118" cy="74" rx="5" ry="4" fill="#FF5252"/>
+    <polygon points="90,62 98,62 94,52" fill="#E57373"/>
+    <polygon points="106,62 114,62 110,52" fill="#E57373"/>
+    <!-- Big Golden Coin Dropping into Slot -->
+    <circle cx="100" cy="52" r="8" fill="#FFD54F" stroke="#FF9800" stroke-width="1.2"/>
+    <text x="100" y="55" font-family="Arial" font-size="6" font-weight="bold" fill="#E65100" text-anchor="middle">$</text>
+    <rect x="94" y="60" width="12" height="2" fill="#B71C1C"/>
+
+    <!-- Plaza Trees & Flowering Shrubs -->
+    <circle cx="58" cy="92" r="7" fill="#43A047"/>
+    <circle cx="142" cy="92" r="7" fill="#43A047"/>
+    <circle cx="72" cy="104" r="4" fill="#E91E63"/>
+    <circle cx="128" cy="104" r="4" fill="#E91E63"/>
+  </g>
+</svg>

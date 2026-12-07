@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180">
+  <defs>
+    <linearGradient id="w4Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF8E1"/>
+      <stop offset="60%" stop-color="#FFE082"/>
+      <stop offset="100%" stop-color="#FFB74D"/>
+    </linearGradient>
+    <linearGradient id="w4Sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#26A69A"/>
+      <stop offset="60%" stop-color="#00897B"/>
+      <stop offset="100%" stop-color="#004D40"/>
+    </linearGradient>
+    <linearGradient id="w4Wood" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <filter id="w4Shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#004D40" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="300" height="180" rx="20" fill="url(#w4Sea)"/>
+  <!-- Inventor Sky with warm energy -->
+  <path d="M0 0 L300 0 L300 85 Q150 110 0 85 Z" fill="url(#w4Sky)"/>
+
+  <!-- Distant Wind Turbines / Energy Windmills -->
+  <g transform="translate(40, 50)">
+    <line x1="0" y1="35" x2="0" y2="0" stroke="#78909C" stroke-width="1.8"/>
+    <circle cx="0" cy="0" r="2" fill="#455A64"/>
+    <line x1="0" y1="0" x2="-10" y2="-8" stroke="#90A4AE" stroke-width="1.2"/>
+    <line x1="0" y1="0" x2="10" y2="-8" stroke="#90A4AE" stroke-width="1.2"/>
+    <line x1="0" y1="0" x2="0" y2="12" stroke="#90A4AE" stroke-width="1.2"/>
+  </g>
+
+  <!-- Port Island Ground -->
+  <g filter="url(#w4Shadow)">
+    <path d="M30 128 Q150 96 270 128 L260 162 Q150 172 40 162 Z" fill="#D7CCC8"/>
+    <path d="M40 124 Q150 102 260 124 L252 148 Q150 160 48 148 Z" fill="#A5D6A7"/>
+
+    <!-- Inventor's Workshop (Fábrica de Inventos) - Center -->
+    <rect x="122" y="86" width="56" height="42" fill="#ECEFF1" stroke="#78909C" stroke-width="1.2"/>
+    <!-- Sawtooth Factory Roof -->
+    <polygon points="122,86 136,74 136,86 150,74 150,86 164,74 164,86 178,86 178,86" fill="#FF7043" stroke="#D84315" stroke-width="1.2"/>
+    <!-- Chimney with Light Steam -->
+    <rect x="168" y="66" width="8" height="14" fill="#607D8B"/>
+    <circle cx="172" cy="60" r="3" fill="#FFF" opacity="0.7"/>
+    <circle cx="174" cy="52" r="4.5" fill="#FFF" opacity="0.5"/>
+    <!-- Gear Emblem on Workshop Door -->
+    <circle cx="150" cy="110" r="8" fill="#FFA726" stroke="#E65100" stroke-width="1.2"/>
+    <circle cx="150" cy="110" r="4" fill="#ECEFF1"/>
+
+    <!-- Maker Fair Booth (Feria de Emprendedores) - Left -->
+    <rect x="62" y="104" width="38" height="24" fill="#FFF8E1" stroke="#FFE082" stroke-width="1"/>
+    <path d="M58 104 L104 104 L98 94 L64 94 Z" fill="#AB47BC"/>
+    <path d="M66 94 L72 94 L69 104 L63 104 Z M78 94 L84 94 L81 104 L75 104 Z M90 94 L96 94 L93 104 L87 104 Z" fill="#FFD54F"/>
+    <!-- Lemons / Crafts on Display -->
+    <circle cx="72" cy="114" r="3" fill="#FFEE58"/>
+    <circle cx="78" cy="114" r="3" fill="#FFEE58"/>
+    <circle cx="84" cy="114" r="3" fill="#26A69A"/>
+
+    <!-- Creative Crane / Docks - Right -->
+    <g transform="translate(204, 96)">
+      <rect x="0" y="12" width="28" height="20" fill="url(#w4Wood)"/>
+      <!-- Boom / Arm of Crane -->
+      <line x1="14" y1="12" x2="28" y2="-12" stroke="#FF9800" stroke-width="3"/>
+      <line x1="0" y1="12" x2="28" y2="-12" stroke="#FFB74D" stroke-width="1.5"/>
+      <!-- Cable & Cargo Box of Ideas -->
+      <line x1="28" y1="-12" x2="28" y2="4" stroke="#455A64" stroke-width="1.2"/>
+      <rect x="23" y="4" width="10" height="9" fill="#8D6E63" stroke="#5D4037" stroke-width="0.8"/>
+      <text x="28" y="10.5" font-family="Arial" font-size="4" font-weight="bold" fill="#FFD54F" text-anchor="middle">💡</text>
+    </g>
+
+    <!-- Wooden Pier with Inventor Boat -->
+    <rect x="90" y="136" width="120" height="8" rx="2" fill="url(#w4Wood)"/>
+    <line x1="110" y1="144" x2="110" y2="162" stroke="#3E2723" stroke-width="3.5"/>
+    <line x1="190" y1="144" x2="190" y2="162" stroke="#3E2723" stroke-width="3.5"/>
+  </g>
+</svg>

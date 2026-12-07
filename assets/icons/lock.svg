@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="lockBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFCA28"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <linearGradient id="shackle" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#B0BEC5"/>
+      <stop offset="50%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#78909C"/>
+    </linearGradient>
+  </defs>
+  <!-- Shackle -->
+  <path d="M22 26 V18 C22 12.5 26.5 8 32 8 C37.5 8 42 12.5 42 18 V26" fill="none" stroke="url(#shackle)" stroke-width="6" stroke-linecap="round"/>
+  <!-- Body -->
+  <rect x="14" y="24" width="36" height="32" rx="8" fill="url(#lockBody)" stroke="#E65100" stroke-width="2"/>
+  <!-- Keyhole -->
+  <circle cx="32" cy="38" r="4" fill="#3E2723"/>
+  <path d="M30 38 L34 38 L35 48 L29 48 Z" fill="#3E2723"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM3_5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <filter id="locShM3_5" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A237E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM3_5)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#C5CAE9" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM3_5)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#66BB6A"/>
+
+    <!-- Serpentine Park Path -->
+    <path d="M50 104 Q75 92 100 98 T150 92" stroke="#FFE082" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+    <!-- Romantic Wooden Gazebo / Pavilion of Dreams -->
+    <polygon points="90,64 110,64 116,52 84,52" fill="#80DEEA" stroke="#0097A7" stroke-width="1.2"/>
+    <polygon points="84,52 116,52 100,38" fill="#00838F"/>
+    <!-- Pillars of Gazebo -->
+    <line x1="88" y1="64" x2="88" y2="82" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="96" y1="64" x2="96" y2="82" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="104" y1="64" x2="104" y2="82" stroke="#FFFFFF" stroke-width="2"/>
+    <line x1="112" y1="64" x2="112" y2="82" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="84" y="82" width="32" height="4" fill="#ECEFF1"/>
+
+    <!-- Lush Dream Trees -->
+    <circle cx="62" cy="76" r="14" fill="#388E3C"/>
+    <circle cx="58" cy="70" r="10" fill="#4CAF50"/>
+    <line x1="62" y1="84" x2="62" y2="98" stroke="#5D4037" stroke-width="3"/>
+
+    <circle cx="138" cy="74" r="12" fill="#388E3C"/>
+    <circle cx="142" cy="68" r="9" fill="#4CAF50"/>
+    <line x1="138" y1="82" x2="138" y2="96" stroke="#5D4037" stroke-width="3"/>
+
+    <!-- Colorful Flowers -->
+    <circle cx="78" cy="106" r="3" fill="#E91E63"/>
+    <circle cx="86" cy="108" r="3" fill="#FFEB3B"/>
+    <circle cx="120" cy="106" r="3" fill="#AB47BC"/>
+  </g>
+</svg>

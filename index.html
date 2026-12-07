@@ -1,0 +1,1789 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Financiera 🐷💰 — Videojuego Educativo</title>
+  <meta name="description" content="Videojuego interactivo de educación financiera para aprender a ahorrar, presupuestar, emprender e invertir a través de 5 mundos y 35 niveles de aventura.">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aventura Financiera">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/pwa-192.png">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/coin.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/story-mode.css">
+  <link rel="stylesheet" href="css/pro-arcade-suite.css">
+</head>
+
+<body>
+
+  <!-- Fondo animado de burbujas y partículas mágicas -->
+  <div class="bubble-bg" aria-hidden="true"></div>
+
+  <!-- Botón de accesibilidad flotante -->
+  <button id="btn-accessibility" class="btn" type="button" aria-pressed="false" style="position:fixed;top:12px;left:12px;z-index:1000;">
+    🦮 Modo accesible
+  </button>
+
+  <!-- Encabezado / HUD del Videojuego -->
+  <header id="game-header" class="hidden">
+    <div class="header-primary-row">
+      <!-- Botón de Menú Rápido -->
+      <button id="btn-menu" class="btn small" type="button" aria-expanded="false" aria-controls="header-menu-panel">
+        ☰ Menú
+      </button>
+      <!-- Botón Independiente para los Mundos Retro 16-Bit (separado del menú normal) -->
+      <button id="btn-retro-16bit-menu" class="btn small retro-header-launch-btn" type="button"
+              onclick="window.AF.cupheadWorld?.openRetroWorldsMenu()"
+              title="Abrir Zona Independiente de Mundos 16-Bit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="square"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4M8 10v4"/><circle cx="15" cy="11" r="1" fill="#fde047"/><circle cx="18" cy="13" r="1" fill="#fde047"/></svg>
+        <span>Mundos 16-Bit</span>
+      </button>
+      <!-- Botón Independiente para Pigcoin Kart 3D: Autopista Financiera -->
+      <button id="btn-kart-3d-menu" class="btn small kart-header-launch-btn" type="button"
+              onclick="window.showScreen('screen-kart-3d')"
+              title="Abrir Mundo 3D: Pigcoin Kart 3D (Carreras Financieras 1P y 2P)">
+        <span class="kart-launch-crest"><img src="assets/mascots/pig.svg" alt="" width="18" height="18"></span>
+        <span>KART 3D</span>
+        <span class="kart-launch-tag">PRO</span>
+      </button>
+
+      <!-- Saludo y Perfil Rápido -->
+      <div class="header-greeting" id="header-greeting" aria-live="polite">
+        <span class="header-greeting-label">Aventurero:</span>
+        <strong id="player-name-chip">amigo</strong>
+        <span class="player-title-badge" id="player-rank-badge">Novato Financiero</span>
+        <button id="rural-mode-hud-badge" class="rural-hud-pill hidden" type="button" onclick="window.AF.ruralMode?.openRuralStatusModal()" title="Estás en Modo Comunidades Rurales (clic para ver opciones o cambiar a Estándar)">
+          🌾 Modo Rural
+        </button>
+      </div>
+
+      <!-- Mascota Activa en Header -->
+      <div class="mascot" id="mascot" title="Tu mascota compañera">
+        <span class="mascot-accessory-left"></span>
+        <div class="mascot-img-wrap">
+          <img id="mascot-img" src="assets/mascots/pig.svg" alt="Mascota" width="46" height="46">
+          <span class="mascot-emoji" style="display:none;">🐷</span>
+        </div>
+        <span class="mascot-accessory-right"></span>
+        <span id="mascot-message">¡Hola!</span>
+      </div>
+
+      <!-- Estadísticas Principales (Monedas, Racha, Progreso) -->
+      <div class="stats">
+        <div class="stat-pill coins-pill" aria-label="Monedas disponibles">
+          <img src="assets/icons/coin.svg" alt="Moneda" width="24" height="24" class="stat-icon-img">
+          <span id="coin-count" aria-live="polite">100</span>
+        </div>
+        <div class="stat-pill streak-pill" aria-label="Racha de aciertos">
+          <img src="assets/icons/streak.svg" alt="Racha" width="20" height="20" class="stat-icon-img">
+          <span>Racha <strong id="streak-count">0</strong></span>
+        </div>
+        <div class="stat-pill best-streak-pill" aria-label="Mejor racha alcanzada">
+          <img src="assets/icons/trophy.svg" alt="Trofeo" width="20" height="20" class="stat-icon-img">
+          <span>Mejor <strong id="best-streak-count">0</strong></span>
+        </div>
+
+        <div class="header-progress-wrap">
+          <div class="progress-label-row">
+            <span><span id="header-world-label">Mundo 1 • Islas:</span> <strong id="header-islands-ratio">0/11</strong></span>
+          </div>
+          <div class="progress-container" role="progressbar" aria-label="Islas educativas completadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Desplegable de Navegación y Ajustes Organizado por Categorías con Iconos SVG -->
+    <div id="header-menu-panel" class="header-menu-panel hidden">
+      <div class="menu-organized-grid">
+        <!-- Categoría 1: Exploración y Aventura -->
+        <div class="menu-category-box">
+          <span class="menu-category-label">EXPLORACIÓN Y AVENTURA</span>
+          <div class="menu-category-btns">
+            <button id="btn-header-map" class="menu-svg-btn" type="button" onclick="showScreen('screen-map')">
+              <img src="assets/icons/map.svg" width="20" height="20" alt="">
+              <span>Mapa Actual</span>
+            </button>
+            <button id="btn-nav-worlds-header" class="menu-svg-btn" type="button" onclick="showScreen('screen-worlds')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#0284c7;"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>5 Mundos</span>
+            </button>
+            <button id="btn-nav-missions-header" class="menu-svg-btn" type="button" onclick="showScreen('screen-missions')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#ea580c;"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span>Misiones</span>
+            </button>
+            <button id="btn-budget-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-budget')">
+              <img src="assets/icons/budget.svg" width="20" height="20" alt="">
+              <span>Presupuesto</span>
+            </button>
+            <button id="btn-timelab-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-timelab')" style="border-color:#16a34a;color:#15803d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span>Viaje del Dinero</span>
+            </button>
+            <button id="btn-story-intro-menu" class="menu-svg-btn" type="button" onclick="document.getElementById('header-menu-panel')?.classList.add('hidden'); window.AF.storyMode?.playIntroCinematic(null, true)" style="border-color:#f59e0b;color:#b45309;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span>Modo Historia</span>
+            </button>
+            <button id="btn-rey-deuda-menu" class="menu-svg-btn hidden" type="button" onclick="document.getElementById('header-menu-panel')?.classList.add('hidden'); window.AF.reyDeudaBoss?.startFinalBattle()" style="border-color:#be123c;color:#9f1239;background:linear-gradient(135deg,#fff1f2,#fef3c7);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color:#be123c;"><path d="M3 18h18l-2-10-4 4-3-6-3 6-4-4-2 10z"/></svg>
+              <span>Batalla Final: Rey Deuda</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categoría 2: Mascota, Tienda y Colecciones -->
+        <div class="menu-category-box">
+          <span class="menu-category-label">MASCOTA, TIENDA Y ÁLBUM</span>
+          <div class="menu-category-btns">
+            <button id="btn-store" class="menu-svg-btn" type="button" onclick="showScreen('screen-store')">
+              <img src="assets/icons/store.svg" width="20" height="20" alt="">
+              <span>Tienda</span>
+            </button>
+            <button id="btn-pet-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-pet')">
+              <img src="assets/icons/pet.svg" width="20" height="20" alt="">
+              <span>Mi Mascota</span>
+            </button>
+            <button id="btn-nav-inventory-header" class="menu-svg-btn" type="button" onclick="showScreen('screen-inventory')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#16a34a;"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              <span>Inventario y Plaza</span>
+            </button>
+            <button id="btn-cards-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-cards')">
+              <img src="assets/icons/cards.svg" width="20" height="20" alt="">
+              <span>Mis Cartas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Categoría 3: Recreo, Duelo y Aprendizaje -->
+        <div class="menu-category-box">
+          <span class="menu-category-label">ARCADE, PERFIL Y BIBLIOTECA</span>
+          <div class="menu-category-btns">
+            <button id="btn-arcade-menu" class="menu-svg-btn menu-svg-btn-highlight" type="button" onclick="showScreen('screen-arcade')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1" fill="currentColor"/><circle cx="17" cy="13" r="1" fill="currentColor"/></svg>
+              <span>Sala de Minijuegos</span>
+            </button>
+            <button id="btn-newspaper-menu" class="menu-svg-btn" type="button" onclick="window.AF.proFeatures?.openNewspaperModal()" style="border-color:#d97706;color:#92400e;">
+              <span style="font-size:1.1rem;line-height:1;">📰</span>
+              <span>El Diario Moneda</span>
+            </button>
+            <button id="btn-tourney-menu" class="menu-svg-btn" type="button" onclick="window.AF.proFeatures?.openClassroomTournament()" style="border-color:#7c3aed;color:#6d28d9;">
+              <span style="font-size:1.1rem;line-height:1;">🏟️</span>
+              <span>Torneo de Salón</span>
+            </button>
+            <button id="btn-profile-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-profile')">
+              <img src="assets/icons/profile.svg" width="20" height="20" alt="">
+              <span>Perfil y Boleta</span>
+            </button>
+            <button id="btn-vocabulary" class="menu-svg-btn" type="button" onclick="showScreen('screen-vocabulary')">
+              <img src="assets/icons/info.svg" width="20" height="20" alt="">
+              <span>Vocabulario</span>
+            </button>
+            <button id="btn-info" class="menu-svg-btn" type="button" onclick="showScreen('screen-info')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#7c3aed;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Cultura</span>
+            </button>
+            <button id="btn-music-menu" class="menu-svg-btn" type="button" onclick="showScreen('screen-music')">
+              <img src="assets/icons/music.svg" width="20" height="20" alt="">
+              <span>Música</span>
+            </button>
+            <button id="btn-offline-menu" class="menu-svg-btn" type="button" onclick="window.AF.main?.openOfflineDownloadModal()" style="border-color:#0284c7;color:#0284c7;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Descargar .ZIP</span>
+            </button>
+            <button id="btn-more-menu" class="menu-svg-btn" type="button" onclick="window.AF.i18n?.openMoreMenuModal()" style="border-color:#16a34a;color:#15803d;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span>Más</span>
+              <span id="more-lang-active-badge" style="margin-left:auto;font-size:0.65rem;padding:2px 6px;border-radius:999px;background:#0284c7;color:#fff;font-weight:900;">ES</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <button id="btn-theme" class="btn small" type="button">🌙 Tema oscuro</button>
+        <button id="btn-music" class="btn small" type="button" aria-pressed="false">🎵 Música OFF</button>
+        <button id="btn-effects" class="btn small" type="button" aria-pressed="true">🔔 Efectos ON</button>
+        <label class="slider-label" for="volume-slider">
+          <span>Vol:</span>
+          <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Volumen de la música">
+          <span id="volume-display" role="status">35%</span>
+        </label>
+        <button id="btn-voice" class="btn small" type="button" aria-pressed="true">🗣️ Voz ON</button>
+        <button id="btn-rural-mode-toggle" class="btn small" type="button" aria-pressed="false" onclick="window.AF.ruralMode?.toggleRuralMode()">🌾 Modo Rural: OFF</button>
+        <button id="btn-reset-progress" class="btn small btn-danger" type="button">Reiniciar progreso</button>
+      </div>
+    </div>
+
+    <!-- Botón Rápido Volver al Mapa -->
+    <button id="btn-back-map" class="btn small hidden">🗺️ Volver al Mapa</button>
+  </header>
+
+  <!-- Contenedor para Confeti -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- Contenedor Principal de Pantallas -->
+  <main id="game-container">
+    <p id="screen-announcement" class="sr-only" role="status" aria-live="polite"></p>
+
+    <!-- ========================================== -->
+    <!-- 1. PANTALLA DE INICIO CINEMÁTICA (DÍA/NOCHE)-->
+    <!-- ========================================== -->
+    <section id="screen-home" class="screen active">
+      <div class="cinematic-home-stage">
+        <!-- Escena Vectorial Cinemática de DÍA (Tema Claro) -->
+        <svg class="cinematic-bg-scene cine-scene-day" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="daySkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0284c7"/>
+              <stop offset="45%" stop-color="#38bdf8"/>
+              <stop offset="82%" stop-color="#bae6fd"/>
+              <stop offset="100%" stop-color="#fef3c7"/>
+            </linearGradient>
+            <radialGradient id="daySunGlow" cx="50%" cy="52%" r="48%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+              <stop offset="28%" stop-color="#fef08a" stop-opacity="0.72"/>
+              <stop offset="65%" stop-color="#fde047" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="dayIslandGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#34d399"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <linearGradient id="dayWaveBack" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#0284c7" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="dayWaveFront" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.94"/>
+              <stop offset="100%" stop-color="#0369a1" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo soleado y resplandor cálido -->
+          <rect width="1200" height="540" fill="url(#daySkyGrad)"/>
+          <circle cx="600" cy="270" r="330" fill="url(#daySunGlow)" class="cine-sun-pulse"/>
+
+          <!-- Nubes blancas esponjosas flotando -->
+          <g fill="#ffffff" opacity="0.82" class="cine-cloud-drift">
+            <ellipse cx="190" cy="115" rx="88" ry="24"/>
+            <ellipse cx="230" cy="102" rx="54" ry="22"/>
+            <ellipse cx="150" cy="108" rx="44" ry="18"/>
+            <ellipse cx="960" cy="105" rx="96" ry="26"/>
+            <ellipse cx="1010" cy="92" rx="58" ry="22"/>
+            <ellipse cx="915" cy="98" rx="46" ry="18"/>
+            <ellipse cx="560" cy="76" rx="68" ry="18" opacity="0.65"/>
+          </g>
+
+          <!-- Islas tropicales verdes con palmeras y faro soleado bien visible a la derecha -->
+          <path d="M -20 395 Q 95 295 225 362 Q 295 322 375 398 L -20 425 Z" fill="url(#dayIslandGrad)" opacity="0.88"/>
+          <path d="M 855 398 Q 955 280 1075 296 Q 1145 270 1230 392 L 1230 425 L 855 425 Z" fill="url(#dayIslandGrad)" opacity="0.92"/>
+          <!-- Faro rojo y blanco en la colina derecha -->
+          <g transform="translate(1062, 198)">
+            <polygon points="8,14 -165,-38 -165,24" fill="#fef08a" opacity="0.22" class="cine-beacon-beam"/>
+            <rect x="0" y="18" width="18" height="72" rx="3" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+            <rect x="0" y="30" width="18" height="14" fill="#ef4444"/>
+            <rect x="0" y="58" width="18" height="14" fill="#ef4444"/>
+            <rect x="-3" y="14" width="24" height="5" rx="2" fill="#dc2626"/>
+            <rect x="3" y="4" width="12" height="10" rx="2" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/>
+            <polygon points="-2,4 9,-8 20,4" fill="#dc2626"/>
+          </g>
+
+          <!-- Olas turquesa animadas en dos capas -->
+          <path class="cine-wave-slow" d="M -120 415 Q 40 385 200 415 T 520 415 T 840 415 T 1160 415 T 1480 415 L 1480 540 L -120 540 Z" fill="url(#dayWaveBack)"/>
+          <path class="cine-wave-fast" d="M -120 448 Q 30 424 180 448 T 480 448 T 780 448 T 1080 448 T 1380 448 L 1380 540 L -120 540 Z" fill="url(#dayWaveFront)"/>
+        </svg>
+
+        <!-- Escena Vectorial Cinemática de NOCHE (Tema Oscuro) -->
+        <svg class="cinematic-bg-scene cine-scene-night" viewBox="0 0 1200 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="cineSkyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#071936"/>
+              <stop offset="48%" stop-color="#0c3c78"/>
+              <stop offset="82%" stop-color="#0284c7"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <radialGradient id="cineSunGlow" cx="50%" cy="62%" r="48%">
+              <stop offset="0%" stop-color="#fef08a" stop-opacity="0.92"/>
+              <stop offset="32%" stop-color="#fbbf24" stop-opacity="0.45"/>
+              <stop offset="68%" stop-color="#f97316" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#0c3c78" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="cineWaveBack" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0369a1" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.96"/>
+            </linearGradient>
+            <linearGradient id="cineWaveFront" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#075985" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Cielo nocturno y resplandor dorado -->
+          <rect width="1200" height="540" fill="url(#cineSkyGrad)"/>
+          <circle cx="600" cy="320" r="340" fill="url(#cineSunGlow)" class="cine-sun-pulse"/>
+
+          <!-- Estrellas titilantes -->
+          <g fill="#fef9c3" class="cine-stars-group">
+            <circle cx="110" cy="70" r="2.2"/><circle cx="240" cy="48" r="1.6"/><circle cx="380" cy="92" r="2.4"/>
+            <circle cx="520" cy="44" r="1.8"/><circle cx="710" cy="64" r="2.2"/><circle cx="860" cy="42" r="2.6"/>
+            <circle cx="990" cy="88" r="1.8"/><circle cx="1110" cy="56" r="2.2"/><circle cx="170" cy="145" r="1.5"/>
+            <circle cx="940" cy="148" r="1.6"/><circle cx="1060" cy="130" r="2.0"/>
+          </g>
+
+          <!-- Siluetas de Islas del Archipiélago en el horizonte -->
+          <path d="M -20 390 Q 90 290 220 360 Q 290 320 370 395 L -20 420 Z" fill="#0f294a" opacity="0.65"/>
+          <path d="M 855 398 Q 955 280 1075 296 Q 1145 270 1230 392 L 1230 425 L 855 425 Z" fill="#0f294a" opacity="0.78"/>
+          <!-- Faro nocturno en la colina derecha con haz de luz giratorio bien visible -->
+          <g transform="translate(1062, 198)">
+            <polygon points="8,12 -210,-48 -210,32" fill="#fef08a" opacity="0.26" class="cine-beacon-beam"/>
+            <rect x="0" y="18" width="18" height="72" rx="3" fill="#e2e8f0" opacity="0.88"/>
+            <rect x="0" y="30" width="18" height="14" fill="#94a3b8" opacity="0.7"/>
+            <rect x="0" y="58" width="18" height="14" fill="#94a3b8" opacity="0.7"/>
+            <rect x="-3" y="14" width="24" height="5" rx="2" fill="#475569"/>
+            <circle cx="9" cy="10" r="7" fill="#fef08a" opacity="0.95"/>
+            <polygon points="-2,4 9,-8 20,4" fill="#334155"/>
+          </g>
+
+          <!-- Nubes nocturnas suaves -->
+          <g fill="#ffffff" opacity="0.14" class="cine-cloud-drift">
+            <ellipse cx="220" cy="135" rx="95" ry="22"/>
+            <ellipse cx="265" cy="126" rx="60" ry="18"/>
+            <ellipse cx="910" cy="118" rx="110" ry="24"/>
+            <ellipse cx="965" cy="108" rx="68" ry="18"/>
+          </g>
+
+          <!-- Olas nocturnas animadas -->
+          <path class="cine-wave-slow" d="M -120 415 Q 40 385 200 415 T 520 415 T 840 415 T 1160 415 T 1480 415 L 1480 540 L -120 540 Z" fill="url(#cineWaveBack)"/>
+          <path class="cine-wave-fast" d="M -120 448 Q 30 424 180 448 T 480 448 T 780 448 T 1080 448 T 1380 448 L 1380 540 L -120 540 Z" fill="url(#cineWaveFront)"/>
+        </svg>
+
+        <!-- Botón rápido Día / Noche en la esquina de la portada -->
+        <button id="btn-home-theme-toggle" class="cine-theme-corner-btn" type="button" onclick="document.getElementById('btn-theme')?.click()" title="Cambiar entre portada de Día y Noche">
+          <svg class="icon-to-night" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-to-day" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <span class="label-to-night">Modo Noche</span>
+          <span class="label-to-day">Modo Día</span>
+        </button>
+
+        <!-- Contenido Principal Hero sobre la Cinemática -->
+        <div class="cinematic-hero-content">
+          <div class="cine-hero-emblem">
+            <div class="cine-hero-ring"></div>
+            <img src="assets/mascots/pig.svg" alt="Pigcoin" class="cine-hero-pig">
+            <img src="assets/icons/coin.svg" alt="" class="cine-orbit-coin c1">
+            <img src="assets/icons/coin.svg" alt="" class="cine-orbit-coin c2">
+            <img src="assets/icons/trophy.svg" alt="" class="cine-orbit-coin c3">
+          </div>
+
+          <h1 class="cine-main-title">AVENTURA FINANCIERA</h1>
+          <p class="cine-hero-subtitle">
+            Zarpa con <strong>Pigcoin</strong> a través de 5 mundos interactivos. Aprende a ahorrar, presupuestar, emprender e invertir mientras construyes tu propia plaza y desbloqueas diplomas oficiales.
+          </p>
+
+          <!-- Botones Principales de Acción -->
+          <div class="cine-cta-row">
+            <button id="btn-start" class="btn large cine-btn-play pulse-anim" type="button">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              <span>¡Comenzar la Aventura!</span>
+            </button>
+            <button id="btn-continue-game" class="btn large cine-btn-continue hidden" type="button" onclick="window.AF.ruralMode ? window.AF.ruralMode.enterStandardAdventure('screen-map') : showScreen('screen-map')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
+              <span>Continuar Partida</span>
+            </button>
+          </div>
+
+          <!-- Indicadores visuales compactos -->
+          <div class="cine-stats-strip">
+            <div class="cine-stat-chip">
+              <img src="assets/icons/map.svg" width="18" height="18" alt="">
+              <span>5 Mundos y Exámenes</span>
+            </div>
+            <div class="cine-stat-chip">
+              <img src="assets/icons/pet.svg" width="18" height="18" alt="">
+              <span>11 Mascotas Vestibles</span>
+            </div>
+            <div class="cine-stat-chip">
+              <img src="assets/icons/cards.svg" width="18" height="18" alt="">
+              <span>42 Cartas Coleccionables</span>
+            </div>
+            <div class="cine-stat-chip">
+              <img src="assets/icons/trophy.svg" width="18" height="18" alt="">
+              <span>Diplomas y Boleta PDF</span>
+            </div>
+          </div>
+
+          <!-- Dock Integrado dentro de la Portada Cinemática (Perfiles + Respaldo / Descarga .ZIP) -->
+          <div class="cine-integrated-dock">
+            <div class="profile-slots-card cine-profiles-panel">
+              <div class="cine-panel-heading">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Selector de Jugador / Modo Escuela (4 Perfiles)</span>
+              </div>
+              <div id="home-profile-slots-bar" class="cine-slots-grid"></div>
+            </div>
+
+            <div class="cine-utility-bar">
+              <button class="cine-util-btn" type="button" onclick="window.AF.i18n?.openMoreMenuModal()" style="border-color:#16a34a;color:#15803d;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span id="home-lang-chip-label">Idioma: Español</span>
+              </button>
+              <button id="btn-install-pwa" class="cine-util-btn cine-util-primary" type="button" onclick="window.AF.main?.openOfflineDownloadModal()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Descargar Sin Conexión (.ZIP)</span>
+              </button>
+              <button class="cine-util-btn" type="button" onclick="exportSaveData()">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                <span>Exportar Progreso</span>
+              </button>
+              <label class="cine-util-btn file-upload-label">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Importar Partida</span>
+                <input type="file" id="file-import-save" accept=".json" style="display:none;" onchange="importSaveData(event)">
+              </label>
+            </div>
+
+            <!-- Botón Especial hasta abajo de la Pantalla Principal: Modo Comunidades Rurales -->
+            <div class="cine-rural-footer-wrap">
+              <button id="btn-start-rural" class="cine-rural-cta-btn" type="button" onclick="window.AF.ruralMode?.enterRuralAdventure()">
+                <span class="cine-rural-icon-badge" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 22 16 8"/>
+                    <path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+                    <path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+                    <path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>
+                    <path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/>
+                  </svg>
+                </span>
+                <span class="cine-rural-btn-copy">
+                  <strong>Aventura Financiera orientada a Comunidades Rurales</strong>
+                  <small>Adapta los niveles, ejemplos e íconos a la vida cotidiana rural y comunitaria</small>
+                </span>
+                <span class="cine-rural-arrow" aria-hidden="true">➔</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. PANTALLA DE INTRODUCCIÓN Y TUTORIAL     -->
+    <!-- ========================================== -->
+    <section id="screen-intro" class="screen hidden">
+      <div class="intro-shell">
+        <div id="sv-intro-harbor-stage"></div>
+        <h2>¡Hola! Soy Pigcoin</h2>
+        <p id="intro-message">Escribe tu nombre o apodo para zarpar:</p>
+        
+        <div class="nickname-box">
+          <input type="text" id="intro-text" maxlength="16" aria-label="Apodo para el juego" placeholder="Tu nombre (ej. Alex)...">
+        </div>
+
+        <div class="intro-btns-row">
+          <button id="btn-intro-next" class="btn large">Siguiente paso ➔</button>
+          <button id="btn-intro-back" class="btn small" type="button">Volver al inicio</button>
+        </div>
+        <p id="intro-explanation" class="intro-explanation"></p>
+
+        <!-- Tarjeta de Tutorial Interactivo (Simplificado a 2 pasos con temporizador de lectura) -->
+        <div id="intro-tutorial-card" class="tutorial-card hidden">
+          <span id="tutorial-badge" class="tutorial-badge">Paso 1/2</span>
+          <h3 id="tutorial-title" class="tutorial-title">Ahorro - Metas</h3>
+          <p id="tutorial-text" class="tutorial-text"></p>
+          <ul id="tutorial-points" class="tutorial-points"></ul>
+          <div id="tutorial-dots" class="tutorial-dots"></div>
+          <p id="tutorial-timer-msg" class="tutorial-timer-msg" aria-live="polite"></p>
+          <div class="tutorial-btn-row">
+            <button id="btn-tutorial-next" class="btn large hidden">Siguiente paso ➔</button>
+            <button id="btn-intro-start" class="btn large hidden">¡Entrar al Mapa! 🗺️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. MAPA PRINCIPAL: LAS 11 ISLAS            -->
+    <!-- ========================================== -->
+    <section id="screen-map" class="screen hidden">
+      <div class="map-header-banner">
+        <h2 id="map-world-title">🗺️ Mundo 1: El Archipiélago Original</h2>
+        <p class="map-subtitle" id="map-world-subtitle">Recorre las 11 islas fundacionales. Completa retos y desbloquea nuevos mundos.</p>
+        <div id="map-rural-mode-banner" class="map-rural-banner hidden">
+          <span>🌾 Modo Comunidades Rurales activo — Retos adaptados a la vida del campo y tu comunidad</span>
+        </div>
+      </div>
+
+      <!-- Barra de Selector de Mundos -->
+      <nav id="world-switcher-nav" class="world-switcher-nav" aria-label="Selector de mundos"></nav>
+
+      <!-- Panel de Misiones Diarias NPC + Regalo Diario 7 Días -->
+      <div class="npc-panel">
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn small" id="btn-toggle-missions" type="button" aria-expanded="false" aria-controls="missions-panel">
+            🗂️ Misiones Diarias del Gremio
+          </button>
+          <button class="btn small ef-daily-trigger-btn" id="btn-daily-chest-map" type="button" onclick="window.AF.extraFeatures?.openDailyChestModal()">
+            🎁 Regalo Diario (7 Días)
+          </button>
+        </div>
+        <div id="missions-panel" class="missions-drawer hidden">
+          <div class="npc-mission-actions">
+            <button class="btn small npc-btn" id="btn-npc-neighbor">🧑‍🌾 Vecino: Pedir misión</button>
+            <button class="btn small npc-btn" id="btn-npc-teacher">👩‍🏫 Maestro: Pedir misión</button>
+          </div>
+          <p id="npc-quest" role="status" aria-live="polite" class="npc-quest-text"></p>
+        </div>
+      </div>
+
+      <!-- Mapa Mundial Visual con Islas Flotantes -->
+      <div class="world-map-container region-theme-m1">
+        <!-- SVG Camino Conector de Aventura -->
+        <svg class="map-path-svg" viewBox="0 0 1000 680" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="pathGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD54F" stop-opacity="0.8"/>
+              <stop offset="50%" stop-color="#FFA000" stop-opacity="0.9"/>
+              <stop offset="100%" stop-color="#FF6F00" stop-opacity="0.8"/>
+            </linearGradient>
+          </defs>
+          <!-- Línea de sendero de aventura uniendo las 11 islas -->
+          <path d="M 120 120 Q 280 60 420 130 T 720 100 T 900 220 Q 750 320 540 280 T 200 360 Q 150 480 340 500 T 680 480 Q 820 560 880 600" 
+                fill="none" stroke="url(#pathGradient)" stroke-width="8" stroke-dasharray="14,10" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Cuadrícula / Disposición de Islas de Aventura -->
+        <div class="map-grid beach-map" id="map-islands-grid">
+
+          <!-- Isla 1 -->
+          <button class="level-btn island-card" data-level="1" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-1.svg" alt="Isla 1" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 1</span>
+              <strong class="island-name">¿Necesidad o deseo?</strong>
+              <span class="island-status-pill">Disponible</span>
+            </div>
+          </button>
+
+          <!-- Isla 2 -->
+          <button class="level-btn island-card locked" data-level="2" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-2.svg" alt="Isla 2" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 2</span>
+              <strong class="island-name">Mi presupuesto</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 3 -->
+          <button class="level-btn island-card locked" data-level="3" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-3.svg" alt="Isla 3" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 3</span>
+              <strong class="island-name">Decidir con calma</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 4 -->
+          <button class="level-btn island-card locked" data-level="4" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-4.svg" alt="Isla 4" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 4</span>
+              <strong class="island-name">Monedas en acción</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 5 -->
+          <button class="level-btn island-card locked" data-level="5" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-5.svg" alt="Isla 5" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 5</span>
+              <strong class="island-name">Ahorrar para una meta</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 6 -->
+          <button class="level-btn island-card locked" data-level="6" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-6.svg" alt="Isla 6" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 6</span>
+              <strong class="island-name">Comparar precios</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 7 -->
+          <button class="level-btn island-card locked" data-level="7" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-7.svg" alt="Isla 7" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 7</span>
+              <strong class="island-name">Plan de 30 días</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 8 -->
+          <button class="level-btn island-card locked" data-level="8" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-8.svg" alt="Isla 8" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 8</span>
+              <strong class="island-name">Compras inteligentes</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 9 -->
+          <button class="level-btn island-card locked" data-level="9" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-9.svg" alt="Isla 9" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 9</span>
+              <strong class="island-name">Elegir lo mejor</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 10 -->
+          <button class="level-btn island-card locked" data-level="10" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-10.svg" alt="Isla 10" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 10</span>
+              <strong class="island-name">Memoria del ahorro</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+          <!-- Isla 11 -->
+          <button class="level-btn island-card locked island-card-final" data-level="11" type="button">
+            <div class="island-img-wrap">
+              <img src="assets/islands/island-11.svg" alt="Isla 11" class="island-thumb">
+            </div>
+            <div class="island-info-badge">
+              <span class="island-num">Isla 11 🏆</span>
+              <strong class="island-name">Resumen Maestro</strong>
+              <span class="island-status-pill">Bloqueada</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal Detallado de Isla al hacer clic -->
+    <div id="island-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="island-modal-title">
+      <div class="island-modal-card">
+        <button id="btn-island-modal-close" class="modal-close-btn" type="button" aria-label="Cerrar modal">✕</button>
+        <div class="island-modal-banner">
+          <img id="island-modal-img" src="assets/islands/island-1.svg" alt="Ilustración de la isla">
+        </div>
+        <div class="island-modal-content">
+          <span id="island-modal-category" class="badge-pill">Tema Financiero</span>
+          <h3 id="island-modal-title">Nombre de la Isla</h3>
+          <p id="island-modal-desc">Descripción pedagógica detallada del desafío.</p>
+
+          <div class="island-modal-details-grid">
+            <div class="detail-box">
+              <span class="detail-label">🎯 Retos:</span>
+              <strong id="island-modal-sublevels">3 Subniveles</strong>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">💰 Recompensa:</span>
+              <strong id="island-modal-reward">Hasta 70 monedas</strong>
+            </div>
+            <div class="detail-box">
+              <span class="detail-label">📊 Progreso:</span>
+              <strong id="island-modal-progress">0%</strong>
+            </div>
+          </div>
+
+          <div class="island-modal-actions">
+            <button id="btn-island-modal-play" class="btn large">¡Comenzar Nivel! 🌱</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 4. PANTALLA DE LECCIÓN PREVIA              -->
+    <!-- ========================================== -->
+    <section id="screen-lesson" class="screen hidden">
+      <div class="lesson-card-wrapper">
+        <div id="ef-lesson-world-banner" class="ef-lesson-world-banner w-1">
+          <div>
+            <span id="ef-lesson-world-pill" class="ef-lesson-world-pill">🏝️ Mundo 1 • Misión</span>
+            <h2 id="lesson-title">Lección</h2>
+          </div>
+          <div id="lesson-emoji" class="ef-lesson-island-badge">🌟</div>
+        </div>
+
+        <div class="ef-lesson-inner-body">
+          <div class="ef-lesson-mentor-row">
+            <div class="ef-lesson-mentor-avatar">
+              <img id="ef-lesson-mentor-img" src="assets/mascots/pig.svg" alt="Mentor de la misión">
+            </div>
+            <div class="ef-lesson-speech">
+              <div id="ef-lesson-mentor-tag" class="ef-lesson-mentor-tag">🐷 Pigcoin te explica esta misión:</div>
+              <p id="lesson-text" class="lesson-text-body"></p>
+            </div>
+            <button id="btn-lesson-speak" class="btn small tl-speak-btn" type="button" title="Escuchar lección" aria-label="Escuchar lección">🔊</button>
+          </div>
+
+          <h4 class="ef-lesson-tips-heading">💡 3 Claves para dominar este reto:</h4>
+          <ul id="lesson-tips" class="ef-lesson-tips-grid"></ul>
+
+          <div class="lesson-actions-row">
+            <button id="btn-start-lesson" class="btn large pulse-anim">¡Comenzar nivel! ➔</button>
+            <button class="btn small btn-outline-soft" onclick="showScreen('screen-map')">Volver al mapa</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. PANTALLA DEL JUEGO / ACTIVIDADES        -->
+    <!-- ========================================== -->
+    <section id="screen-game" class="screen hidden">
+      <div class="game-hud-bar">
+        <span class="level-indicator-tag" id="level-indicator-tag">Isla 1</span>
+        <h2 id="game-title">Actividad</h2>
+        <button id="btn-repeat-game-instructions" class="btn small" type="button">🔊 Repetir instrucciones</button>
+      </div>
+
+      <!-- Barra de Progreso por Pasos + Mascota Vectorial Reaccionando en Vivo -->
+      <div id="game-top-companion-row" class="game-top-companion-row">
+        <div class="game-steps-track-wrap">
+          <div class="game-steps-label">
+            <span id="game-steps-text">Paso 1 de 3</span>
+            <span>Avance del Reto</span>
+          </div>
+          <div id="game-steps-bars" class="game-steps-bars"></div>
+        </div>
+        <div class="game-live-pet-buddy">
+          <div id="game-buddy-avatar-wrap" class="game-live-pet-avatar">
+            <img id="game-buddy-img" src="assets/mascots/pig.svg" alt="Tu mascota">
+          </div>
+          <span id="game-buddy-bubble" class="game-live-pet-bubble">Pigcoin te acompaña</span>
+        </div>
+      </div>
+
+      <p id="game-instructions" class="game-instructions-box"></p>
+      
+      <!-- Área Dinámica del Minijuego -->
+      <div id="game-area"></div>
+
+      <!-- Notificaciones y Retroalimentación Pedagógica -->
+      <p id="game-feedback" class="hidden" role="status" aria-live="polite" tabindex="-1"></p>
+
+      <!-- Mensaje Motivacional del Cerdito -->
+      <div id="motivational-character" class="motivational-character hidden">
+        <div class="char-bubble">
+          <img src="assets/mascots/pig.svg" width="38" height="38" alt="Pigcoin">
+        </div>
+        <div class="char-message"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 6. PANTALLA DE NIVEL COMPLETADO            -->
+    <!-- ========================================== -->
+    <section id="screen-complete" class="screen hidden">
+      <div class="celebration-card">
+        <div id="vp-victory-stars" class="vp-victory-stars-row" aria-label="Estrellas ganadas"></div>
+        <div class="celebration-mascot-row">
+          <div class="vp-victory-duo">
+            <img src="assets/icons/trophy.svg" alt="Trofeo" width="76" height="76" class="trophy-bounce">
+            <div class="vp-victory-pet-stage">
+              <img id="vp-complete-pet-img" src="assets/mascots/pig.svg" alt="Tu mascota festejando" class="vp-victory-pet-img">
+            </div>
+          </div>
+        </div>
+        <h2 id="complete-level-title">¡Nivel Completado!</h2>
+        <p id="complete-message">¡Gran trabajo! Has ganado:</p>
+        <div id="complete-coins-earned" class="coin-earned-box" style="font-size:1.6rem;font-weight:700;color:var(--orange-accent);padding:12px 0;"></div>
+        <div id="vp-victory-xp-box" class="vp-victory-xp-box"></div>
+        <div id="complete-conclusion-box" class="complete-conclusion-box"></div>
+        <button id="btn-complete-next" class="btn large" type="button">Volver al mapa 🗺️</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 7. PANTALLA DE RESUMEN FINAL / DIPLOMA     -->
+    <!-- ========================================== -->
+    <section id="screen-summary" class="screen hidden">
+      <div class="summary-horizontal-container">
+        
+        <!-- Contenedor Oficial del Diploma Imprimible (Formato Horizontal / Landscape) -->
+        <div class="diploma-landscape-frame" id="certificate-print-area">
+          <div class="diploma-outer-border">
+            <div class="diploma-inner-border">
+              
+              <!-- Columna Lateral Izquierda (Medalla Oficial, Sello y Firma) -->
+              <aside class="diploma-side-panel">
+                <div class="diploma-side-badge-wrap">
+                  <img id="diploma-badge-img" src="assets/badges/badge-master.svg" alt="Medalla Oficial de Graduación" class="diploma-medal-img">
+                </div>
+                
+                <div class="diploma-gold-ribbon">
+                  <span>CERTIFICACIÓN OFICIAL</span>
+                </div>
+
+                <div class="diploma-stamps-group">
+                  <div class="diploma-mini-stamp">
+                    <img src="assets/icons/seal-check.svg" alt="" width="20" height="20">
+                    <span id="diploma-stamp-levels">11/11 Islas</span>
+                  </div>
+                  <div class="diploma-mini-stamp">
+                    <img src="assets/icons/coin.svg" alt="" width="20" height="20">
+                    <span id="diploma-stamp-coins">Monedas</span>
+                  </div>
+                </div>
+
+                <div class="diploma-host-signature-block">
+                  <div class="diploma-host-avatar-wrap">
+                    <img id="diploma-host-avatar" src="assets/mascots/pig.svg" alt="Anfitrión" width="46" height="46">
+                  </div>
+                  <div class="diploma-sign-decor-line"></div>
+                  <strong id="diploma-host-name">Pigcoin</strong>
+                  <small id="diploma-host-role">Anfitrión y Mentor Oficial</small>
+                </div>
+              </aside>
+
+              <!-- Columna Principal Derecha (Cuerpo Oficial del Certificado) -->
+              <div class="diploma-body-panel">
+                <div class="diploma-formal-header">
+                  <span>REPÚBLICA DE AVENTURA FINANCIERA • ACADEMIA NACIONAL DE EDUCACIÓN ECONÓMICA</span>
+                </div>
+
+                <h2 id="diploma-title" class="diploma-formal-title">CERTIFICADO DE MAESTRÍA FINANCIERA</h2>
+                <div id="diploma-world-subtitle" class="diploma-world-badge-tag">Mundo 1: El Archipiélago Original</div>
+
+                <p class="diploma-grant-line">Se confiere con honor, distinción y reconocimiento académico a:</p>
+                <h3 id="cert-player-name" class="diploma-student-name">Aventurero Maestro</h3>
+
+                <p id="diploma-desc-text" class="diploma-merit-desc">
+                  Por demostrar constancia, pensamiento crítico, hábitos de ahorro sistemático y dominio integral en la toma de decisiones económicas.
+                </p>
+
+                <!-- Competencias Acreditadas (2 Columnas Compactas Horizontales) -->
+                <div class="diploma-skills-wrapper">
+                  <span class="diploma-skills-heading">🎯 Competencias Financieras Validadas y Acreditadas:</span>
+                  <div id="diploma-skills-grid" class="diploma-competencies-grid"></div>
+                </div>
+
+                <!-- Pie de Verificación y Fecha -->
+                <div class="diploma-certificate-footer">
+                  <div class="diploma-meta-item">
+                    <span>Código de Registro:</span>
+                    <strong id="diploma-reg-code">AF-MUNDO1-2026</strong>
+                  </div>
+                  <div class="diploma-meta-item">
+                    <span>Fecha de Emisión:</span>
+                    <strong id="diploma-date-text">17 de noviembre de 2026</strong>
+                  </div>
+                  <div class="diploma-meta-item seal-badge-meta">
+                    <img src="assets/icons/seal-check.svg" alt="Sello" width="18" height="18">
+                    <span>Validez Oficial Permanente</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción (Excluidos de la impresión) -->
+        <div class="summary-actions-horizontal no-print">
+          <button class="btn large pulse-anim" type="button" onclick="window.print()">
+            🖨️ Imprimir Diploma (Horizontal)
+          </button>
+          <button class="btn large" type="button" onclick="window.showScreen('screen-profile')">
+            👤 Volver a Mis Diplomas (Perfil)
+          </button>
+          <button class="btn large" type="button" onclick="window.showScreen('screen-map')">
+            🗺️ Volver al Mapa Mundial
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 8. PANTALLA DE LA TIENDA                   -->
+    <!-- ========================================== -->
+    <section id="screen-store" class="screen hidden">
+      <div class="store-hero-banner" style="overflow:hidden;">
+        <div class="sv-shop-awning" aria-hidden="true"></div>
+        <h2>🛒 Tienda de Pigcoin</h2>
+        <p>Gasta tus monedas con sabiduría. Cada compra es una recompensa por tu constancia.</p>
+        <div class="store-wallet-pill">
+          <span>Tus monedas:</span>
+          <img src="assets/icons/coin.svg" width="22" height="22" alt="">
+          <strong id="store-coins-display">0</strong>
+        </div>
+        <div class="sv-shop-keeper-bar">
+          <div class="sv-shop-keeper-avatars">
+            <img src="assets/characters/clara-merchant.svg" alt="Doña Clara">
+            <img src="assets/mascots/pig.svg" alt="Pigcoin">
+          </div>
+          <div class="sv-shop-keeper-bubble">
+            <strong>🏪 Mostrador de Doña Clara & Pigcoin</strong>
+            <span id="sv-shop-keeper-text">¡Bienvenido! Compara precios, abre sobres rasgables de 42 cartas o consigue objetos que generan monedas en Mi Plaza.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="store-tabs" role="tablist" aria-label="Categorías de la tienda">
+        <button class="btn small store-tab active" data-tab="all" aria-pressed="true" role="tab" onclick="window.AF.shop.setCategory('all')">✨ Todo</button>
+        <button class="btn small store-tab" data-tab="sobres" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('sobres')">🃏 Sobres</button>
+        <button class="btn small store-tab" data-tab="accesorios" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('accesorios')">🎩 Accesorios</button>
+        <button class="btn small store-tab" data-tab="mascotas" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('mascotas')">🐾 Mascotas</button>
+        <button class="btn small store-tab" data-tab="personajes" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('personajes')">🧑‍💼 Personajes</button>
+        <button class="btn small store-tab" data-tab="decoracion" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('decoracion')">⛲ Mi Plaza</button>
+        <button class="btn small store-tab" data-tab="musica" aria-pressed="false" role="tab" onclick="window.AF.shop.setCategory('musica')">🎵 Música</button>
+      </div>
+
+      <div class="store-grid">
+        <!-- Sobres de Cartas -->
+        <div class="store-pack-card" data-category="sobres">
+          <div class="store-item-card">
+            <div class="store-card-icon">
+              <img src="assets/icons/cards.svg" width="54" height="54" alt="Sobre básico">
+            </div>
+            <h4>Sobre básico</h4>
+            <p>Contiene 1 carta coleccionable garantizada sin duplicados.</p>
+            <div class="store-item-footer">
+              <button class="btn store-item" data-cost="80" data-reward="pack-cards" data-category="sobres">
+                80 monedas
+              </button>
+              <button class="pack-info-btn" type="button" data-pack="basic" aria-label="Ver probabilidades del sobre básico" aria-haspopup="dialog" aria-controls="pack-info-modal">i</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="store-pack-card" data-category="sobres">
+          <div class="store-item-card">
+            <div class="store-card-icon">
+              <img src="assets/icons/cards.svg" width="54" height="54" alt="Sobre premium">
+            </div>
+            <h4>Sobre premium</h4>
+            <p>Mayor probabilidad de cartas raras, épicas y legendarias.</p>
+            <div class="store-item-footer">
+              <button class="btn store-item" data-cost="120" data-reward="pack-cards-premium" data-category="sobres">
+                120 monedas
+              </button>
+              <button class="pack-info-btn" type="button" data-pack="premium" aria-label="Ver probabilidades del sobre premium" aria-haspopup="dialog" aria-controls="pack-info-modal">i</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="store-pack-card" data-category="sobres">
+          <div class="store-item-card">
+            <div class="store-card-icon">
+              <img src="assets/icons/gem.svg" width="54" height="54" alt="Sobre dorado">
+            </div>
+            <h4>Sobre dorado</h4>
+            <p>Máxima probabilidad de rarezas Legendarias y Épicas.</p>
+            <div class="store-item-footer">
+              <button class="btn store-item" data-cost="180" data-reward="pack-cards-gold" data-category="sobres">
+                180 monedas
+              </button>
+              <button class="pack-info-btn" type="button" data-pack="gold" aria-label="Ver probabilidades del sobre dorado" aria-haspopup="dialog" aria-controls="pack-info-modal">i</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mascotas -->
+        <div class="store-item-card" data-category="mascotas">
+          <div class="store-card-icon">
+            <img src="assets/mascots/dog.svg" width="60" height="60" alt="Guaucoin el perro">
+          </div>
+          <h4>Guaucoin (Perro Guardián)</h4>
+          <p>Mascota fiel que crece con cada actividad que superes.</p>
+          <button class="btn store-item" data-cost="120" data-reward="pet-dog" data-category="mascotas">120 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="mascotas">
+          <div class="store-card-icon">
+            <img src="assets/mascots/rabbit.svg" width="60" height="60" alt="Billetín el conejo">
+          </div>
+          <h4>Billetín (Conejo Saltarín)</h4>
+          <p>Mascota entusiasta que te motiva en cada isla.</p>
+          <button class="btn store-item" data-cost="150" data-reward="pet-rabbit" data-category="mascotas">150 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="mascotas">
+          <div class="store-card-icon">
+            <img src="assets/mascots/fox.svg" width="60" height="60" alt="Zorrorro el zorro">
+          </div>
+          <h4>Zorrorro (Zorro Estratega)</h4>
+          <p>Compañero analítico para las mejores decisiones financieras.</p>
+          <button class="btn store-item" data-cost="180" data-reward="pet-fox" data-category="mascotas">180 monedas</button>
+        </div>
+
+        <!-- Mejoras y Accesorios -->
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">
+            <img src="assets/icons/star.svg" width="50" height="50" alt="Luz de ahorro">
+          </div>
+          <h4>Luz de Ahorro</h4>
+          <p>Brilla en tu pantalla y otorga +20% de monedas en cada subnivel.</p>
+          <button class="btn store-item" data-cost="80" data-reward="glow" data-category="accesorios">80 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">
+            <img src="assets/icons/coin.svg" width="50" height="50" alt="Bono 1.5x">
+          </div>
+          <h4>Bono 1,5× de Monedas</h4>
+          <p>Multiplica tus ganancias por 1.5× en el siguiente reto.</p>
+          <button class="btn store-item" data-cost="150" data-reward="coinboost" data-category="accesorios">150 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">🎀</div>
+          <h4>Lazo Decorativo</h4>
+          <p>Adorno tierno para equipar en tu mascota compañera.</p>
+          <button class="btn store-item" data-cost="60" data-reward="deco-lazo" data-category="accesorios">60 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">🧢</div>
+          <h4>Gorra de Aventurero</h4>
+          <p>Elegante gorra deportiva para tu mascota.</p>
+          <button class="btn store-item" data-cost="80" data-reward="deco-hat" data-category="accesorios">80 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">✨</div>
+          <h4>Aura Brillante</h4>
+          <p>Destellos mágicos que rodean a tu mascota favorita.</p>
+          <button class="btn store-item" data-cost="100" data-reward="deco-glow" data-category="accesorios">100 monedas</button>
+        </div>
+
+        <!-- Skins -->
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">🌈</div>
+          <h4>Skin Cerdito Arcoíris</h4>
+          <p>Efecto multicolor radiante para el avatar del cerdito.</p>
+          <button class="btn store-item" data-cost="90" data-reward="skin1" data-category="accesorios">90 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">🎓</div>
+          <h4>Skin Cerdito Pupilito</h4>
+          <p>Estilo estudioso y formal para el cerdito.</p>
+          <button class="btn store-item" data-cost="110" data-reward="skin2" data-category="accesorios">110 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="accesorios">
+          <div class="store-card-icon">🚀</div>
+          <h4>Skin Cerdito Astronauta</h4>
+          <p>Traje espacial galáctico para explorar el archipiélago.</p>
+          <button class="btn store-item" data-cost="130" data-reward="skin3" data-category="accesorios">130 monedas</button>
+        </div>
+
+        <!-- Pistas Musicales -->
+        <div class="store-item-card" data-category="musica">
+          <div class="store-card-icon">🎵</div>
+          <h4>Pista Musical: Calma</h4>
+          <p>Melodía suave y relajante para concentrarte al pensar.</p>
+          <button class="btn store-item" data-cost="70" data-reward="music-calm" data-category="musica">70 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="musica">
+          <div class="store-card-icon">🌴</div>
+          <h4>Pista Musical: Jungla</h4>
+          <p>Ritmos alegres de aventura tropical.</p>
+          <button class="btn store-item" data-cost="90" data-reward="music-jungle" data-category="musica">90 monedas</button>
+        </div>
+
+        <div class="store-item-card" data-category="musica">
+          <div class="store-card-icon">🌌</div>
+          <h4>Pista Musical: Espacial</h4>
+          <p>Sintetizador futurista para inspirar metas lejanas.</p>
+          <button class="btn store-item" data-cost="110" data-reward="music-space" data-category="musica">110 monedas</button>
+        </div>
+      </div>
+
+      <p id="store-message" class="store-message" role="status" aria-live="polite"></p>
+
+      <!-- Modal de Probabilidades del Sobre -->
+      <div id="pack-info-modal" class="pack-info-modal hidden" aria-hidden="true">
+        <div class="pack-info-panel" role="dialog" aria-modal="true" aria-labelledby="pack-info-title">
+          <button id="pack-info-close" class="pack-info-close" type="button" aria-label="Cerrar">✕</button>
+          <h3 id="pack-info-title">Probabilidades</h3>
+          <p id="pack-info-note">Porcentajes aproximados entre las cartas que aún no tienes en tu colección.</p>
+          <ul id="pack-info-list" class="pack-info-list"></ul>
+        </div>
+      </div>
+
+      <!-- Modal de Confirmación de Compra -->
+      <div id="buy-confirm-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-dialog-box">
+          <h3 id="buy-confirm-title">Confirmar Compra</h3>
+          <p id="buy-confirm-desc">¿Deseas adquirir este artículo?</p>
+          <div class="modal-btns-row">
+            <button id="btn-buy-confirm-yes" class="btn">Comprar</button>
+            <button id="btn-buy-confirm-cancel" class="btn small">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn large" onclick="showScreen('screen-map')">Volver al mapa</button>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 9. PANTALLA DE CARTAS COLECCIONABLES       -->
+    <!-- ========================================== -->
+    <section id="screen-cards" class="screen hidden">
+      <div class="cards-header-banner">
+        <h2>📖 Álbum Holográfico 3D de Cartas Financieras</h2>
+        <p>Rasga sobres brillantes y colecciona las 42 cartas vectoriales (incluyendo las Legendarias de Rey Deuda, Super Pigcoin y los 4 Mentores).</p>
+        <p id="cards-summary" class="cards-summary-pill"></p>
+      </div>
+
+      <!-- Filtros por Rareza -->
+      <div class="rarity-filters-row">
+        <button class="filter-btn active" data-rarity="all">Todas (42)</button>
+        <button class="filter-btn" data-rarity="Común">Comunes</button>
+        <button class="filter-btn" data-rarity="Poco común">Poco comunes</button>
+        <button class="filter-btn" data-rarity="Raro">Raras</button>
+        <button class="filter-btn" data-rarity="Épico">Épicas</button>
+        <button class="filter-btn" data-rarity="Legendario">Legendarias</button>
+      </div>
+
+      <!-- Rejilla de Cartas -->
+      <div id="cards-grid" class="cards-grid"></div>
+
+      <!-- Modal de Inspección Detallada de Carta -->
+      <div id="card-inspect-modal" class="modal-backdrop hidden" aria-hidden="true">
+        <div class="card-detail-view" id="card-detail-view">
+          <button class="modal-close-btn" onclick="hideCardInspect()">✕</button>
+          <div id="inspect-card-rarity" class="card-reveal-badge">Rara</div>
+          <div id="inspect-card-emoji" class="inspect-card-icon">💎</div>
+          <h3 id="inspect-card-name">Nombre de Carta</h3>
+          <p id="inspect-card-lore" class="inspect-card-text">Descripción y lección financiera asociada a esta carta coleccionable.</p>
+        </div>
+      </div>
+
+      <div class="cards-actions-row">
+        <button class="btn pulse-anim" type="button" onclick="window.AF.collections?.openCardTriviaChallenge()" style="background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;">
+          ⚡ Reto Relámpago con mis Cartas (+25 🪙)
+        </button>
+        <button class="btn" onclick="showScreen('screen-store')">🛒 Ir a la Tienda a comprar sobres</button>
+        <button class="btn" onclick="showScreen('screen-map')">Volver al mapa</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 10. PANTALLA DE VOCABULARIO FINANCIERO     -->
+    <!-- ========================================== -->
+    <section id="screen-vocabulary" class="screen hidden">
+      <div class="vocab-header-banner">
+        <h2>📚 Diccionario Interactivo del Joven Financiero</h2>
+        <p>Toca cada tarjeta para voltearla en 3D, leer un ejemplo real, escucharla y marcarla como dominada.</p>
+      </div>
+
+      <div id="sv-vocab-interactive-host"></div>
+      <button class="btn large" onclick="showScreen('screen-map')">Volver al mapa</button>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 11. PANTALLA DE PRESUPUESTO Y METAS        -->
+    <!-- ========================================== -->
+    <section id="screen-budget" class="screen hidden" aria-labelledby="budget-title">
+      <div class="budget-header-banner">
+        <h2 id="budget-title">🧮 Centro Maestro de Presupuesto & Metas 50/30/20</h2>
+        <p>Equilibra tu plan 50/30/20 para activar un <strong>Bono de +10% Monedas en las Islas</strong>, financia Proyectos de Ahorro con ganancias reales y resuelve Casos Cotidianos.</p>
+      </div>
+
+      <!-- Contenedor Dinámico del Nuevo Laboratorio Profesional de Presupuesto -->
+      <div id="budget-pro-container"></div>
+
+      <div style="text-align:center;margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn large" type="button" onclick="showScreen('screen-timelab')" style="background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;">
+          📈 Laboratorio: Inflación vs. Ahorro que Crece
+        </button>
+        <button class="btn large" type="button" onclick="showScreen('screen-map')">🗺️ Volver al Mapa</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 12. PANTALLA DE MASCOTA Y PERSONALIZACIÓN  -->
+    <!-- ========================================== -->
+    <section id="screen-pet" class="screen hidden">
+      <div class="pet-header-banner">
+        <h2>🐾 Cuartel Interactivo de Mascotas Compañeras</h2>
+        <p>¡Haz clic en tu mascota para acariciarla, dale snacks saludables, juega con ella para mantener su felicidad al 100% y equípale sus accesorios!</p>
+      </div>
+
+      <div id="vp-pet-room-container"></div>
+
+      <div class="pet-showcase">
+        <div class="pet-card pet-main-view">
+          <div class="pet-avatar-stage" id="pet-interactive-stage" onclick="window.AF.petCare?.cuddlePet(event)" title="¡Haz clic para acariciar a tu mascota!" style="cursor:pointer;">
+            <img id="pet-stage-img" src="assets/mascots/pig.svg" alt="Mascota activa" class="pet-large-img">
+            <div class="mascot pet-avatar" id="pet-avatar" style="display:none;">🐷</div>
+          </div>
+          <small style="display:block;color:var(--orange-accent);font-weight:800;margin-top:-6px;margin-bottom:8px;">👆 ¡Toca a tu mascota para acariciarla!</small>
+
+          <div class="pet-details-pane">
+            <h3 id="pet-name">Tu mascota: Cerdito</h3>
+            <span id="pet-stage" class="badge-pill">Etapa: Recién nacido</span>
+
+            <!-- Barra de Crecimiento XP -->
+            <div class="pet-growth-bar-wrap">
+              <span id="pet-progress">Progreso de XP: 0 / 5</span>
+              <div class="pet-bar-track">
+                <div id="pet-xp-bar-fill" class="pet-bar-fill" style="width:0%;"></div>
+              </div>
+            </div>
+
+            <!-- Barra de Felicidad y Ánimo Interactiva -->
+            <div class="pet-growth-bar-wrap" style="margin-top:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.84rem;font-weight:800;">
+                <span id="pet-mood-label" style="color:#db2777;">💖 Felicidad: 100% (¡Entusiasmada!)</span>
+                <span id="pet-mood-bonus-pill" style="background:#fce7f3;color:#be185d;padding:2px 8px;border-radius:999px;font-size:0.73rem;">+5 🪙 Bono Ánimo</span>
+              </div>
+              <div class="pet-bar-track" style="background:#fce7f3;">
+                <div id="pet-happiness-bar-fill" class="pet-bar-fill" style="width:100%;background:linear-gradient(90deg,#ec4899,#f43f5e);"></div>
+              </div>
+            </div>
+
+            <!-- Botones Interactivos de Cuidado de Mascota -->
+            <div class="pet-care-actions-grid">
+              <button type="button" class="pet-care-action-btn care-cuddle" onclick="window.AF.petCare?.cuddlePet(event)">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color:#e11d48;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                <div>
+                  <strong>Acariciar</strong>
+                  <small>+10% Felicidad (Gratis)</small>
+                </div>
+              </button>
+              <button type="button" class="pet-care-action-btn care-feed" onclick="window.AF.petCare?.feedPet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#16a34a;"><path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"/><path d="M10 2c1 .5 2 2 2 5"/></svg>
+                <div>
+                  <strong>Snack Saludable</strong>
+                  <small>+25% Felicidad +1 XP (5 🪙)</small>
+                </div>
+              </button>
+              <button type="button" class="pet-care-action-btn care-play" onclick="window.AF.petCare?.playWithPet()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:#0284c7;"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <div>
+                  <strong>Jugar Pelota</strong>
+                  <small>+20% Felicidad (Gratis)</small>
+                </div>
+              </button>
+            </div>
+            <p id="pet-care-feedback" style="font-size:0.86rem;font-weight:700;color:var(--green-dark);min-height:1.4em;margin:4px 0 0;"></p>
+          </div>
+        </div>
+
+        <div class="pet-card pet-customization-card">
+          <h3>🐾 Tus Compañeros Desbloqueados</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:-4px 0 10px;">Selecciona qué compañero te acompañará en el barco y en las islas:</p>
+          <div id="pet-unlocked-list" class="pet-modern-cards-grid"></div>
+
+          <h3 style="margin-top:16px;">🎀 Guardarropa y Accesorios de tu Mascota</h3>
+          <p style="font-size:0.84rem;color:var(--text-muted);margin:-4px 0 10px;">Haz clic para ponerle o quitarle prendas a tu mascota en tiempo real:</p>
+          <div id="pet-decor-list" class="pet-modern-cards-grid"></div>
+          
+          <div class="pet-tip-box">
+            <small>💡 <em>Tip: Cuando tu mascota tiene <strong>80% o más de Felicidad</strong>, su entusiasmo te regala <strong>+5 monedas extra</strong> en cada isla superada.</em></small>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn large" onclick="showScreen('screen-map')">🗺️ Volver al Mapa</button>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 12.5. TORRE DE LOS JEFES 16-BIT (MAPA PIXEL)-->
+    <!-- ========================================== -->
+    <section id="screen-boss-tower" class="screen hidden">
+      <div id="boss-tower-root"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 12.6. ISLA ARCADE 16-BIT (ESTILO CUPHEAD)  -->
+    <!-- ========================================== -->
+    <section id="screen-cuphead-world" class="screen hidden">
+      <div id="cuphead-world-root"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 12.7. MUNDO 3D: PIGCOIN KART 3D            -->
+    <!-- ========================================== -->
+    <section id="screen-kart-3d" class="screen hidden">
+      <div id="kart-3d-root"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 13. PANTALLA DE MÚSICA Y SONIDO            -->
+    <!-- ========================================== -->
+    <section id="screen-music" class="screen hidden">
+      <div class="music-header-banner">
+        <h2>🎶 Ambiente Musical</h2>
+        <p>Elige tu banda sonora favorita para explorar el mundo de Aventura Financiera.</p>
+      </div>
+
+      <div class="music-player-panel">
+        <div id="af-adaptive-music-banner"></div>
+        <div id="sv-music-turntable-stage"></div>
+        <div id="music-list" class="pet-chip-row music-grid-tracks"></div>
+        <p id="music-current" class="store-message"></p>
+      </div>
+
+      <button class="btn large" onclick="showScreen('screen-map')">Volver al mapa</button>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 14. PANTALLA DE PERFIL Y LOGROS DEL JUGADOR-->
+    <!-- ========================================== -->
+    <section id="screen-profile" class="screen hidden">
+      <div class="profile-header-card">
+        <div class="profile-avatar-frame">
+          <img id="profile-avatar-img" src="assets/mascots/pig.svg" alt="Avatar del jugador" width="84" height="84">
+          <span class="profile-level-badge" id="profile-level-chip">Nvl 1</span>
+        </div>
+        <div class="profile-title-group">
+          <h2 id="profile-player-name">amigo</h2>
+          <span id="profile-rank-title" class="badge-pill">Novato Financiero</span>
+          <div class="profile-xp-bar-wrap">
+            <span id="profile-xp-text">0 / 100 XP</span>
+            <div class="profile-xp-track">
+              <div id="profile-xp-fill" class="profile-xp-fill" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pasaporte Financiero con 5 Sellos de Mundos -->
+      <div id="sv-passport-stage"></div>
+
+      <!-- Estadísticas en Rejilla -->
+      <div class="profile-stats-grid">
+        <div class="profile-stat-box">
+          <img src="assets/icons/coin.svg" width="28" height="28" alt="">
+          <span>Monedas Actuales</span>
+          <strong id="profile-coins">0</strong>
+        </div>
+        <div class="profile-stat-box">
+          <img src="assets/icons/trophy.svg" width="28" height="28" alt="">
+          <span>Total Acumulado</span>
+          <strong id="profile-total">0</strong>
+        </div>
+        <div class="profile-stat-box">
+          <img src="assets/icons/map.svg" width="28" height="28" alt="">
+          <span>Islas Completadas</span>
+          <strong id="profile-islands">0</strong>
+        </div>
+        <div class="profile-stat-box">
+          <img src="assets/icons/check.svg" width="28" height="28" alt="">
+          <span>Progreso Total</span>
+          <strong id="profile-progress">0%</strong>
+        </div>
+        <div class="profile-stat-box">
+          <img src="assets/icons/cards.svg" width="28" height="28" alt="">
+          <span>Cartas Obtenidas</span>
+          <strong id="profile-cards-count">0 / 42</strong>
+        </div>
+        <div class="profile-stat-box">
+          <img src="assets/icons/streak.svg" width="28" height="28" alt="">
+          <span>Mejor Racha</span>
+          <strong id="profile-best-streak">0</strong>
+        </div>
+      </div>
+
+      <!-- Sección de Logros e Insignias -->
+      <div class="achievements-section">
+        <h3>🏆 Vitrina de Logros & Medallas</h3>
+        <div class="achievements-badges-grid">
+          <div class="achievement-card" id="card-ach-3islands">
+            <img src="assets/badges/badge-saver.svg" width="48" height="48" alt="Logro 3 islas">
+            <div>
+              <strong>Explorador Constante</strong>
+              <p>Completa 3 islas de aventura (+120 monedas).</p>
+              <span id="achievement-complete3" class="ach-status">Pendiente</span>
+            </div>
+          </div>
+          <div class="achievement-card" id="card-ach-500coins">
+            <img src="assets/badges/badge-strategist.svg" width="48" height="48" alt="Logro 500 monedas">
+            <div>
+              <strong>Gran Ahorrador</strong>
+              <p>Acumula 500 monedas en tu carrera (+150 monedas).</p>
+              <span id="achievement-save500" class="ach-status">Pendiente</span>
+            </div>
+          </div>
+          <div class="achievement-card" id="card-ach-skin">
+            <img src="assets/badges/badge-novice.svg" width="48" height="48" alt="Logro skin">
+            <div>
+              <strong>Estilo Propio</strong>
+              <p>Adquiere y viste tu primera skin en la tienda.</p>
+              <span id="achievement-skin" class="ach-status">Pendiente</span>
+            </div>
+          </div>
+          <div class="achievement-card" id="card-ach-master">
+            <img src="assets/badges/badge-master.svg" width="48" height="48" alt="Logro maestro">
+            <div>
+              <strong>Maestro Financiero</strong>
+              <p>Completa todas las 11 islas del archipiélago.</p>
+              <span id="achievement-master11" class="ach-status">Pendiente</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Misiones NPC y Desafío Diario -->
+      <div class="profile-quests-row">
+        <div class="quest-summary-box">
+          <h3>🗂️ Misiones del Gremio</h3>
+          <ul>
+            <li id="mission-neighbor">🧑‍🌾 Vecino: ❌ pendiente</li>
+            <li id="mission-teacher">👩‍🏫 Maestro: ❌ pendiente</li>
+          </ul>
+        </div>
+        <div class="quest-summary-box">
+          <h3>🔥 Desafío Diario</h3>
+          <p id="challenge-status" class="challenge-status-text">No hay desafío activo</p>
+          <button id="btn-profile-daily-challenge" class="btn small" onclick="initDailyChallenge()">Iniciar Desafío Diario</button>
+        </div>
+      </div>
+
+      <!-- Reporte Pedagógico y Radar Financiero (Para Padres, Docentes y Alumnos) -->
+      <div class="diplomas-section" id="profile-pedagogical-section" style="margin-bottom:22px;">
+        <div class="diplomas-header-row">
+          <div class="diplomas-title-group">
+            <h3>📊 Reporte Pedagógico y Radar de Competencias Financieras</h3>
+            <p>Evaluación por áreas temáticas, precisión al primer intento y cambio rápido de perfil para uso familiar o escolar.</p>
+          </div>
+          <span class="badge-pill" id="profile-active-slot-badge">Perfil 1</span>
+        </div>
+        <div id="profile-pedagogical-radar" style="margin-top:12px;"></div>
+        <div style="margin-top:16px;padding-top:12px;border-top:1px dashed var(--border-subtle);">
+          <strong style="font-size:0.9rem;display:block;margin-bottom:8px;">👥 Cambiar de Perfil de Jugador:</strong>
+          <div id="profile-slots-bar" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Sección de Diplomas y Certificaciones Oficiales de los 5 Mundos -->
+      <div class="diplomas-section" id="profile-diplomas-section">
+        <div class="diplomas-header-row">
+          <div class="diplomas-title-group">
+            <h3>📜 Mis Diplomas y Certificaciones Oficiales</h3>
+            <p>Supera el reto culminante de cada mundo para obtener su Certificación Oficial. ¡Consúltalos o imprímelos con orgullo cuando desees!</p>
+          </div>
+          <span class="badge-pill diplomas-count-pill" id="profile-diplomas-count">0 / 5 Diplomas</span>
+        </div>
+        <div id="profile-diplomas-grid" class="diplomas-grid"></div>
+      </div>
+
+      <!-- Historial de Movimientos de Monedas -->
+      <div class="history-section">
+        <h3>📜 Historial Reciente de Monedas</h3>
+        <ul id="coin-history-list" class="history-list">
+          <li class="history-empty">Aún no hay transacciones registradas.</li>
+        </ul>
+      </div>
+
+      <!-- Gestión y Respaldo de Progreso -->
+      <div class="backup-section">
+        <h3>💾 Copia de Seguridad y Datos</h3>
+        <p>Guarda una copia de tu partida en un archivo para no perderla jamás o restaurarla en otro dispositivo.</p>
+        <div class="backup-btns-row">
+          <button class="btn small" type="button" onclick="window.AF.main?.openOfflineDownloadModal()" style="background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;">📲 Descargar Juego Sin Conexión</button>
+          <button class="btn small" onclick="exportSaveData()">📥 Descargar partida (.json)</button>
+          <label class="btn small file-upload-btn">
+            📤 Restaurar partida (.json)
+            <input type="file" id="file-import-profile" accept=".json" style="display:none;" onchange="importSaveData(event)">
+          </label>
+        </div>
+      </div>
+
+      <button class="btn large" onclick="showScreen('screen-map')">Volver al mapa</button>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 15. PANTALLA DEL DESAFÍO DIARIO            -->
+    <!-- ========================================== -->
+    <section id="screen-challenge" class="screen hidden">
+      <div class="challenge-hero-card">
+        <img src="assets/icons/streak.svg" width="70" height="70" alt="Fuego desafío" class="pulse-anim">
+        <h2>🏁 Desafío Diario Especial</h2>
+        <p id="challenge-text" role="status" aria-live="polite" class="challenge-instructions"></p>
+        <div class="challenge-actions-row">
+          <button id="btn-challenge-start" class="btn large">¡Iniciar Reto Diario! 🚀</button>
+          <button class="btn small" type="button" onclick="showScreen('screen-map')">Volver al mapa</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 16. PANTALLA DE CULTURA FINANCIERA         -->
+    <!-- ========================================== -->
+    <section id="screen-info" class="screen hidden">
+      <div class="info-card-wrap">
+        <h2>📘 Cultura & Hábitos Financieros</h2>
+        <p>Aprende con ejemplos sencillos de la vida cotidiana para tomar siempre las riendas de tu dinero.</p>
+        <div class="info-points-grid">
+          <div class="info-point">
+            <strong>🍎 Necesidades Vitales:</strong>
+            <span>Alimentación balanceada, agua potable, techo, salud, transporte escolar o uniformes.</span>
+          </div>
+          <div class="info-point">
+            <strong id="info-deseos-title">🎮 Deseos y Gustos:</strong>
+            <span id="info-deseos-desc">Juguetes de moda, golosinas, skins de videojuegos o salidas imprevistas. ¡Disfrútalos cuando tu presupuesto lo permita!</span>
+          </div>
+          <div class="info-point">
+            <strong>📋 Regla del Presupuesto 50/30/20:</strong>
+            <span>Destina un 50% a necesidades, 30% a gustos o entretenimiento y reserva al menos un 20% para tu ahorro y metas.</span>
+          </div>
+          <div class="info-point">
+            <strong>🌱 El Poder del Tiempo:</strong>
+            <span>Ahorrar con constancia te permite estar preparado para cualquier imprevisto y financiar tus proyectos educativos y personales.</span>
+          </div>
+        </div>
+        <button class="btn large" onclick="showScreen('screen-map')">Volver al mapa</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 17. PANTALLA: MAPA DE MUNDOS / WORLD HUB   -->
+    <!-- ========================================== -->
+    <section id="screen-worlds" class="screen hidden">
+      <div style="padding:20px 0 10px;text-align:center;">
+        <h2 style="font-family:var(--font-game);font-size:1.8rem;margin-bottom:4px;">🌍 Mapa de los 5 Mundos</h2>
+        <p style="color:var(--text-muted);font-size:1rem;">Completa los mundos en orden para descubrir nuevas regiones y conocimientos financieros.</p>
+      </div>
+      <div id="worlds-carousel-grid" class="worlds-hub-grid"></div>
+      <div style="text-align:center;margin-top:20px;">
+        <button class="btn large" onclick="showScreen('screen-map')">🗺️ Volver al Mapa Actual</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 18. PANTALLA: INVENTARIO Y MI PLAZA        -->
+    <!-- ========================================== -->
+    <section id="screen-inventory" class="screen hidden">
+      <div style="padding:20px 0 10px;text-align:center;">
+        <h2 style="font-family:var(--font-game);font-size:1.8rem;margin-bottom:4px;">🎒 Mi Inventario y Mi Plaza</h2>
+        <p style="color:var(--text-muted);font-size:1rem;">Personaliza a tu aventurero, elige tu mascota activa y decora tu plaza personal.</p>
+      </div>
+      <div id="inventory-main-container">
+        <div class="customization-stage-grid">
+          <section class="avatar-preview-card" aria-label="Vista previa del aventurero">
+            <div class="avatar-podium">
+              <div id="inv-decor-aura" class="avatar-decor-layer-aura" aria-hidden="true"></div>
+              <span id="inv-decor-hat" class="avatar-decor-layer-hat" aria-hidden="true"></span>
+              <span id="inv-decor-glasses" class="avatar-decor-layer-glasses" aria-hidden="true"></span>
+              <img id="inv-avatar-img" class="avatar-big-img" src="assets/mascots/pig.svg" alt="Mascota activa">
+            </div>
+            <h3 id="inv-avatar-name">Pigcoin Clásico</h3>
+          </section>
+          <section class="inv-items-panel" aria-label="Objetos del inventario">
+            <div class="inv-tabs-row" role="tablist" aria-label="Categorías del inventario">
+              <button class="inv-tab-btn active" type="button" data-tab="characters" onclick="window.AF.inventory.setInvTab('characters')">Personajes</button>
+              <button class="inv-tab-btn" type="button" data-tab="pets" onclick="window.AF.inventory.setInvTab('pets')">Mascotas</button>
+              <button class="inv-tab-btn" type="button" data-tab="clothing" onclick="window.AF.inventory.setInvTab('clothing')">Accesorios</button>
+              <button class="inv-tab-btn" type="button" data-tab="decorations" onclick="window.AF.inventory.setInvTab('decorations')">Decoraciones</button>
+            </div>
+            <div id="inv-items-content-panel"></div>
+          </section>
+        </div>
+        <section class="decorative-plaza-container plaza-visual-wrapper" aria-label="Plaza personal">
+          <h3>🏛️ Mi Plaza Personal</h3>
+          <p>¡Diseña tu propia plaza! Toca o arrastra tus fuentes, árboles, faroles y kioskos directamente sobre el parque.</p>
+          <div id="personal-plaza-grid" class="plaza-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 19. PANTALLA: MISIONES Y EVENTOS           -->
+    <!-- ========================================== -->
+    <section id="screen-missions" class="screen hidden">
+      <div style="padding:20px 0 10px;text-align:center;">
+        <h2 style="font-family:var(--font-game);font-size:1.8rem;margin-bottom:4px;">🎯 Misiones y Eventos Especiales</h2>
+        <p style="color:var(--text-muted);font-size:1rem;">Completa misiones diarias y semanales para ganar monedas y medallas exclusivas.</p>
+      </div>
+      <div id="missions-main-container">
+        <div class="missions-tabs-row" role="tablist" aria-label="Categorías de misiones">
+          <button class="mission-tab-btn active" type="button" data-tab="daily" onclick="window.AF.missions.setMissionTab('daily')">Diarias</button>
+          <button class="mission-tab-btn" type="button" data-tab="weekly" onclick="window.AF.missions.setMissionTab('weekly')">Semanales</button>
+          <button class="mission-tab-btn" type="button" data-tab="special" onclick="window.AF.missions.setMissionTab('special')">Especiales</button>
+          <button class="mission-tab-btn" type="button" data-tab="events" onclick="window.AF.missions.setMissionTab('events')">Eventos</button>
+        </div>
+        <div id="missions-tab-content-area"></div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 20. PANTALLA: SALA DE MINIJUEGOS Y DUELO   -->
+    <!-- ========================================== -->
+    <section id="screen-arcade" class="screen hidden">
+      <div style="padding:18px 0 10px;text-align:center;">
+        <h2 id="arcade-screen-title" style="font-family:var(--font-game);font-size:1.95rem;color:var(--navy-dark);margin-bottom:4px;">🕹️ Sala de Minijuegos, Concurso de TV & Arcade</h2>
+        <p style="color:var(--text-muted);font-size:1rem;max-width:760px;margin:0 auto;">
+          Compite en el Concurso de TV 2 Jugadores con la voz de Pigcoin, atrapa engaños como Inspector Anti-Estafas, llena tu carrito en el Supermercado o rompe récords arcade.
+        </p>
+      </div>
+      <div id="arcade-main-container"></div>
+      <div style="text-align:center;margin-top:22px;">
+        <button class="btn large" type="button" onclick="showScreen('screen-map')">🗺️ Volver al Mapa</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 21. LABORATORIO: EL VIAJE DEL DINERO       -->
+    <!-- ========================================== -->
+    <section id="screen-timelab" class="screen hidden">
+      <div style="padding:10px 0 8px;text-align:center;">
+        <h2 style="font-family:var(--font-game);font-size:1.85rem;color:var(--navy-dark);margin-bottom:2px;">📈 El Viaje del Dinero</h2>
+        <p style="color:var(--text-muted);font-size:0.94rem;margin:0 auto;">
+          Aprende paso a paso con Pigcoin cómo cambia tu dinero con el tiempo.
+        </p>
+      </div>
+      <div id="timelab-main-container"></div>
+      <div style="text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn small" type="button" onclick="showScreen('screen-budget')">🧮 Presupuesto 50/30/20</button>
+        <button class="btn small" type="button" onclick="showScreen('screen-map')">🗺️ Volver al Mapa</button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 20. MODAL: DESBLOQUEO DE NUEVO MUNDO       -->
+    <!-- ========================================== -->
+    <div id="world-unlock-modal" class="modal-backdrop hidden" aria-hidden="true" role="dialog" aria-modal="true">
+      <div class="island-modal-card" style="text-align:center;max-width:480px;">
+        <div style="font-size:3rem;margin-bottom:10px;" id="world-unlock-emoji">🌊⛵</div>
+        <h2 id="world-unlock-title" style="font-family:var(--font-game);color:var(--orange-accent);font-size:1.6rem;margin-bottom:8px;">¡Nuevo Mundo Desbloqueado!</h2>
+        <div id="world-unlock-banner" style="margin:10px auto;max-width:320px;border-radius:12px;overflow:hidden;">
+          <img id="world-unlock-img" src="assets/worlds/world-2.svg" alt="Nuevo mundo" style="width:100%;height:auto;">
+        </div>
+        <p id="world-unlock-message" style="font-size:1.1rem;color:var(--text-main);margin:12px 0;"></p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap;">
+          <button class="btn large" id="btn-go-new-world" style="min-width:200px;">
+            ¡Zarpar al Nuevo Mundo! ⛵
+          </button>
+          <button class="btn" id="btn-stay-current-world">
+            Continuar en el mapa actual
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- MÓDULOS JS: Cargar en orden de dependencias                  -->
+  <!-- ============================================================ -->
+  <!-- 1. Núcleo: Estado del juego -->
+  <script src="js/game-state.js"></script>
+  <!-- 2. Sistema de guardado (depende de game-state) -->
+  <script src="js/save-system.js"></script>
+  <!-- 2.5. Modo Comunidades Rurales (adaptación opcional de ejemplos y niveles) -->
+  <script src="js/rural-mode.js"></script>
+  <!-- 3. Economía: audio, monedas, XP, rangos -->
+  <script src="js/economy.js"></script>
+  <!-- 3.5. Banda Sonora Dinámica Adaptativa por Mundo & SFX 16-Bit -->
+  <script src="js/dynamic-audio.js"></script>
+  <!-- 4. Personajes y diálogos -->
+  <script src="js/characters.js"></script>
+  <!-- 5. Gestor de Mundos y Desbloqueos -->
+  <script src="js/world-manager.js"></script>
+  <!-- 6. Gestor de Mapa y Regiones -->
+  <script src="js/map-manager.js"></script>
+  <!-- 7. Tienda Expandida -->
+  <script src="js/shop.js"></script>
+  <!-- 8. Inventario y Mi Plaza -->
+  <script src="js/inventory.js"></script>
+  <!-- 9. Misiones y Eventos -->
+  <script src="js/missions.js"></script>
+  <!-- 10. Álbum de Colecciones -->
+  <script src="js/collections.js"></script>
+  <!-- 11. Minijuegos Mundo 1 (Archipiélago Original — 11 Islas) -->
+  <script src="js/games/world1.js"></script>
+  <!-- 12. Minijuegos Mundo 2 (Isla del Comercio — 6 Niveles) -->
+  <script src="js/games/world2.js"></script>
+  <!-- 13. Minijuegos Mundo 3 (Ciudad del Ahorro — 6 Niveles) -->
+  <script src="js/games/world3.js"></script>
+  <!-- 14. Minijuegos Mundo 4 (Puerto de las Oportunidades — 6 Niveles) -->
+  <script src="js/games/world4.js"></script>
+  <!-- 15. Minijuegos Mundo 5 (Metrópolis Financiera — 6 Niveles) -->
+  <script src="js/games/world5.js"></script>
+  <!-- 16. Orquestador principal + router de pantallas -->
+  <script src="js/main.js"></script>
+  <!-- 17. Centro de Diversión (Mascota Viva, Ruleta, Duelo 1v1, Minijuegos) -->
+  <script src="js/fun-hub.js"></script>
+  <!-- 17.5. Sala de Minijuegos Extendida (Carrera Pixel de Pigcoin, Snake, Breakout, Flappy, Atrapa Hormigas) -->
+  <script src="js/arcade-games.js"></script>
+  <!-- 17.6. Minijuegos Extra + Pantalla Completa Universal (Cruza el Río, Defensor Espacial, Ping-Pong, 2048) -->
+  <script src="js/arcade-games-extra.js"></script>
+  <!-- 17.7. Laboratorio Visual: El Viaje del Dinero (Inflación vs. Interés Compuesto para Niños) -->
+  <script src="js/time-lab.js"></script>
+  <!-- 18. Motor de Modo Accesible Integral (Narrador automático para niños) -->
+  <script src="js/accessibility.js"></script>
+  <!-- 19. Sistema Multilingüe Internacional (Español, English, Français) + 7 Lenguas Originarias -->
+  <script src="js/i18n-intl.js"></script>
+  <script src="js/i18n.js"></script>
+  <!-- 20. Animaciones Vectoriales de Estudio, Pop UI y Camino Dinámico del Mapa -->
+  <script src="js/studio-motion.js"></script>
+  <!-- 20.5. Pulido Visual Integral (Coin Fly, Trucos Mascota, Clima por Mundo, Iris, Estrellas, Holo 3D, Guarida) -->
+  <script src="js/visual-polish.js"></script>
+  <!-- 20.6. Pantallas Visuales Interactivas (Frascos 50/30/20, Vinilo DJ, Flashcards 3D, Pasaporte, Muelle Intro) -->
+  <script src="js/screen-visuals.js"></script>
+  <!-- 20.7. Cofre Diario 7 Días, Tu Primer Negocio (Minijuego Extra), Racha en Llamas y Postales PNG -->
+  <script src="js/extra-features.js"></script>
+  <!-- 20.75. Gestor Universal de Control / Gamepad (Xbox, PlayStation, USB para 1P y 2P) -->
+  <script src="js/gamepad-manager.js"></script>
+  <!-- 20.8. Batallas de Jefe Opcionales en Pixel-Art 16-Bit (Estilo Mario Bros) -->
+  <script src="js/pixel-boss.js"></script>
+  <!-- 20.85. Isla Arcade 16-Bit Estilo Cuphead con Pigcoin y Nuestros Personajes -->
+  <script src="js/cuphead-world.js"></script>
+  <!-- 20.88. Mundo 3D: Pigcoin Kart 3D (Autopista Financiera 1P y 2P Pantalla Dividida) -->
+  <script src="js/kart-3d.js"></script>
+  <!-- 20.9. Navegación Zero-Clutter estilo Duolingo, El Diario Moneda y Torneo de Salón -->
+  <script src="js/pro-features.js"></script>
+  <!-- 20.92. Modo Historia: Cinemática Introductoria 20s + Escenas de Mundo + Voces -->
+  <script src="js/story-mode.js"></script>
+  <!-- 20.93. Batalla Final Especial vs. Rey Deuda en Persona + Cinemática Épica Final -->
+  <script src="js/rey-deuda-boss.js"></script>
+  <!-- 20.94. Suite Arcade Pro Mundial: Concurso TV 2P con Voz, Inspector Anti-Estafas y Supermercado -->
+  <script src="js/pro-arcade-suite.js"></script>
+  <!-- 20.945. Motor Pedagógico Adaptativo (IA Local 100% Offline) + Radar OCDE/PISA + Diagnóstico Pre/Post -->
+  <script src="js/adaptive-engine.js"></script>
+  <!-- 20.95. Puente de Sincronización en Tiempo Real con Aventura_Financiera_Docentes.exe -->
+  <script src="js/teacher-bridge.js"></script>
+  <!-- 20.96. Gestor PWA Multiplataforma 100% Offline (Android, iPad y Chromebooks) -->
+  <script src="js/pwa-install.js"></script>
+  <!-- 21. Script original de compatibilidad (mantiene Mundo 1 intacto) -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <circle cx="24" cy="24" r="20" fill="#E8F5E9" stroke="#81C784" stroke-width="2"/>
+  <!-- Little Fountain & Park Tree -->
+  <path d="M16 34 L16 26 Q20 22 24 26 L24 34 Z" fill="#4CAF50"/>
+  <ellipse cx="28" cy="32" rx="10" ry="4" fill="#80DEEA" stroke="#00BCD4" stroke-width="1.2"/>
+  <path d="M28 32 Q25 22 22 28 M28 32 Q31 22 34 28" stroke="#00ACC1" stroke-width="1.5" fill="none"/>
+</svg>

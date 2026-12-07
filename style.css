@@ -1,0 +1,22 @@
+﻿/* ==========================================================================
+   AVENTURA FINANCIERA — ARCHIVO MAESTRO DE ESTILOS
+   Estructura Modular: Importa y consolida todos los estilos del videojuego
+   ========================================================================== */
+
+@import url('css/main.css');
+@import url('css/home-screens.css');
+@import url('css/map.css');
+@import url('css/worlds.css');
+@import url('css/worlds-alias.css');
+@import url('css/shop.css');
+@import url('css/inventory.css');
+@import url('css/missions.css');
+@import url('css/characters.css');
+@import url('css/games.css');
+@import url('css/studio-ui.css');
+@import url('css/visual-polish.css');
+@import url('css/album-plaza.css');
+@import url('css/screen-visuals.css');
+@import url('css/extra-features.css');
+@import url('css/responsive.css');
+@import url('css/pro-upgrade.css');

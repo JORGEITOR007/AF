@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM4_6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00897B"/>
+      <stop offset="100%" stop-color="#004D40"/>
+    </linearGradient>
+    <linearGradient id="goldCreator" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <filter id="locShM4_6" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#004D40" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM4_6)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80CBC4" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM4_6)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#81C784"/>
+
+    <!-- Grand Dome of Creators (Mercado de Creadores) -->
+    <rect x="58" y="62" width="84" height="40" fill="#FFF8E1" stroke="#FFE082" stroke-width="1.2"/>
+    <!-- Modern Geodesic Hexagonal Glass Canopy -->
+    <path d="M52 62 Q100 32 148 62 Z" fill="#00BCD4" opacity="0.85" stroke="#00838F" stroke-width="1.5"/>
+    <line x1="100" y1="36" x2="100" y2="62" stroke="#E0F7FA" stroke-width="1.2"/>
+    <line x1="76" y1="44" x2="100" y2="62" stroke="#E0F7FA" stroke-width="1.2"/>
+    <line x1="124" y1="44" x2="100" y2="62" stroke="#E0F7FA" stroke-width="1.2"/>
+
+    <!-- Center Trophy of the Young Entrepreneur -->
+    <circle cx="100" cy="24" r="9" fill="url(#goldCreator)" stroke="#FFA000" stroke-width="1.5"/>
+    <text x="100" y="27.5" font-family="Arial" font-size="7.5" font-weight="bold" fill="#E65100" text-anchor="middle">🚀</text>
+
+    <!-- Grand Wooden Deck Entrance with Bunting -->
+    <ellipse cx="100" cy="102" rx="34" ry="10" fill="#A1887F"/>
+    <rect x="88" y="74" width="24" height="28" rx="12" fill="#E65100"/>
+    <circle cx="100" cy="84" r="5" fill="#FFD54F"/>
+    <text x="100" y="86.5" font-family="Arial" font-size="5" font-weight="bold" fill="#BF360C" text-anchor="middle">$</text>
+  </g>
+</svg>

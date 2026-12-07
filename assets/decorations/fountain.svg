@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="fountainWater" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="60%" stop-color="#80DEEA"/>
+      <stop offset="100%" stop-color="#00BCD4"/>
+    </radialGradient>
+    <filter id="fountSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#006064" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#fountSh)">
+    <!-- Lower Basin -->
+    <ellipse cx="40" cy="62" rx="32" ry="12" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="1.5"/>
+    <ellipse cx="40" cy="60" rx="28" ry="9" fill="url(#fountainWater)"/>
+    <!-- Pedestal -->
+    <rect x="36" y="38" width="8" height="22" fill="#CFD8DC" stroke="#90A4AE" stroke-width="1"/>
+    <!-- Upper Basin -->
+    <ellipse cx="40" cy="38" rx="18" ry="7" fill="#ECEFF1" stroke="#B0BEC5" stroke-width="1.2"/>
+    <ellipse cx="40" cy="37" rx="15" ry="5" fill="url(#fountainWater)"/>
+    <!-- Water Jets -->
+    <path d="M40 37 Q34 20 28 32 M40 37 Q46 20 52 32 M40 37 Q40 16 40 37" stroke="#E0F7FA" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="40" cy="18" r="2" fill="#FFF"/>
+  </g>
+</svg>

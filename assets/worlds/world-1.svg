@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180" width="300" height="180">
+  <defs>
+    <linearGradient id="w1Sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA"/>
+      <stop offset="100%" stop-color="#80DEEA"/>
+    </linearGradient>
+    <linearGradient id="w1Sea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4DD0E1"/>
+      <stop offset="60%" stop-color="#00ACC1"/>
+      <stop offset="100%" stop-color="#00838F"/>
+    </linearGradient>
+    <linearGradient id="w1Sand" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="100%" stop-color="#FBC02D"/>
+    </linearGradient>
+    <linearGradient id="w1Grass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#388E3C"/>
+    </linearGradient>
+    <filter id="w1Shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#006064" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <rect width="300" height="180" rx="20" fill="url(#w1Sea)"/>
+  <!-- Sunny Sky Top -->
+  <path d="M0 0 L300 0 L300 80 Q150 110 0 80 Z" fill="url(#w1Sky)"/>
+  <!-- Sun -->
+  <circle cx="250" cy="35" r="20" fill="#FFF59D" opacity="0.8"/>
+  <circle cx="250" cy="35" r="14" fill="#FFD54F"/>
+
+  <!-- Clouds -->
+  <ellipse cx="60" cy="30" rx="24" ry="10" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="75" cy="26" rx="16" ry="12" fill="#FFFFFF" opacity="0.85"/>
+  <ellipse cx="170" cy="40" rx="20" ry="8" fill="#FFFFFF" opacity="0.8"/>
+
+  <!-- Distant Islands -->
+  <ellipse cx="230" cy="85" rx="35" ry="12" fill="#80CBC4"/>
+  <ellipse cx="70" cy="88" rx="28" ry="10" fill="#80CBC4"/>
+
+  <!-- Central Archipelago Main Island -->
+  <g filter="url(#w1Shadow)">
+    <ellipse cx="150" cy="120" rx="95" ry="32" fill="url(#w1Sand)"/>
+    <ellipse cx="150" cy="114" rx="75" ry="22" fill="url(#w1Grass)"/>
+
+    <!-- Palm Trees -->
+    <!-- Palm 1 -->
+    <path d="M110 114 Q108 90 120 76" stroke="#8D6E63" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <!-- Fronds -->
+    <path d="M120 76 Q100 70 94 80 M120 76 Q110 60 116 54 M120 76 Q135 62 142 70 M120 76 Q136 82 130 90" stroke="#2E7D32" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="118" cy="78" r="2.5" fill="#5D4037"/>
+
+    <!-- Palm 2 -->
+    <path d="M190 118 Q194 96 182 82" stroke="#8D6E63" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M182 82 Q164 76 160 86 M182 82 Q172 68 178 62 M182 82 Q196 68 202 76 M182 82 Q200 88 194 96" stroke="#2E7D32" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+
+    <!-- Little Piggy Bank Chest in Center -->
+    <rect x="142" y="104" width="18" height="13" rx="3" fill="#FF8A80" stroke="#E57373" stroke-width="1.2"/>
+    <circle cx="151" cy="110" r="3.5" fill="#FFD54F" stroke="#FF9800" stroke-width="0.8"/>
+  </g>
+
+  <!-- Gentle Waves -->
+  <path d="M20 155 Q40 150 60 155 T100 155 M160 162 Q180 158 200 162 T240 162" stroke="#B2EBF2" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

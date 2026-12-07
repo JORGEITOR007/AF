@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A1887F"/>
+      <stop offset="60%" stop-color="#6D4C41"/>
+      <stop offset="100%" stop-color="#3E2723"/>
+    </linearGradient>
+    <linearGradient id="grassM2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A5D6A7"/>
+      <stop offset="100%" stop-color="#4CAF50"/>
+    </linearGradient>
+    <filter id="locShM2_1" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#01579B" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM2_1)">
+    <!-- Water base ripple -->
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#81D4FA" opacity="0.5"/>
+    <!-- Floating cliff -->
+    <path d="M36 96 Q100 86 164 96 L146 138 Q100 156 54 138 Z" fill="url(#cliffM2)"/>
+    <ellipse cx="100" cy="96" rx="64" ry="20" fill="url(#grassM2)"/>
+
+    <!-- Gran Mercado Building / Pavillion -->
+    <rect x="62" y="58" width="76" height="38" fill="#FFF8E1" stroke="#FFE082" stroke-width="1.2"/>
+    <!-- Striped Big Canopy (Red & White) -->
+    <polygon points="56,58 144,58 136,38 64,38" fill="#E53935"/>
+    <path d="M74 38 L84 38 L79 58 L69 58 Z M96 38 L106 38 L101 58 L91 58 Z M118 38 L128 38 L123 58 L113 58 Z" fill="#FFFFFF"/>
+    <!-- Pennant Flag on Top -->
+    <line x1="100" y1="38" x2="100" y2="24" stroke="#D84315" stroke-width="1.8"/>
+    <polygon points="100,24 114,28 100,32" fill="#FFB300"/>
+
+    <!-- Crates of produce -->
+    <rect x="72" y="76" width="16" height="14" fill="#BCAAA4" stroke="#8D6E63" stroke-width="1"/>
+    <circle cx="77" cy="74" r="3" fill="#E53935"/>
+    <circle cx="83" cy="74" r="3" fill="#43A047"/>
+    <rect x="94" y="74" width="20" height="16" fill="#FFE082" stroke="#FFB300" stroke-width="1"/>
+    <circle cx="104" cy="80" r="3.5" fill="#FF9800"/>
+    <circle cx="120" cy="82" r="3" fill="#AB47BC"/>
+  </g>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.2s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <!-- Rich radial skin gradient matching the crisp icon -->
+    <radialGradient id="pigSkin" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFC6D0"/>
+      <stop offset="52%" stop-color="#FFA2B0"/>
+      <stop offset="100%" stop-color="#F47C8C"/>
+    </radialGradient>
+    <!-- Velvety 3D snout gradient -->
+    <radialGradient id="pigSnout" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFD0DA"/>
+      <stop offset="55%" stop-color="#FF92A6"/>
+      <stop offset="100%" stop-color="#E85D75"/>
+    </radialGradient>
+    <!-- Glossy golden coin gradient -->
+    <linearGradient id="mascotCoin" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="48%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <!-- Subtle glossy paw gradient -->
+    <radialGradient id="pigPaw" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFC2CD"/>
+      <stop offset="100%" stop-color="#FF94A4"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft grounded shadow beneath Pigcoin -->
+  <ellipse cx="60" cy="105" rx="40" ry="9" fill="#880E4F" opacity="0.2"/>
+
+  <g>
+    <!-- Ears (crisp rounded joins) -->
+    <path d="M28 32 C18 12 36 6 42 22 Z" fill="#F47C8C" stroke="#D81B60" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M30 28 C24 16 34 12 38 22 Z" fill="#FFC5CF"/>
+
+    <path d="M92 32 C102 12 84 6 78 22 Z" fill="#F47C8C" stroke="#D81B60" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M90 28 C96 16 86 12 82 22 Z" fill="#FFC5CF"/>
+
+    <!-- Head & Body (Chibi Round Shape) -->
+    <ellipse cx="60" cy="62" rx="44" ry="40" fill="url(#pigSkin)" stroke="#D81B60" stroke-width="2.6"/>
+
+    <!-- Coin Slot nestled cleanly on top crown of forehead -->
+    <ellipse cx="60" cy="27.2" rx="9" ry="2.3" fill="#880E4F"/>
+
+    <!-- Rosy Cheeks (Blush) -->
+    <circle cx="30" cy="68" r="9" fill="#FF4081" opacity="0.37"/>
+    <circle cx="90" cy="68" r="9" fill="#FF4081" opacity="0.37"/>
+
+    <!-- Eyes (Big Kawaii Expressive Eyes with blink animation) -->
+    <g class="eye-blink">
+      <ellipse cx="44" cy="52" rx="7" ry="9" fill="#2E1C2B"/>
+      <circle cx="42" cy="49" r="3.5" fill="#FFFFFF"/>
+      <circle cx="46" cy="55" r="1.5" fill="#FFFFFF"/>
+
+      <ellipse cx="76" cy="52" rx="7" ry="9" fill="#2E1C2B"/>
+      <circle cx="74" cy="49" r="3.5" fill="#FFFFFF"/>
+      <circle cx="78" cy="55" r="1.5" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Snout -->
+    <ellipse cx="60" cy="68" rx="18" ry="13" fill="url(#pigSnout)" stroke="#C2185B" stroke-width="2.1"/>
+    <!-- Nostrils -->
+    <ellipse cx="53" cy="68" rx="3.5" ry="4.5" fill="#880E4F"/>
+    <ellipse cx="67" cy="68" rx="3.5" ry="4.5" fill="#880E4F"/>
+
+    <!-- Cute Smiling Mouth -->
+    <path d="M53.5 83.5 Q60 89.5 66.5 83.5" fill="none" stroke="#880E4F" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Shiny Golden Coin held symmetrically in front -->
+    <circle cx="60" cy="95" r="15" fill="url(#mascotCoin)" stroke="#FFA000" stroke-width="2.2"/>
+    <circle cx="60" cy="95" r="11" fill="none" stroke="#E67E00" stroke-width="1.5" stroke-dasharray="2.1,2.2"/>
+    <text x="60" y="100.5" font-family="'Nunito', 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="900" fill="#E65100" text-anchor="middle">$</text>
+
+    <!-- Little Paws framing BOTH sides of the coin in front -->
+    <ellipse cx="40" cy="94" rx="8" ry="7" fill="url(#pigPaw)" stroke="#D81B60" stroke-width="1.8"/>
+    <ellipse cx="80" cy="94" rx="8" ry="7" fill="url(#pigPaw)" stroke="#D81B60" stroke-width="1.8"/>
+
+    <!-- Cute 4-point Sparkle near Right Ear -->
+    <path d="M96 18 L98.5 23.5 L104 26 L98.5 28.5 L96 34 L93.5 28.5 L88 26 L93.5 23.5 Z" fill="#FFF9C4"/>
+  </g>
+</svg>

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   AVENTURA FINANCIERA — RESPONSIVE.CSS
+   Adaptabilidad para Móviles, Tablets, Reducción de Movimiento e Impresión
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .customization-stage-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pet-showcase {
+    grid-template-columns: 1fr;
+  }
+
+  .budget-visual-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-primary-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-greeting {
+    text-align: center;
+    align-items: center;
+  }
+
+  .stats {
+    justify-content: center;
+  }
+
+  .main-title {
+    font-size: 2.2rem;
+  }
+
+  .home-hero-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-title-group {
+    text-align: center;
+  }
+
+  .map-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .island-card {
+    max-width: 100%;
+  }
+
+  .btn.large {
+    padding: 14px 24px;
+    font-size: 1.1rem;
+  }
+
+  .dialogue-modal-wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .mission-entry-card {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .mission-info-col {
+    flex-direction: column;
+  }
+
+  .plaza-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .main-title {
+    font-size: 1.7rem;
+  }
+
+  .map-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-highlights, .store-grid, .vocabulary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .celebration-card, #screen-home {
+    padding: 24px 16px;
+  }
+
+  #btn-accessibility {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+  }
+
+  .worlds-carousel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Soporte para Reducción de Movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Impresión del Diploma Oficial */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  #game-header, .bubble-bg, #btn-accessibility, .nav-shortcuts, .summary-actions-row, .summary-curriculum, button {
+    display: none !important;
+  }
+
+  #certificate-print-area {
+    box-shadow: none !important;
+    border: 8px double #B45309 !important;
+    margin: 0 auto !important;
+    page-break-inside: avoid;
+  }
+}

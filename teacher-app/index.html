@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura Financiera — Consola Docente</title>
+  <link rel="icon" href="assets/pig-teacher.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="teacher.css">
+</head>
+<body>
+  <!-- 1. PANTALLA DE ACCESO PROTEGIDA CON PIN (PREDETERMINADO: 7777) -->
+  <section id="pin-screen" class="pin-screen" aria-label="Acceso Docente">
+    <div id="pin-card" class="pin-card">
+      <div class="pin-emblem">
+        <img src="assets/pig-teacher.svg" alt="Pigcoin Maestro" width="78" height="78">
+      </div>
+      <span class="pin-kicker">Acceso Exclusivo para Maestros</span>
+      <h1>AVENTURA <span>DOCENTE</span></h1>
+      <p class="pin-sub">Ingresa tu PIN de 4 dígitos para abrir el panel del aula</p>
+
+      <div id="pin-dots" class="pin-dots" aria-live="polite">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+      <div id="pin-msg" class="pin-msg"></div>
+
+      <div class="pin-keypad" role="group" aria-label="Teclado numérico de PIN">
+        <button type="button" class="pin-key" data-pin="1">1</button>
+        <button type="button" class="pin-key" data-pin="2">2</button>
+        <button type="button" class="pin-key" data-pin="3">3</button>
+        <button type="button" class="pin-key" data-pin="4">4</button>
+        <button type="button" class="pin-key" data-pin="5">5</button>
+        <button type="button" class="pin-key" data-pin="6">6</button>
+        <button type="button" class="pin-key" data-pin="7">7</button>
+        <button type="button" class="pin-key" data-pin="8">8</button>
+        <button type="button" class="pin-key" data-pin="9">9</button>
+        <button type="button" class="pin-key is-fn" data-pin="del">Borrar</button>
+        <button type="button" class="pin-key" data-pin="0">0</button>
+        <button type="button" class="pin-key is-enter" data-pin="ok">Entrar</button>
+      </div>
+
+      <div class="pin-hint">PIN predeterminado: 7777 · Puedes cambiarlo en Configuración · También funciona tu teclado numérico</div>
+    </div>
+  </section>
+
+  <!-- 2. SHELL PRINCIPAL DE LA CONSOLA DOCENTE -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-box">
+        <div class="brand-crest">
+          <img src="assets/pig-teacher.svg" alt="Pigcoin Maestro" width="40" height="40">
+        </div>
+        <div class="brand-text">
+          <strong>AVENTURA FINANCIERA</strong>
+          <span>Consola Docente</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" aria-label="Secciones docentes">
+        <button type="button" class="nav-btn is-active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <span>Tablero del Aula</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="14" y2="17"/></svg>
+          <span>Reportes y Excel</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="controls">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Control del Aula</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="questions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span>Preguntas del Maestro</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="sep">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7" x2="16" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+          <span>SEP · OCDE · ODS</span>
+        </button>
+
+        <button type="button" class="nav-btn" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          <span>Configuración y PIN</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-launch-game" type="button" class="t-btn t-btn-gold">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Abrir Juego</span>
+        </button>
+        <button id="btn-lock-pin" type="button" class="t-btn t-btn-ghost">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>Bloquear PIN</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h2 id="view-title">Tablero del Aula</h2>
+          <small id="view-subtitle">Sincronización en vivo con Aventura_Financiera.exe</small>
+        </div>
+        <div class="topbar-actions">
+          <div id="demo-pill" class="sync-pill is-demo hidden">
+            <span class="sync-dot"></span>
+            <span>MODO DEMO JURADO</span>
+          </div>
+          <div id="sync-pill" class="sync-pill">
+            <span class="sync-dot"></span>
+            <span id="sync-label">Enlazado con el juego</span>
+          </div>
+          <button id="btn-refresh-sync" type="button" class="t-btn t-btn-ghost t-btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Actualizar</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-scroll">
+        <div id="view-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 3. MODAL DE EXPEDIENTE INDIVIDUAL DEL ALUMNO -->
+  <div id="student-modal" class="modal-bg hidden" role="dialog" aria-modal="true" aria-label="Expediente del alumno">
+    <div id="student-modal-box" class="modal-box"></div>
+  </div>
+
+  <!-- 4. TOAST DE NOTIFICACIÓN -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="teacher.js"></script>
+</body>
+</html>

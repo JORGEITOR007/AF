@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- Piel porcelana muy blanca y luminosa (aún más blanca que Jorge) -->
+    <radialGradient id="mpSkin" cx="46%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FFFEFC"/>
+      <stop offset="66%" stop-color="#FFF5F0"/>
+      <stop offset="100%" stop-color="#F7DFD3"/>
+    </radialGradient>
+    <!-- Cabello CASTAÑO CLARITO luminoso con matices dorados/miel -->
+    <linearGradient id="mpHairFront" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ECD0AB"/>
+      <stop offset="42%" stop-color="#D4A777"/>
+      <stop offset="100%" stop-color="#B58252"/>
+    </linearGradient>
+    <linearGradient id="mpHairBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C69564"/>
+      <stop offset="65%" stop-color="#AD7B4C"/>
+      <stop offset="100%" stop-color="#926237"/>
+    </linearGradient>
+    <!-- Blazer ejecutivo celeste + acento naranja-dorado (paleta Aventura Financiera) -->
+    <linearGradient id="mpBlazer" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="52%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0C4A6E"/>
+    </linearGradient>
+    <linearGradient id="mpLapel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7DD3FC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <filter id="mpShadow" x="-12%" y="-10%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#0C4A6E" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#mpShadow)">
+    <!-- Melena posterior castaño clarito con caída elegante y puntas suavemente onduladas -->
+    <path d="M31 44 C29 23 41 12 60 12 C79 12 91 23 89 44 C89 58 93 68 88 79 C84 86 78 87 74 82 L46 82 C42 87 36 86 32 79 C27 68 31 58 31 44 Z" fill="url(#mpHairBack)"/>
+
+    <!-- Hombros y saco/blazer ejecutivo celeste -->
+    <path d="M30 97 C32 77 44 69 60 69 C76 69 88 77 90 97 C77 104 43 104 30 97 Z" fill="url(#mpBlazer)" stroke="#075985" stroke-width="1.5"/>
+    <!-- Blusa blanca elegante en V -->
+    <polygon points="50,69 70,69 60,90" fill="#FFFFFF"/>
+    <!-- Solapas estilizadas del blazer -->
+    <path d="M47 70 L58 89 L52.5 92 L43 75 Z" fill="url(#mpLapel)" opacity="0.92"/>
+    <path d="M73 70 L62 89 L67.5 92 L77 75 Z" fill="url(#mpLapel)" opacity="0.92"/>
+    <!-- Broche ejecutivo naranja-dorado en la solapa -->
+    <circle cx="72.5" cy="80" r="3.6" fill="#F97316" stroke="#FEF08A" stroke-width="1.25"/>
+    <circle cx="72.5" cy="80" r="1.35" fill="#FEF9C3"/>
+    <!-- Collar fino dorado con perla -->
+    <path d="M53.5 71.5 Q60 77 66.5 71.5" fill="none" stroke="#F59E0B" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="60" cy="75.2" r="1.6" fill="#FFFBEB" stroke="#F59E0B" stroke-width="0.6"/>
+
+    <!-- Cuello fino porcelana -->
+    <rect x="54.8" y="60.5" width="10.4" height="12" rx="5" fill="#F8E2D7"/>
+    <path d="M54.8 63.5 Q60 67.5 65.2 63.5 L65.2 66 Q60 69.5 54.8 66 Z" fill="#ECCBC0" opacity="0.5"/>
+
+    <!-- Orejitas delicadas con aretes de perla -->
+    <ellipse cx="38.8" cy="48.5" rx="3" ry="4.2" fill="url(#mpSkin)"/>
+    <ellipse cx="81.2" cy="48.5" rx="3" ry="4.2" fill="url(#mpSkin)"/>
+    <circle cx="38.8" cy="52.6" r="2.1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+    <circle cx="81.2" cy="52.6" r="2.1" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.8"/>
+
+    <!-- Rostro porcelana muy claro y armónico -->
+    <path d="M40.2 44.5 C40.2 28.5 48.5 21.5 60 21.5 C71.5 21.5 79.8 28.5 79.8 44.5 C79.8 58 70.5 66 60 66 C49.5 66 40.2 58 40.2 44.5 Z" fill="url(#mpSkin)"/>
+
+    <!-- Cabello CASTAÑO CLARITO frontal con raya lateral elegante y ondas fluidas -->
+    <!-- Parte izquierda del flequillo barrido con suavidad -->
+    <path d="M52 14.5 C40 15.5 32 25 32 42 C32 54 33.5 67 38.5 78.5 C41.5 76.5 42.5 67 41.2 54 C40.5 46 41 37 44.8 31.5 C48.2 26.8 52.5 24 53.5 18 Z" fill="url(#mpHairFront)"/>
+    <!-- Parte derecha principal cayendo en onda sedosa -->
+    <path d="M52 14.5 C66 12.5 85 19.5 87.8 39 C89.2 52 87.5 67 81.8 78.8 C78.5 76.8 77.6 67 79 54 C79.8 45 79.5 36.5 74.5 30.8 C69 25 58 24.8 52.5 19.5 Z" fill="url(#mpHairFront)"/>
+    <!-- Mechoncito curvo delicado cruzando suavemente la frente -->
+    <path d="M52.5 18.5 C57.5 23.2 66.5 25.5 75.5 31.5 C71.2 26.5 63.5 21.5 52.5 18.5 Z" fill="#F3DAB9" opacity="0.55"/>
+    <!-- Reflejos luminosos miel/dorados de castaño clarito -->
+    <path d="M41.5 23 Q51 15.8 66 18.2" fill="none" stroke="#FAE6C8" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/>
+    <path d="M72 22.5 Q80 26.5 83.2 35" fill="none" stroke="#FAE6C8" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>
+    <path d="M35.5 46 Q35 58 38.2 69" fill="none" stroke="#F5D9B2" stroke-width="1.4" stroke-linecap="round" opacity="0.58"/>
+    <path d="M84.5 46 Q85 58 81.8 69" fill="none" stroke="#F5D9B2" stroke-width="1.4" stroke-linecap="round" opacity="0.58"/>
+
+    <!-- Cejas castaño clarito estilizadas -->
+    <path d="M45.5 37.6 Q50.4 35.4 55 37.3" fill="none" stroke="#A67444" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M65 37.3 Q69.6 35.4 74.5 37.6" fill="none" stroke="#A67444" stroke-width="1.65" stroke-linecap="round"/>
+
+    <!-- Ojos cálidos expresivos con pestañas finas femeninas -->
+    <path d="M45.2 42.5 Q50.4 39.6 55.1 43.1" fill="none" stroke="#4E311E" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M45.2 42.5 L43.6 41.2" fill="none" stroke="#4E311E" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M64.9 43.1 Q69.6 39.6 74.8 42.5" fill="none" stroke="#4E311E" stroke-width="1.65" stroke-linecap="round"/>
+    <path d="M74.8 42.5 L76.4 41.2" fill="none" stroke="#4E311E" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="50.5" cy="44.6" rx="3.6" ry="4" fill="#6D4C3D"/>
+    <ellipse cx="69.5" cy="44.6" rx="3.6" ry="4" fill="#6D4C3D"/>
+    <circle cx="50.5" cy="44.8" r="1.9" fill="#2A1B14"/>
+    <circle cx="69.5" cy="44.8" r="1.9" fill="#2A1B14"/>
+    <circle cx="49.2" cy="43.2" r="1.4" fill="#FFFFFF"/>
+    <circle cx="68.2" cy="43.2" r="1.4" fill="#FFFFFF"/>
+    <circle cx="51.7" cy="46.1" r="0.68" fill="#FFFFFF" opacity="0.9"/>
+    <circle cx="70.7" cy="46.1" r="0.68" fill="#FFFFFF" opacity="0.9"/>
+
+    <!-- Naricita fina y rubor rosado delicado -->
+    <path d="M59.2 49.4 Q60 51 61 49.6" fill="none" stroke="#E4B9A7" stroke-width="1.25" stroke-linecap="round"/>
+    <ellipse cx="45.6" cy="51.6" rx="4.5" ry="2.4" fill="#F9B4C4" opacity="0.38"/>
+    <ellipse cx="74.4" cy="51.6" rx="4.5" ry="2.4" fill="#F9B4C4" opacity="0.38"/>
+
+    <!-- Sonrisa cálida, elegante y profesional -->
+    <path d="M54.2 55.2 Q60 60 65.8 55.2" fill="none" stroke="#C85A76" stroke-width="2" stroke-linecap="round"/>
+    <path d="M56.5 56.8 Q60 58.6 63.5 56.8" fill="none" stroke="#F4A3B5" stroke-width="1.05" stroke-linecap="round" opacity="0.72"/>
+
+    <!-- Tableta Financiera Profesional a la izquierda inferior -->
+    <g transform="translate(11, 70) rotate(-6)">
+      <rect x="0" y="0" width="21" height="27" rx="3.6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.35"/>
+      <rect x="2.2" y="2.4" width="16.6" height="21.8" rx="2" fill="#F0F9FF"/>
+      <rect x="4" y="16" width="3" height="5.8" rx="1" fill="#38BDF8"/>
+      <rect x="8.5" y="12.5" width="3" height="9.3" rx="1" fill="#F97316"/>
+      <rect x="13" y="8" width="3" height="13.8" rx="1" fill="#10B981"/>
+      <polyline points="4.6,14 9.5,10 14.5,6" fill="none" stroke="#EA580C" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="14.5" cy="6" r="1.2" fill="#EA580C"/>
+    </g>
+  </g>
+</svg>

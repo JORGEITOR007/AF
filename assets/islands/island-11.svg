@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass11" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FFB300"/>
+    </linearGradient>
+    <linearGradient id="islCliff11" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="60%" stop-color="#FB8C00"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="cloudGrad11" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FFF9C4"/>
+    </linearGradient>
+    <filter id="islShadow11" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#E65100" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow11)">
+    <!-- Golden Heavenly Cloud Bed below the island -->
+    <ellipse cx="60" cy="150" rx="34" ry="16" fill="url(#cloudGrad11)" opacity="0.9"/>
+    <ellipse cx="140" cy="150" rx="34" ry="16" fill="url(#cloudGrad11)" opacity="0.9"/>
+    <ellipse cx="100" cy="154" rx="55" ry="18" fill="url(#cloudGrad11)"/>
+    <circle cx="100" cy="144" r="14" fill="#FFFFFF"/>
+
+    <!-- Crystal Golden Cliff Base -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff11)"/>
+    <!-- Radiance beams -->
+    <path d="M60 110 L75 140 M100 106 L100 146 M140 110 L125 140" stroke="#FFE082" stroke-width="2" opacity="0.6"/>
+
+    <!-- Golden Summit Plateau -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass11)"/>
+    <ellipse cx="100" cy="88" rx="58" ry="18" fill="#FFF9C4" opacity="0.6"/>
+
+    <!-- Temple of Financial Wisdom (Parthenon/Pantheon of Master Financiers) -->
+    <!-- Base Stairs -->
+    <rect x="52" y="80" width="96" height="6" rx="1" fill="#FFFFFF" stroke="#FFB300" stroke-width="1"/>
+    <rect x="58" y="76" width="84" height="4" rx="1" fill="#FFFDE7"/>
+    <!-- Classical Pillars (4 pillars) -->
+    <rect x="62" y="44" width="8" height="32" rx="1" fill="#FFFFFF" stroke="#FFA000" stroke-width="1"/>
+    <rect x="84" y="44" width="8" height="32" rx="1" fill="#FFFFFF" stroke="#FFA000" stroke-width="1"/>
+    <rect x="108" y="44" width="8" height="32" rx="1" fill="#FFFFFF" stroke="#FFA000" stroke-width="1"/>
+    <rect x="130" y="44" width="8" height="32" rx="1" fill="#FFFFFF" stroke="#FFA000" stroke-width="1"/>
+    <!-- Architrave / Roof Beam -->
+    <rect x="56" y="40" width="88" height="6" fill="#FFFFFF" stroke="#FFA000" stroke-width="1"/>
+    <!-- Pediment Triangle -->
+    <polygon points="100,16 54,40 146,40" fill="#FFF8E1" stroke="#FFB300" stroke-width="1.5"/>
+    <circle cx="100" cy="30" r="6" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+    <text x="100" y="33" font-size="7" font-weight="bold" fill="#E65100" text-anchor="middle">★</text>
+
+    <!-- Master Graduation Diploma & Golden Trophy in temple center -->
+    <path d="M92 48 L108 48 C108 58 104 64 100 66 C96 64 92 58 92 48 Z" fill="#FFD54F" stroke="#E65100" stroke-width="1"/>
+    <line x1="100" y1="66" x2="100" y2="72" stroke="#FF8F00" stroke-width="2"/>
+    <rect x="94" y="72" width="12" height="3" fill="#E65100"/>
+    <!-- Star on trophy -->
+    <polygon points="100,52 101,55 104,55 102,57 103,60 100,58 97,60 98,57 96,55 99,55" fill="#FFFFFF"/>
+
+    <!-- Rainbow Bridge Arc behind temple -->
+    <path d="M36 86 C36 10 164 10 164 86" fill="none" stroke="#FF5252" stroke-width="1.8" opacity="0.45"/>
+    <path d="M38 86 C38 14 162 14 162 86" fill="none" stroke="#FFD740" stroke-width="1.8" opacity="0.45"/>
+    <path d="M40 86 C40 18 160 18 160 86" fill="none" stroke="#40C4FF" stroke-width="1.8" opacity="0.45"/>
+
+    <!-- Celebration Fireworks / Sparkles -->
+    <path d="M46 36 L48 40 L52 42 L48 44 L46 48 L44 44 L40 42 L44 40 Z" fill="#FFF9C4"/>
+    <path d="M154 36 L156 40 L160 42 L156 44 L154 48 L152 44 L148 42 L152 40 Z" fill="#FFF9C4"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM4_5" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00897B"/>
+      <stop offset="100%" stop-color="#004D40"/>
+    </linearGradient>
+    <filter id="locShM4_5" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#004D40" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM4_5)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80CBC4" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM4_5)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#B0BEC5"/>
+
+    <!-- Maker Innovation Factory (Fábrica de Inventos) -->
+    <rect x="62" y="62" width="76" height="40" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.2"/>
+    <!-- Sawtooth Factory Roof -->
+    <polygon points="62,62 82,48 82,62 102,48 102,62 122,48 122,62 138,62 138,62" fill="#FF7043" stroke="#D84315" stroke-width="1.2"/>
+
+    <!-- Tall Brick Chimney with Clean Puff -->
+    <rect x="124" y="38" width="10" height="24" fill="#BCAAA4" stroke="#8D6E63" stroke-width="1"/>
+    <circle cx="129" cy="32" r="3.5" fill="#FFF" opacity="0.8"/>
+    <circle cx="132" cy="24" r="5" fill="#FFF" opacity="0.6"/>
+
+    <!-- Large Factory Windows (Grid of glass) -->
+    <rect x="70" y="70" width="20" height="18" fill="#E0F7FA" stroke="#00ACC1" stroke-width="1"/>
+    <line x1="80" y1="70" x2="80" y2="88" stroke="#00ACC1" stroke-width="0.8"/>
+    <line x1="70" y1="79" x2="90" y2="79" stroke="#00ACC1" stroke-width="0.8"/>
+
+    <!-- Factory Double Door with Gear Logo -->
+    <rect x="100" y="72" width="24" height="30" fill="#455A64"/>
+    <circle cx="112" cy="84" r="5" fill="#FFD54F"/>
+
+    <!-- Small Conveyor / Crates Outside -->
+    <rect x="140" y="90" width="16" height="12" fill="#D7CCC8" stroke="#A1887F" stroke-width="0.8"/>
+    <circle cx="148" cy="96" r="3" fill="#4CAF50"/>
+  </g>
+</svg>

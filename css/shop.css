@@ -1,0 +1,450 @@
+﻿/* ==========================================================================
+   AVENTURA FINANCIERA — SHOP.CSS
+   Tienda Ampliada, 8 Categorías, Filtros, Búsqueda, Vistas Previas y Compras
+   ========================================================================== */
+
+#screen-store {
+  max-width: 1050px;
+  margin: 16px auto;
+}
+
+.store-hero-banner {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.store-hero-banner h2 {
+  font-family: var(--font-game);
+  font-size: 2.3rem;
+  color: var(--navy-dark);
+}
+
+body.dark-theme .store-hero-banner h2 {
+  color: var(--gold-primary);
+}
+
+.store-wallet-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold-light);
+  border: 2px solid var(--gold-primary);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-family: var(--font-game);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #92400E;
+  margin-top: 8px;
+}
+
+/* Barra de Búsqueda y Filtros de la Tienda */
+.store-search-bar-wrap {
+  max-width: 480px;
+  margin: 14px auto 18px;
+  position: relative;
+}
+
+.store-search-input {
+  width: 100%;
+  padding: 12px 18px 12px 42px;
+  border-radius: 999px;
+  border: 2px solid var(--border-highlight);
+  background: var(--surface-card);
+  color: var(--text-main);
+  font-family: var(--font-game);
+  font-size: 1rem;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.store-search-input:focus {
+  border-color: var(--orange-accent);
+  box-shadow: 0 0 12px rgba(255, 101, 0, 0.25);
+}
+
+.store-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* Pestañas de Categoría */
+.store-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.store-tab {
+  background: var(--surface-card);
+  color: var(--text-muted);
+  border: 1.5px solid var(--border-highlight);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+body.dark-theme .store-tab {
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+  color: #94A3B8;
+}
+
+.store-tab.active {
+  background: linear-gradient(135deg, #0288D1, #01579B);
+  color: #FFFFFF;
+  border-color: #81D4FA;
+  box-shadow: 0 4px 14px rgba(2, 136, 209, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Rejilla de Artículos de la Tienda */
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.store-item-card {
+  background: var(--surface-card);
+  border: 2.5px solid var(--border-subtle);
+  border-radius: 24px;
+  padding: 20px 16px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-theme .store-item-card {
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+}
+
+.store-item-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold-primary);
+}
+
+/* Rareza Visual en la Tienda */
+.item-rarity-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.rarity-comun { background: #E8F5E9; color: #2E7D32; border: 1px solid #A5D6A7; }
+.rarity-rara { background: #E1F5FE; color: #0277BD; border: 1px solid #81D4FA; }
+.rarity-epica { background: #F3E5F5; color: #7B1FA2; border: 1px solid #CE93D8; }
+.rarity-legendaria { background: #FFF8E1; color: #B45309; border: 1px solid #FFD54F; box-shadow: 0 0 8px rgba(255, 213, 79, 0.5); }
+
+.store-card-icon {
+  width: 72px;
+  height: 72px;
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.store-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.14));
+  transition: transform var(--transition-bounce);
+}
+
+.store-item-card:hover .store-card-icon img {
+  transform: scale(1.1);
+}
+
+.store-item-card h4 {
+  font-family: var(--font-game);
+  font-size: 1.08rem;
+  color: var(--navy-dark);
+  margin-bottom: 4px;
+}
+
+body.dark-theme .store-item-card h4 {
+  color: #F8FAFC;
+}
+
+.store-item-card p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+  line-height: 1.35;
+  flex-grow: 1;
+}
+
+.store-item-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.store-item-footer .btn {
+  flex-grow: 1;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.pack-info-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid #F59E0B;
+  background: #FFFBEB;
+  color: #92400E;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--transition-fast);
+}
+
+.pack-info-btn:hover {
+  transform: scale(1.15);
+}
+
+.store-message {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green-success);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+/* Modal de Confirmación de Compra Seguro */
+.modal-dialog-box {
+  background: var(--surface-card);
+  border: 3.5px solid var(--gold-primary);
+  border-radius: 28px;
+  padding: 30px 24px;
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  box-shadow: var(--shadow-lg), var(--shadow-glow-gold);
+  animation: popIn 0.25s ease-out;
+}
+
+body.dark-theme .modal-dialog-box {
+  background: var(--surface-card);
+}
+
+.buy-confirm-icon-wrap {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 12px;
+}
+
+.buy-confirm-icon-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.buy-math-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 14px 0;
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.9rem;
+}
+
+.buy-math-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.buy-math-col span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.buy-math-col strong {
+  font-family: var(--font-game);
+  font-size: 1.1rem;
+}
+
+.modal-btns-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ==========================================================================
+   MODAL DE REVELACIÓN DE CARTA (CARD REVEAL ANIMATION)
+   ========================================================================== */
+.card-reveal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 30, 61, 0.88);
+  backdrop-filter: blur(8px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card-reveal-overlay.show {
+  opacity: 1;
+}
+
+.card-reveal-panel {
+  background: var(--surface-card, #ffffff);
+  border: 4px solid var(--gold-primary, #FFD700);
+  border-radius: 28px;
+  max-width: 420px;
+  width: 100%;
+  padding: 34px 26px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), 0 0 45px rgba(255, 215, 0, 0.45);
+  animation: cardRevealPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes cardRevealPop {
+  0% { transform: scale(0.6) translateY(50px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.card-reveal-badge {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-family: var(--font-game);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.8px;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.card-reveal-emoji {
+  font-size: 5.2rem;
+  margin: 12px 0;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.25));
+  animation: cardFloat 3s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.04); }
+}
+
+.card-reveal-name {
+  font-family: var(--font-game);
+  font-size: 1.85rem;
+  color: var(--navy-dark, #071E3D);
+  margin-bottom: 10px;
+}
+
+body.dark-theme .card-reveal-name {
+  color: var(--gold-primary, #FFD700);
+}
+
+.card-reveal-panel p {
+  color: var(--text-muted, #475569);
+  font-size: 1rem;
+  line-height: 1.45;
+  margin: 10px 0 22px;
+}
+
+.card-reveal-panel .btn {
+  min-width: 200px;
+}
+
+/* Modal de Información de Probabilidades de Sobres */
+.pack-info-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 13, 24, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.pack-info-panel {
+  background: var(--surface-card);
+  border: 2.5px solid var(--border-highlight);
+  border-radius: 24px;
+  padding: 26px 20px;
+  max-width: 380px;
+  width: 100%;
+  position: relative;
+  box-shadow: var(--shadow-lg);
+}
+
+body.dark-theme .pack-info-panel {
+  background: var(--surface-card);
+  border-color: var(--border-subtle);
+}
+
+.pack-info-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--text-main);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.pack-info-list {
+  list-style: none;
+  margin: 14px 0 4px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pack-info-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--surface-subtle);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}

@@ -1,0 +1,1070 @@
+/* ==========================================================================
+   AVENTURA FINANCIERA — EXTRA FEATURES (6 SISTEMAS INTERACTIVOS VISUALES)
+   1. Calendario de Regalo Diario (Cofre de 7 Días)
+   2. Diálogos de Mentores Estilo RPG con Efecto Máquina de Escribir
+   3. Tablón Visual de Misiones con 3 Cofres de Hitos
+   4. Minijuego "Tu Primer Negocio" (Puesto de Limonadas / Aguas Frescas)
+   5. Modo Racha en Llamas durante los Niveles
+   6. Flash de Cámara para Postales PNG (Mi Plaza y Mi Guarida)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CALENDARIO DE REGALO DIARIO (COFRE DE 7 DÍAS)
+   ========================================================================== */
+.ef-daily-trigger-btn {
+  position: relative;
+  background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+  color: #ffffff !important;
+  border-color: #c2410c !important;
+}
+
+.ef-daily-dot {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid #ffffff;
+  animation: efDotPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes efDotPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+.ef-daily-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.ef-day-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 10px 8px;
+  text-align: center;
+  border: 2px solid var(--border-subtle);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ef-day-card.day-7 {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #fef9c3 0%, #fde047 100%);
+  border-color: #d97706;
+}
+
+.ef-day-card.is-claimed {
+  opacity: 0.72;
+  background: #dcfce7;
+  border-color: #22c55e;
+}
+
+.ef-day-card.is-ready {
+  border: 3px solid #f97316;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffedd5 100%);
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22);
+  animation: efChestBounce 1.4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes efChestBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.03); }
+}
+
+.ef-day-num {
+  font-family: var(--font-game);
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ef-day-ico {
+  font-size: 1.85rem;
+  line-height: 1.1;
+}
+
+.ef-day-prize {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--navy-dark);
+}
+
+/* ==========================================================================
+   2. DIÁLOGOS DE MENTORES ESTILO RPG (EFECTO MÁQUINA DE ESCRIBIR)
+   ========================================================================== */
+.dialogue-modal-wrap.ef-rpg-dialogue {
+  border: 3.5px solid #f59e0b !important;
+  background: linear-gradient(180deg, #fffdf7 0%, #fef9ee 100%) !important;
+  box-shadow: 0 22px 54px rgba(7, 24, 48, 0.45), 0 0 0 4px rgba(254, 240, 138, 0.35) !important;
+  border-radius: 26px !important;
+  overflow: visible !important;
+}
+
+.ef-rpg-nameplate {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #0369a1);
+  color: #ffffff;
+  font-family: var(--font-game);
+  font-size: 0.88rem;
+  font-weight: 900;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+  margin-bottom: 8px;
+}
+
+.ef-rpg-portrait {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  flex-shrink: 0;
+  border-radius: 22px;
+  background: radial-gradient(circle, #fef9c3 0%, #bae6fd 100%);
+  border: 3px solid #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.ef-rpg-portrait img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.ef-rpg-portrait.is-talking img {
+  animation: efRpgTalkBob 0.34s ease-in-out infinite alternate;
+}
+
+@keyframes efRpgTalkBob {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-5px) scale(1.04); }
+}
+
+.ef-rpg-textbox {
+  background: #ffffff;
+  border: 2px solid #fdba74;
+  border-radius: 16px;
+  padding: 12px 15px;
+  min-height: 76px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: inset 0 2px 6px rgba(234, 88, 12, 0.06);
+}
+
+.ef-rpg-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: #f97316;
+  margin-left: 3px;
+  vertical-align: middle;
+  border-radius: 2px;
+  animation: efCursorBlink 0.6s step-end infinite;
+}
+
+@keyframes efCursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   3. TABLÓN VISUAL DE MISIONES CON 3 COFRES DE HITOS
+   ========================================================================== */
+.ef-quest-board-banner {
+  max-width: 880px;
+  margin: 0 auto 18px;
+  padding: 16px 20px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #92400e 0%, #78350f 55%, #5c280a 100%);
+  border: 4px solid #f59e0b;
+  box-shadow: 0 14px 32px rgba(69, 26, 3, 0.32), inset 0 0 0 2px rgba(254, 240, 138, 0.25);
+  color: #fef3c7;
+}
+
+.ef-quest-board-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ef-quest-board-head strong {
+  font-family: var(--font-game);
+  font-size: 1.15rem;
+  color: #fef08a;
+}
+
+.ef-chest-track-wrap {
+  position: relative;
+  padding: 8px 0 4px;
+}
+
+.ef-chest-bar-bg {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1.5px solid rgba(253, 224, 71, 0.35);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.ef-chest-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e, #facc15, #f97316);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ef-chests-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ef-milestone-chest {
+  border-radius: 16px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(253, 224, 71, 0.32);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: #fef9c3;
+  cursor: default;
+}
+
+.ef-milestone-chest.is-ready {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(249, 115, 22, 0.38));
+  border-color: #fde047;
+  cursor: pointer;
+  animation: efChestBounce 1.2s ease-in-out infinite;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
+}
+
+.ef-milestone-chest.is-opened {
+  background: rgba(34, 197, 94, 0.24);
+  border-color: #4ade80;
+  opacity: 0.85;
+}
+
+/* ==========================================================================
+   4. MINIJUEGO EXTRA: TU PRIMER NEGOCIO (PUESTO DE LIMONADAS / AGUAS FRESCAS)
+   ========================================================================== */
+.ef-biz-shell {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 3px solid #f59e0b;
+  border-radius: 26px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-md);
+}
+
+.ef-biz-stage {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2.5px solid #fcd34d;
+  margin-bottom: 14px;
+  background: #e0f2fe;
+}
+
+.ef-biz-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ef-biz-customer-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ef-biz-walker {
+  position: absolute;
+  bottom: 12%;
+  left: -12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: efWalkBuy 2.4s ease-in-out forwards;
+}
+
+@keyframes efWalkBuy {
+  0% { left: -10%; opacity: 0; }
+  15% { opacity: 1; }
+  48% { left: 45%; transform: scale(1.06); }
+  62% { left: 47%; transform: scale(1); }
+  88% { opacity: 1; }
+  100% { left: 106%; opacity: 0; }
+}
+
+.ef-biz-bubble {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-game);
+  font-size: 0.72rem;
+  font-weight: 900;
+  white-space: nowrap;
+  margin-bottom: 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ef-biz-bubble.bought {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1.5px solid #22c55e;
+}
+
+.ef-biz-bubble.skip {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1.5px solid #f87171;
+}
+
+.ef-biz-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.ef-biz-ctrl-box {
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.ef-biz-bars-card {
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.ef-biz-bar-row {
+  display: grid;
+  grid-template-columns: 118px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.ef-biz-bar-track {
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  overflow: hidden;
+}
+
+.ef-biz-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   5. MODO RACHA EN LLAMAS DURANTE LOS NIVELES
+   ========================================================================== */
+.ef-combo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f97316, #ef4444);
+  color: #ffffff;
+  font-family: var(--font-game);
+  font-size: 0.84rem;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.45);
+  animation: efComboPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1), efComboGlow 1.5s ease-in-out infinite;
+}
+
+.ef-combo-badge.tier-epic {
+  background: linear-gradient(135deg, #eab308, #f97316, #ec4899);
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.62);
+}
+
+@keyframes efComboPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes efComboGlow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.16); }
+}
+
+#game-area.ef-streak-fire-glow {
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.42), inset 0 0 18px rgba(254, 240, 138, 0.18) !important;
+}
+
+#game-area.ef-streak-epic-glow {
+  border-color: #f97316 !important;
+  box-shadow: 0 0 36px rgba(249, 115, 22, 0.55), 0 0 14px rgba(250, 204, 21, 0.65) !important;
+}
+
+/* ==========================================================================
+   6. FLASH DE CÁMARA PARA POSTALES PNG
+   ========================================================================== */
+.ef-camera-flash {
+  position: fixed;
+  inset: 0;
+  background: #ffffff;
+  z-index: 9995;
+  pointer-events: none;
+  animation: efShutterFlash 0.42s ease-out forwards;
+}
+
+@keyframes efShutterFlash {
+  0% { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+/* ==========================================================================
+   MODO OSCURO Y RESPONSIVE
+   ========================================================================== */
+body.dark-theme .dialogue-modal-wrap.ef-rpg-dialogue {
+  background: linear-gradient(180deg, #132238 0%, #0f1b30 100%) !important;
+  border-color: #fbbf24 !important;
+}
+
+body.dark-theme .ef-rpg-textbox {
+  background: #0b1426;
+  border-color: #f59e0b;
+  color: #f8fafc;
+}
+
+body.dark-theme .ef-day-card {
+  background: #132238;
+  border-color: #2c436b;
+}
+
+body.dark-theme .ef-day-card.day-7 {
+  background: linear-gradient(135deg, rgba(234, 179, 8, 0.34), rgba(245, 158, 11, 0.44));
+  border-color: #fbbf24;
+}
+
+body.dark-theme .ef-day-card.is-claimed {
+  background: rgba(22, 163, 74, 0.25);
+  border-color: #4ade80;
+}
+
+body.dark-theme .ef-day-card.is-ready {
+  background: rgba(234, 88, 12, 0.28);
+  border-color: #fb923c;
+}
+
+body.dark-theme .ef-day-prize {
+  color: #f8fafc;
+}
+
+body.dark-theme .ef-biz-shell {
+  background: #132238;
+  border-color: #f59e0b;
+}
+
+body.dark-theme .ef-biz-ctrl-box,
+body.dark-theme .ef-biz-bars-card {
+  background: #0f1b30;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+@media (max-width: 640px) {
+  .ef-daily-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ef-chests-row {
+    grid-template-columns: 1fr;
+  }
+  .ef-biz-bar-row {
+    grid-template-columns: 94px 1fr 56px;
+  }
+}
+
+/* ==========================================================================
+   7. PANTALLA DE LECCIÓN PREVIA RENOVADA (MENTOR + 3 TARJETITAS 1 · 2 · 3)
+   ========================================================================== */
+#screen-lesson .lesson-card-wrapper {
+  max-width: 780px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 28px !important;
+  border: 3px solid var(--border-highlight) !important;
+}
+
+.ef-lesson-world-banner {
+  padding: 18px 24px 16px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  text-align: left;
+  position: relative;
+}
+
+.ef-lesson-world-banner.w-1 { background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%); }
+.ef-lesson-world-banner.w-2 { background: linear-gradient(135deg, #ea580c 0%, #f59e0b 65%, #fbbf24 100%); }
+.ef-lesson-world-banner.w-3 { background: linear-gradient(135deg, #4338ca 0%, #0284c7 60%, #10b981 100%); }
+.ef-lesson-world-banner.w-4 { background: linear-gradient(135deg, #0f766e 0%, #14b8a6 60%, #38bdf8 100%); }
+.ef-lesson-world-banner.w-5 { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%); }
+
+.ef-lesson-world-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.ef-lesson-world-banner h2 {
+  margin: 0 !important;
+  color: #ffffff !important;
+  font-size: 1.6rem !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.ef-lesson-island-badge {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  padding: 6px 10px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.ef-lesson-island-badge img {
+  display: block;
+  width: 82px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.ef-lesson-inner-body {
+  padding: 20px 24px 22px;
+}
+
+.ef-lesson-mentor-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, #fff7ed 0%, #fffbeb 100%);
+  border: 2px solid #fdba74;
+  border-radius: 20px;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.ef-lesson-mentor-avatar {
+  width: 74px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: radial-gradient(circle, #fef9c3 0%, #bae6fd 100%);
+  border: 2.5px solid #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tlPigBounce 2.4s ease-in-out infinite;
+}
+
+.ef-lesson-mentor-avatar img {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+}
+
+.ef-lesson-speech {
+  flex: 1;
+}
+
+.ef-lesson-mentor-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #ea580c;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 3px;
+}
+
+.ef-lesson-speech p {
+  margin: 0 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.45 !important;
+  color: #1e293b !important;
+  font-weight: 700;
+}
+
+.ef-lesson-tips-heading {
+  font-family: var(--font-game);
+  font-size: 1rem;
+  color: var(--navy-dark);
+  text-align: left;
+  margin: 0 0 10px;
+}
+
+.ef-lesson-tips-grid {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 20px !important;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ef-lesson-tip-card {
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-subtle);
+  border-radius: 18px;
+  padding: 13px 12px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: efTipCardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) var(--tip-delay, 0s) both;
+}
+
+@keyframes efTipCardIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ef-tip-num-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  color: #ffffff;
+  font-family: var(--font-game);
+  font-size: 0.92rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+}
+
+.ef-tip-copy {
+  font-size: 0.86rem;
+  line-height: 1.38;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+body.dark-theme .ef-lesson-mentor-row {
+  background: linear-gradient(135deg, #1b2c4a 0%, #152238 100%);
+  border-color: #f59e0b;
+}
+
+body.dark-theme .ef-lesson-mentor-tag {
+  color: #fbbf24;
+}
+
+body.dark-theme .ef-lesson-speech p,
+body.dark-theme .ef-lesson-tips-heading,
+body.dark-theme .ef-tip-copy {
+  color: #f1f5f9 !important;
+}
+
+body.dark-theme .ef-lesson-tip-card {
+  background: #0f1b30;
+  border-color: #2c436b;
+}
+
+/* ==========================================================================
+   8. CINEMÁTICA PANORÁMICA DE VIAJE EN BARCO HACIA UN NUEVO MUNDO (.cin-*)
+   ========================================================================== */
+.cin-theater-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.94) 0%, rgba(2, 6, 23, 0.98) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: cinFadeIn 0.35s ease forwards;
+}
+
+@keyframes cinFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cin-letterbox-frame {
+  position: relative;
+  width: min(980px, 96vw);
+  border-radius: 26px;
+  overflow: hidden;
+  border: 3.5px solid #f59e0b;
+  background: #020617;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 40px rgba(245, 158, 11, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+.cin-bar-top,
+.cin-bar-bottom {
+  background: #020617;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 6;
+}
+
+.cin-route-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-game);
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #fef08a;
+  letter-spacing: 0.04em;
+}
+
+.cin-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 280px;
+  overflow: hidden;
+  background: #0ea5e9;
+}
+
+.cin-ocean-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cin-wave-back {
+  animation: cinWaveShift 9s linear infinite;
+}
+
+.cin-wave-mid {
+  animation: cinWaveShift 6s linear infinite reverse;
+}
+
+.cin-wave-front {
+  animation: cinWaveShift 4.2s linear infinite;
+}
+
+@keyframes cinWaveShift {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-160px); }
+}
+
+.cin-seagulls {
+  animation: cinGullsCross 7.5s linear infinite;
+}
+
+@keyframes cinGullsCross {
+  0% { transform: translate(-120px, 10px); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.85; }
+  100% { transform: translate(860px, -18px); opacity: 0; }
+}
+
+.cin-destination-island {
+  transform-origin: 760px 300px;
+  animation: cinIslandApproach 6.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cinIslandApproach {
+  0% { transform: translate(160px, 24px) scale(0.52); opacity: 0.35; }
+  45% { transform: translate(55px, 8px) scale(0.8); opacity: 0.9; }
+  100% { transform: translate(0px, 0px) scale(1); opacity: 1; }
+}
+
+.cin-ship-voyage {
+  animation: cinShipSail 6.2s cubic-bezier(0.25, 0.85, 0.35, 1) forwards;
+}
+
+@keyframes cinShipSail {
+  0% { transform: translate(-220px, 12px) scale(0.88); }
+  45% { transform: translate(80px, -6px) scale(0.98); }
+  100% { transform: translate(230px, 0px) scale(1.04); }
+}
+
+.cin-ship-rock-inner {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: svBoatRock 2.2s ease-in-out infinite;
+}
+
+.cin-arrival-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.25) 0%, rgba(2, 6, 23, 0.72) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  text-align: center;
+}
+
+.cin-arrival-overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cin-arrival-card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 3px solid #facc15;
+  border-radius: 24px;
+  padding: 18px 26px;
+  max-width: 540px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  animation: cinCardDrop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cinCardDrop {
+  from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cin-caption-text {
+  flex: 1;
+  font-family: var(--font-game);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.cin-progress-bar {
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cin-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #38bdf8, #facc15, #f97316);
+  transition: width 6.2s linear;
+}
+
+@media (max-width: 680px) {
+  .ef-lesson-tips-grid {
+    grid-template-columns: 1fr;
+  }
+  .ef-lesson-mentor-row {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   9. ANIMACIONES EXTRA LLAMATIVAS PARA LA LECCIÓN PREVIA (#screen-lesson)
+   ========================================================================== */
+#screen-lesson .lesson-card-wrapper {
+  animation: efLessonShellEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes efLessonShellEnter {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ef-lesson-world-banner {
+  overflow: hidden;
+}
+
+.ef-lesson-world-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255, 255, 255, 0.28) 50%, transparent 72%);
+  transform: translateX(-120%);
+  animation: efLessonBannerShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes efLessonBannerShine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+.ef-lesson-banner-spark {
+  position: absolute;
+  color: #fef08a;
+  font-size: 1rem;
+  pointer-events: none;
+  opacity: 0.75;
+  animation: vpStarTwinkle 2.2s ease-in-out infinite;
+}
+
+.ef-lesson-world-pill {
+  animation: efSlideInLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes efSlideInLeft {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.ef-lesson-island-badge {
+  position: relative;
+  border: 3px solid #fde047;
+  animation: efIslandFloatGlow 3s ease-in-out infinite;
+}
+
+@keyframes efIslandFloatGlow {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22), 0 0 0 0 rgba(253, 224, 71, 0.45); }
+  50% { transform: translateY(-7px) rotate(1.5deg); box-shadow: 0 14px 24px rgba(0, 0, 0, 0.28), 0 0 0 8px rgba(253, 224, 71, 0); }
+}
+
+.ef-lesson-mentor-row {
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ef-lesson-mentor-row:hover {
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.16);
+}
+
+.ef-lesson-mentor-avatar {
+  position: relative;
+  animation: efMentorPopIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes efMentorPopIn {
+  0% { opacity: 0; transform: scale(0.55) rotate(-10deg); }
+  70% { opacity: 1; transform: scale(1.08) rotate(3deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+.ef-lesson-mentor-avatar.is-talking img {
+  animation: efRpgTalkBob 0.32s ease-in-out infinite alternate;
+}
+
+.ef-lesson-mentor-avatar::after {
+  content: '✨';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1.15rem;
+  animation: tlSparkleFloat 1.6s ease-in-out infinite;
+}
+
+.ef-lesson-tip-card {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  animation: efTipBounceIn 0.52s cubic-bezier(0.34, 1.56, 0.64, 1) var(--tip-delay, 0.1s) both;
+}
+
+@keyframes efTipBounceIn {
+  0% { opacity: 0; transform: translateY(22px) scale(0.88); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ef-lesson-tip-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: #f59e0b;
+  box-shadow: 0 10px 22px rgba(245, 158, 11, 0.22);
+}
+
+.ef-lesson-tip-card.is-checked {
+  border-color: #22c55e !important;
+  background: linear-gradient(180deg, rgba(220, 252, 231, 0.72), rgba(240, 253, 244, 0.9)) !important;
+  box-shadow: 0 8px 18px rgba(34, 197, 94, 0.22);
+}
+
+.ef-lesson-tip-card.is-checked .ef-tip-num-badge {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  transform: scale(1.12);
+}
+
+.ef-tip-tap-hint {
+  margin-top: auto;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ea580c;
+  opacity: 0.88;
+}
+
+.ef-lesson-tip-card.is-checked .ef-tip-tap-hint {
+  color: #15803d;
+}
+
+body.dark-theme .ef-lesson-tip-card.is-checked {
+  background: rgba(22, 163, 74, 0.22) !important;
+}
+
+body.dark-theme .ef-lesson-tip-card.is-checked .ef-tip-tap-hint {
+  color: #4ade80;
+}
+
+body.dark-theme .ef-tip-tap-hint {
+  color: #fbbf24;
+}
+
+/* Botón principal de lanzar nivel con destello llamativo */
+#btn-start-lesson {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 50%, #15803d 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(22, 163, 74, 0.38) !important;
+}
+
+#btn-start-lesson::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: efLessonBannerShine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}

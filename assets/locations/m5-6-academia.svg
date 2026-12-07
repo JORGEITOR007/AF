@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM5_6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </linearGradient>
+    <linearGradient id="goldAcad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+    <filter id="locShM5_6" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM5_6)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80DEEA" opacity="0.4"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM5_6)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#263238"/>
+
+    <!-- High Temple of Financial Mastery (Academia Financiera) -->
+    <!-- Stepped Podium -->
+    <rect x="52" y="100" width="96" height="4" fill="#546E7A"/>
+    <rect x="56" y="96" width="88" height="4" fill="#78909C"/>
+
+    <!-- Main Hall Building -->
+    <rect x="60" y="58" width="80" height="38" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.2"/>
+
+    <!-- Triangular Gold Pediment -->
+    <polygon points="54,58 146,58 100,32" fill="url(#goldAcad)" stroke="#FFA000" stroke-width="1.5"/>
+
+    <!-- Six Marble Columns -->
+    <line x1="68" y1="58" x2="68" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+    <line x1="80" y1="58" x2="80" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+    <line x1="92" y1="58" x2="92" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+    <line x1="108" y1="58" x2="108" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+    <line x1="120" y1="58" x2="120" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+    <line x1="132" y1="58" x2="132" y2="96" stroke="#B0BEC5" stroke-width="2.5"/>
+
+    <!-- Grand Master Crown & Star on Peak of Roof -->
+    <circle cx="100" cy="24" r="8" fill="url(#goldAcad)" stroke="#E65100" stroke-width="1.5"/>
+    <polygon points="100,18 102,23 107,24 103,27 104,32 100,29 96,32 97,27 93,24 98,23" fill="#FFF"/>
+
+    <!-- Official Seal of Financial Wisdom in Pediment -->
+    <circle cx="100" cy="46" r="6.5" fill="#1A237E" stroke="#FFD54F" stroke-width="1"/>
+    <text x="100" y="49" font-family="Arial" font-size="5.5" font-weight="bold" fill="#FFD54F" text-anchor="middle">🎓</text>
+
+    <!-- Golden Laurel Wreath around Podium -->
+    <path d="M68 106 Q100 114 132 106" stroke="#FFD54F" stroke-width="2" fill="none"/>
+  </g>
+</svg>

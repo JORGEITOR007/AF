@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="statueGold" cx="40%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="45%" stop-color="#FFD54F"/>
+      <stop offset="85%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+    <filter id="statueSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#5D4037" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#statueSh)">
+    <!-- Marble Pedestal Base -->
+    <rect x="22" y="68" width="36" height="6" rx="1.5" fill="#B0BEC5"/>
+    <rect x="26" y="52" width="28" height="16" fill="#ECEFF1" stroke="#CFD8DC" stroke-width="1"/>
+    <!-- Golden Plaque on Pedestal -->
+    <rect x="30" y="58" width="20" height="6" rx="1" fill="url(#statueGold)"/>
+
+    <!-- Golden Piggy Bank Statue on Top -->
+    <ellipse cx="40" cy="38" rx="16" ry="13" fill="url(#statueGold)" stroke="#FFA000" stroke-width="1.2"/>
+    <!-- Snout & Ears -->
+    <ellipse cx="52" cy="38" rx="4" ry="3" fill="url(#statueGold)"/>
+    <polygon points="32,28 38,28 35,20" fill="url(#statueGold)"/>
+    <polygon points="44,28 50,28 47,20" fill="url(#statueGold)"/>
+    <!-- Coin Slot on Top with Golden Star -->
+    <rect x="36" y="26" width="8" height="2" fill="#E65100"/>
+    <circle cx="40" cy="18" r="3" fill="#FFF9C4"/>
+    <!-- Little Legs -->
+    <rect x="30" y="49" width="4" height="4" fill="url(#statueGold)"/>
+    <rect x="46" y="49" width="4" height="4" fill="url(#statueGold)"/>
+  </g>
+</svg>

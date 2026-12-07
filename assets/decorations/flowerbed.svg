@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <filter id="flowerSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2" flood-color="#1B5E20" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#flowerSh)">
+    <!-- Soil Mound / Bed -->
+    <ellipse cx="40" cy="56" rx="32" ry="12" fill="#5D4037" stroke="#3E2723" stroke-width="1"/>
+    <!-- Foliage Leaves -->
+    <circle cx="28" cy="50" r="10" fill="#43A047"/>
+    <circle cx="40" cy="48" r="12" fill="#4CAF50"/>
+    <circle cx="52" cy="50" r="10" fill="#43A047"/>
+    <!-- Flowers -->
+    <!-- Flower 1 (Pink) -->
+    <circle cx="26" cy="44" r="5" fill="#E91E63"/>
+    <circle cx="26" cy="44" r="2" fill="#FFEB3B"/>
+    <!-- Flower 2 (Yellow) -->
+    <circle cx="40" cy="40" r="6" fill="#FFEB3B"/>
+    <circle cx="40" cy="40" r="2.5" fill="#FF9800"/>
+    <!-- Flower 3 (Purple) -->
+    <circle cx="54" cy="44" r="5" fill="#9C27B0"/>
+    <circle cx="54" cy="44" r="2" fill="#FFEB3B"/>
+    <!-- Flower 4 & 5 (Blue & Orange) -->
+    <circle cx="34" cy="48" r="4.5" fill="#00BCD4"/>
+    <circle cx="34" cy="48" r="1.8" fill="#FFF"/>
+    <circle cx="46" cy="48" r="4.5" fill="#FF5722"/>
+    <circle cx="46" cy="48" r="1.8" fill="#FFF"/>
+  </g>
+</svg>

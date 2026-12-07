@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg302b" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg302b)" stroke="#FB8C00" stroke-width="2.5"/>
+  <!-- Lupa Detectora de Gastos Hormiga -->
+  <circle cx="78" cy="66" r="34" fill="#E1F5FE" stroke="#0288D1" stroke-width="5"/>
+  <line x1="103" y1="91" x2="132" y2="118" stroke="#5D4037" stroke-width="8" stroke-linecap="round"/>
+  <!-- Dulce / Refresco Gasto Hormiga dentro de la lupa -->
+  <rect x="64" y="54" width="14" height="22" rx="3" fill="#EF5350"/>
+  <path d="M71 54 V46 L77 43" fill="none" stroke="#37474F" stroke-width="2"/>
+  <circle cx="90" cy="66" r="8" fill="#AB47BC"/>
+  <polygon points="80,62 84,66 80,70" fill="#CE93D8"/>
+  <polygon points="100,62 96,66 100,70" fill="#CE93D8"/>
+  <!-- Monedas que se escapan -->
+  <circle cx="138" cy="40" r="10" fill="#FFD54F" stroke="#F57F17" stroke-width="1.5"/>
+  <text x="138" y="44" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#E65100" text-anchor="middle">-$5</text>
+  <circle cx="148" cy="66" r="10" fill="#FFD54F" stroke="#F57F17" stroke-width="1.5"/>
+  <text x="148" y="70" font-family="Arial, sans-serif" font-size="9" font-weight="bold" fill="#E65100" text-anchor="middle">-$5</text>
+</svg>

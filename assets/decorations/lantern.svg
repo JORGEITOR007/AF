@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <radialGradient id="lampGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="50%" stop-color="#FFEB3B"/>
+      <stop offset="100%" stop-color="#FFA000"/>
+    </radialGradient>
+    <filter id="lampSh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#212121" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#lampSh)">
+    <!-- Base -->
+    <ellipse cx="40" cy="74" rx="12" ry="4" fill="#37474F"/>
+    <!-- Iron Post -->
+    <rect x="38" y="32" width="4" height="42" fill="#263238"/>
+    <!-- Base Moulding -->
+    <rect x="36" y="68" width="8" height="4" fill="#37474F"/>
+    <!-- Lantern Head Fixture -->
+    <polygon points="34,32 46,32 50,18 30,18" fill="url(#lampGlow)" stroke="#263238" stroke-width="1.5"/>
+    <line x1="40" y1="18" x2="40" y2="32" stroke="#263238" stroke-width="1.2"/>
+    <!-- Top Cap / Roof -->
+    <polygon points="26,18 54,18 40,8" fill="#263238"/>
+    <circle cx="40" cy="7" r="2" fill="#FFC107"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM3_4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <filter id="locShM3_4" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A237E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM3_4)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#C5CAE9" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM3_4)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#81C784"/>
+
+    <!-- Three Cozy Piggy Bank Shaped Cottages -->
+    <!-- Center Cottage (Pink) -->
+    <rect x="80" y="66" width="40" height="34" rx="6" fill="#FFCDD2" stroke="#E57373" stroke-width="1.2"/>
+    <polygon points="76,66 124,66 100,46" fill="#E53935"/>
+    <rect x="94" y="80" width="12" height="20" fill="#8D6E63"/>
+    <!-- Snout Window -->
+    <ellipse cx="100" cy="58" rx="6" ry="4" fill="#FF8A80"/>
+    <circle cx="98" cy="58" r="1" fill="#C62828"/>
+    <circle cx="102" cy="58" r="1" fill="#C62828"/>
+
+    <!-- Left Cottage (Golden Yellow) -->
+    <rect x="52" y="74" width="28" height="26" rx="4" fill="#FFF9C4" stroke="#FBC02D" stroke-width="1"/>
+    <polygon points="48,74 84,74 66,58" fill="#F57F17"/>
+    <circle cx="66" cy="68" r="3.5" fill="#FFE082"/>
+
+    <!-- Right Cottage (Pastel Blue) -->
+    <rect x="120" y="74" width="28" height="26" rx="4" fill="#E1F5FE" stroke="#0288D1" stroke-width="1"/>
+    <polygon points="116,74 152,74 134,58" fill="#0277BD"/>
+    <circle cx="134" cy="68" r="3.5" fill="#B3E5FC"/>
+
+    <!-- Cobblestone Walkway connecting cottages -->
+    <ellipse cx="100" cy="104" rx="28" ry="8" fill="#CFD8DC"/>
+  </g>
+</svg>

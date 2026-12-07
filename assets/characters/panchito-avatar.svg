@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <radialGradient id="pigSkinAdv" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFB6C1"/>
+      <stop offset="50%" stop-color="#FF9EAA"/>
+      <stop offset="100%" stop-color="#F47C8C"/>
+    </radialGradient>
+    <radialGradient id="pigSnoutAdv" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFC0CB"/>
+      <stop offset="60%" stop-color="#FF8FA3"/>
+      <stop offset="100%" stop-color="#E85D75"/>
+    </radialGradient>
+    <linearGradient id="pouchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB300"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </linearGradient>
+    <filter id="pigAdvShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="3.5" flood-color="#880E4F" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#pigAdvShadow)">
+    <!-- Ears -->
+    <path d="M30 42 L18 16 Q34 20 44 32 Z" fill="#F47C8C"/>
+    <path d="M30 38 L22 22 Q34 24 40 32 Z" fill="#FFC0CB"/>
+    <path d="M90 42 L102 16 Q86 20 76 32 Z" fill="#F47C8C"/>
+    <path d="M90 38 L98 22 Q86 24 80 32 Z" fill="#FFC0CB"/>
+
+    <!-- Adventurer Safari Hat -->
+    <ellipse cx="60" cy="24" rx="34" ry="10" fill="#8D6E63" stroke="#5D4037" stroke-width="1.5"/>
+    <path d="M38 24 Q38 8 60 8 Q82 8 82 24 Z" fill="#A1887F"/>
+    <path d="M38 22 Q60 26 82 22" stroke="#FFD54F" stroke-width="2.5" fill="none"/>
+
+    <!-- Head -->
+    <circle cx="60" cy="56" r="30" fill="url(#pigSkinAdv)"/>
+
+    <!-- Cheerful Eyes -->
+    <ellipse cx="48" cy="50" rx="4.5" ry="6" fill="#263238"/>
+    <ellipse cx="72" cy="50" rx="4.5" ry="6" fill="#263238"/>
+    <circle cx="46.5" cy="48" r="1.8" fill="#FFFFFF"/>
+    <circle cx="70.5" cy="48" r="1.8" fill="#FFFFFF"/>
+
+    <!-- Snout (Piggy bank snout with slot) -->
+    <ellipse cx="60" cy="62" rx="14" ry="10" fill="url(#pigSnoutAdv)"/>
+    <ellipse cx="54" cy="62" rx="2.5" ry="3.5" fill="#C2185B"/>
+    <ellipse cx="66" cy="62" rx="2.5" ry="3.5" fill="#C2185B"/>
+
+    <!-- Coin Slot on top forehead under hat -->
+    <rect x="52" y="32" width="16" height="3" rx="1.5" fill="#C2185B"/>
+
+    <!-- Happy Smile -->
+    <path d="M52 74 Q60 80 68 74" stroke="#C2185B" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <circle cx="38" cy="64" r="4" fill="#FF80AB" opacity="0.6"/>
+    <circle cx="82" cy="64" r="4" fill="#FF80AB" opacity="0.6"/>
+
+    <!-- Adventurer Backpack Straps & Golden Medallion -->
+    <path d="M42 84 L40 102 M78 84 L80 102" stroke="#5D4037" stroke-width="4"/>
+    <circle cx="60" cy="94" r="12" fill="url(#pouchGrad)" stroke="#FFA000" stroke-width="1.5"/>
+    <text x="60" y="98" font-family="Arial" font-size="11" font-weight="bold" fill="#FFF" text-anchor="middle">$</text>
+  </g>
+</svg>

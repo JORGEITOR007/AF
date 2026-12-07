@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM3_6" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <linearGradient id="globeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80DEEA"/>
+      <stop offset="50%" stop-color="#00BCD4"/>
+      <stop offset="100%" stop-color="#006064"/>
+    </linearGradient>
+    <filter id="locShM3_6" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A237E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM3_6)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#C5CAE9" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM3_6)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#AED581"/>
+
+    <!-- Grand Planning Center (Centro de Planificación) -->
+    <rect x="58" y="60" width="84" height="42" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.2"/>
+    <polygon points="52,60 148,60 100,40" fill="#3949AB"/>
+
+    <!-- Pillars with Golden Capitals -->
+    <line x1="68" y1="60" x2="68" y2="102" stroke="#7986CB" stroke-width="3"/>
+    <circle cx="68" cy="60" r="2.5" fill="#FFD54F"/>
+    <line x1="84" y1="60" x2="84" y2="102" stroke="#7986CB" stroke-width="3"/>
+    <circle cx="84" cy="60" r="2.5" fill="#FFD54F"/>
+    <line x1="116" y1="60" x2="116" y2="102" stroke="#7986CB" stroke-width="3"/>
+    <circle cx="116" cy="60" r="2.5" fill="#FFD54F"/>
+    <line x1="132" y1="60" x2="132" y2="102" stroke="#7986CB" stroke-width="3"/>
+    <circle cx="132" cy="60" r="2.5" fill="#FFD54F"/>
+
+    <!-- Armillary Sphere / Financial Globe on Roof -->
+    <circle cx="100" cy="30" r="12" fill="url(#globeGrad)" stroke="#FFD54F" stroke-width="1.5"/>
+    <ellipse cx="100" cy="30" rx="12" ry="4" fill="none" stroke="#FFE082" stroke-width="1"/>
+    <line x1="100" y1="18" x2="100" y2="42" stroke="#FFE082" stroke-width="1"/>
+
+    <!-- Portal with Compass Emblem -->
+    <rect x="92" y="76" width="16" height="26" rx="8" fill="#1A237E"/>
+    <circle cx="100" cy="86" r="4" fill="#FFD54F"/>
+    <polygon points="100,83 102,86 100,89 98,86" fill="#F44336"/>
+
+    <!-- Steps -->
+    <rect x="54" y="102" width="92" height="4" fill="#B0BEC5"/>
+  </g>
+</svg>

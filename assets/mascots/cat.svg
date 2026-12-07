@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <style>
+      .eye-blink { transform-box: fill-box; transform-origin: center; animation: afMascotBlink 4.9s ease-in-out infinite; }
+      @keyframes afMascotBlink { 0%, 91%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+    </style>
+    <radialGradient id="catBody" cx="45%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#FFB74D"/>
+      <stop offset="60%" stop-color="#FB8C00"/>
+      <stop offset="100%" stop-color="#EF6C00"/>
+    </radialGradient>
+    <radialGradient id="catMuzzle" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="100%" stop-color="#FFE082"/>
+    </radialGradient>
+    <radialGradient id="catEye" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#A7F3D0"/>
+      <stop offset="50%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </radialGradient>
+    <linearGradient id="catCoin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF9800"/>
+    </linearGradient>
+    <filter id="catShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#E65100" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#catShadow)">
+    <!-- Ears -->
+    <path d="M26 48 L14 18 Q26 22 42 34 Z" fill="#EF6C00"/>
+    <path d="M26 44 L19 23 Q27 26 38 34 Z" fill="#FFAB91"/>
+    <path d="M94 48 L106 18 Q94 22 78 34 Z" fill="#EF6C00"/>
+    <path d="M94 44 L101 23 Q93 26 82 34 Z" fill="#FFAB91"/>
+
+    <!-- Tail -->
+    <path d="M96 82 Q114 74 110 52 Q106 44 98 48 Q94 54 98 64 Q100 72 88 80 Z" fill="#FB8C00"/>
+    <path d="M106 49 Q110 52 108 58" stroke="#EF6C00" stroke-width="2.5" fill="none"/>
+
+    <!-- Body -->
+    <ellipse cx="60" cy="78" rx="34" ry="28" fill="url(#catBody)"/>
+
+    <!-- Belly Chest Fluff -->
+    <ellipse cx="60" cy="80" rx="18" ry="16" fill="url(#catMuzzle)"/>
+
+    <!-- Head -->
+    <circle cx="60" cy="52" r="28" fill="url(#catBody)"/>
+
+    <!-- Tabby Stripes on Forehead -->
+    <path d="M60 28 L60 38 M52 30 L54 39 M68 30 L66 39" stroke="#E65100" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Eyes -->
+    <g class="eye-blink">
+      <ellipse cx="48" cy="50" rx="6" ry="7" fill="url(#catEye)"/>
+      <ellipse cx="72" cy="50" rx="6" ry="7" fill="url(#catEye)"/>
+      <!-- Pupils -->
+      <ellipse cx="48" cy="50" rx="2.5" ry="5.5" fill="#0B1E36"/>
+      <ellipse cx="72" cy="50" rx="2.5" ry="5.5" fill="#0B1E36"/>
+      <!-- Eye Highlights -->
+      <circle cx="46" cy="47" r="2" fill="#FFFFFF"/>
+      <circle cx="70" cy="47" r="2" fill="#FFFFFF"/>
+    </g>
+
+    <!-- Muzzle -->
+    <ellipse cx="54" cy="60" rx="7" ry="5" fill="url(#catMuzzle)"/>
+    <ellipse cx="66" cy="60" rx="7" ry="5" fill="url(#catMuzzle)"/>
+    <!-- Nose -->
+    <polygon points="57,56 63,56 60,60" fill="#E91E63"/>
+
+    <!-- Mouth -->
+    <path d="M54 62 Q60 66 60 60 Q60 66 66 62" stroke="#D81B60" stroke-width="1.8" fill="none"/>
+
+    <!-- Whiskers -->
+    <path d="M38 58 L20 56 M38 62 L18 64 M82 58 L100 56 M82 62 L102 64" stroke="#FFE082" stroke-width="1.5" stroke-linecap="round"/>
+
+    <!-- Paws -->
+    <ellipse cx="46" cy="98" rx="8" ry="6" fill="url(#catMuzzle)"/>
+    <ellipse cx="74" cy="98" rx="8" ry="6" fill="url(#catMuzzle)"/>
+
+    <!-- Golden Coin Held in Right Paw -->
+    <g transform="translate(64, 76)">
+      <circle cx="12" cy="12" r="10" fill="url(#catCoin)" stroke="#FF8F00" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="7.5" fill="none" stroke="#FFA000" stroke-width="1" stroke-dasharray="2,1"/>
+      <text x="12" y="16" font-family="Arial, sans-serif" font-weight="bold" font-size="9" fill="#E65100" text-anchor="middle">$</text>
+    </g>
+  </g>
+</svg>

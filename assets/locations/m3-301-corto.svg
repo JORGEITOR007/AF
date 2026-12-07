@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg301a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8EAF6"/>
+      <stop offset="100%" stop-color="#C5CAE9"/>
+    </linearGradient>
+    <linearGradient id="gold301a" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF59D"/>
+      <stop offset="50%" stop-color="#FFD54F"/>
+      <stop offset="100%" stop-color="#FF8F00"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg301a)" stroke="#3949AB" stroke-width="2.5"/>
+  <!-- Calendario Corto Plazo (7 días) -->
+  <rect x="24" y="28" width="56" height="62" rx="8" fill="#FFFFFF" stroke="#5C6BC0" stroke-width="2"/>
+  <rect x="24" y="28" width="56" height="16" rx="6" fill="#FF6500"/>
+  <text x="52" y="39" font-family="Arial, sans-serif" font-size="8" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7 DÍAS</text>
+  <circle cx="38" cy="56" r="4" fill="#10B981"/>
+  <circle cx="52" cy="56" r="4" fill="#10B981"/>
+  <circle cx="66" cy="56" r="4" fill="#10B981"/>
+  <circle cx="38" cy="72" r="4" fill="#FFD54F"/>
+  <circle cx="52" cy="72" r="5" fill="#FF6500"/>
+  <!-- Escuadra y Compás de Geometría -->
+  <polygon points="100,92 148,92 100,40" fill="#4FC3F7" opacity="0.85" stroke="#0288D1" stroke-width="2"/>
+  <polygon points="108,84 130,84 108,60" fill="#E1F5FE"/>
+  <path d="M126 32 L114 86 M126 32 L140 86" stroke="#37474F" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="126" cy="30" r="5" fill="#FFB300" stroke="#E65100" stroke-width="1.5"/>
+  <!-- Moneda Meta -->
+  <circle cx="90" cy="108" r="14" fill="url(#gold301a)" stroke="#E65100" stroke-width="1.5"/>
+  <text x="90" y="113" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#B45309" text-anchor="middle">$</text>
+</svg>

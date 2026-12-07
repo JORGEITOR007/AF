@@ -1,0 +1,83 @@
+/* ==========================================================================
+   AVENTURA FINANCIERA — CHARACTERS.CSS
+   Diálogos, Retratos de Personajes, Globos de Conversación y Expresiones
+   ========================================================================== */
+
+.dialogue-modal-wrap {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 780px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface-card);
+  border: 3.5px solid var(--border-highlight);
+  border-radius: 28px;
+  padding: 22px 26px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 100vmax rgba(7, 18, 36, 0.55), var(--shadow-glow-orange);
+  z-index: 4800;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  animation: slideUpDialogue 0.25s ease-out;
+}
+
+body.dark-theme .dialogue-modal-wrap {
+  background: var(--surface-card);
+  border-color: var(--border-subtle);
+}
+
+@keyframes slideUpDialogue {
+  from { transform: translate(-50%, -46%) scale(0.95); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+.dialogue-avatar-stage {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialogue-avatar-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  animation: dialogueHeadBob 2s ease-in-out infinite;
+}
+
+@keyframes dialogueHeadBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.dialogue-body {
+  flex-grow: 1;
+}
+
+.dialogue-speaker-name {
+  font-family: var(--font-game);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--orange-accent);
+  margin-bottom: 4px;
+}
+
+.dialogue-text {
+  font-size: 1.05rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.dialogue-actions-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}

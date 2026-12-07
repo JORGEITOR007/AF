@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="islGrass9" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#81C784"/>
+      <stop offset="100%" stop-color="#2E7D32"/>
+    </linearGradient>
+    <linearGradient id="islCliff9" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#66BB6A"/>
+      <stop offset="60%" stop-color="#388E3C"/>
+      <stop offset="100%" stop-color="#1B5E20"/>
+    </linearGradient>
+    <filter id="islShadow9" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#1B5E20" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#islShadow9)">
+    <!-- Base -->
+    <ellipse cx="100" cy="148" rx="72" ry="16" fill="#C8E6C9" opacity="0.45"/>
+    <ellipse cx="100" cy="144" rx="58" ry="11" fill="#E8F5E9" opacity="0.6"/>
+
+    <!-- Rock Cliff -->
+    <path d="M28 92 Q100 80 172 92 L146 136 Q100 156 50 136 Z" fill="url(#islCliff9)"/>
+
+    <!-- Island Top -->
+    <ellipse cx="100" cy="92" rx="70" ry="24" fill="url(#islGrass9)"/>
+
+    <!-- The Great Money Tree of Compound Interest (Left) -->
+    <!-- Trunk -->
+    <path d="M60 92 Q55 65 62 48 Q64 45 68 44" stroke="#6D4C41" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M62 48 Q50 38 46 36" stroke="#6D4C41" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <!-- Foliage / Golden Fruit Leaves -->
+    <circle cx="58" cy="36" r="18" fill="#4CAF50"/>
+    <circle cx="44" cy="34" r="14" fill="#66BB6A"/>
+    <circle cx="72" cy="34" r="15" fill="#81C784"/>
+    <circle cx="58" cy="22" r="14" fill="#A5D6A7"/>
+    <!-- Golden Fruit / Coins growing on the tree -->
+    <circle cx="50" cy="30" r="4.5" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+    <circle cx="68" cy="30" r="4.5" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+    <circle cx="56" cy="42" r="4" fill="#FFD54F" stroke="#FF8F00" stroke-width="1"/>
+    <circle cx="62" cy="18" r="4" fill="#FFF176" stroke="#FF8F00" stroke-width="1"/>
+
+    <!-- Eco Windmill of Sustainable Growth (Right) -->
+    <!-- Tower -->
+    <polygon points="126,88 132,46 142,46 148,88" fill="#ECEFF1" stroke="#90A4AE" stroke-width="1.5"/>
+    <polygon points="130,46 137,36 144,46" fill="#D32F2F"/>
+    <!-- Rotor blades -->
+    <circle cx="137" cy="48" r="3.5" fill="#37474F"/>
+    <ellipse cx="137" cy="30" rx="3" ry="14" fill="#81D4FA" stroke="#0288D1" stroke-width="1"/>
+    <ellipse cx="137" cy="66" rx="3" ry="14" fill="#81D4FA" stroke="#0288D1" stroke-width="1"/>
+    <ellipse cx="119" cy="48" rx="14" ry="3" fill="#81D4FA" stroke="#0288D1" stroke-width="1"/>
+    <ellipse cx="155" cy="48" rx="14" ry="3" fill="#81D4FA" stroke="#0288D1" stroke-width="1"/>
+
+    <!-- Brass Telescope pointing towards the stars (Long term vision) -->
+    <line x1="94" y1="88" x2="102" y2="76" stroke="#455A64" stroke-width="3" stroke-linecap="round"/>
+    <line x1="106" y1="88" x2="102" y2="76" stroke="#455A64" stroke-width="3" stroke-linecap="round"/>
+    <path d="M96 80 L114 62" stroke="#FFB300" stroke-width="5" stroke-linecap="round"/>
+    <path d="M112 64 L120 56" stroke="#FFA000" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Seedling with coin leaves on the grass -->
+    <path d="M84 94 Q88 88 86 84" stroke="#4CAF50" stroke-width="2" fill="none"/>
+    <circle cx="86" cy="83" r="3" fill="#FFD54F"/>
+  </g>
+</svg>

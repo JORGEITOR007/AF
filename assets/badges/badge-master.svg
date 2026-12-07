@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="diamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="35%" stop-color="#80D8FF"/>
+      <stop offset="70%" stop-color="#00B0FF"/>
+      <stop offset="100%" stop-color="#2979FF"/>
+    </linearGradient>
+    <filter id="badgeShad5" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <g filter="url(#badgeShad5)">
+    <!-- Gold / Royal Ribbon -->
+    <path d="M26 44 L26 72 L36 64 L46 72 L46 44" fill="#FFA000"/>
+    <!-- Outer Star Burst -->
+    <circle cx="40" cy="38" r="28" fill="url(#diamGrad)" stroke="#FFD54F" stroke-width="3"/>
+    <circle cx="40" cy="38" r="23" fill="#FFFFFF" opacity="0.3"/>
+    <!-- Crown / Diamond of Master -->
+    <polygon points="28,42 32,30 40,36 48,30 52,42" fill="#FFD54F" stroke="#FF8F00" stroke-width="1.5"/>
+    <circle cx="32" cy="28" r="2" fill="#FF1744"/>
+    <circle cx="40" cy="33" r="2.5" fill="#00E676"/>
+    <circle cx="48" cy="28" r="2" fill="#2979FF"/>
+    <rect x="28" y="42" width="24" height="4" rx="1" fill="#FF8F00"/>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" width="180" height="140">
+  <defs>
+    <linearGradient id="bg303" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="164" height="124" rx="22" fill="url(#bg303)" stroke="#0288D1" stroke-width="2.5"/>
+  <!-- Sobre 1: 50% Necesidades -->
+  <rect x="16" y="38" width="46" height="64" rx="6" fill="#FFFFFF" stroke="#00BCD4" stroke-width="2.5"/>
+  <polygon points="16,38 62,38 39,58" fill="#B2EBF2" stroke="#00BCD4" stroke-width="1.5"/>
+  <rect x="22" y="72" width="34" height="16" rx="4" fill="#00BCD4"/>
+  <text x="39" y="83" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">50%</text>
+  <!-- Sobre 2: 30% Gustos -->
+  <rect x="67" y="38" width="46" height="64" rx="6" fill="#FFFFFF" stroke="#4CAF50" stroke-width="2.5"/>
+  <polygon points="67,38 113,38 90,58" fill="#C8E6C9" stroke="#4CAF50" stroke-width="1.5"/>
+  <rect x="73" y="72" width="34" height="16" rx="4" fill="#4CAF50"/>
+  <text x="90" y="83" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">30%</text>
+  <!-- Sobre 3: 20% Ahorro -->
+  <rect x="118" y="38" width="46" height="64" rx="6" fill="#FFFFFF" stroke="#FF9800" stroke-width="2.5"/>
+  <polygon points="118,38 164,38 141,58" fill="#FFE0B2" stroke="#FF9800" stroke-width="1.5"/>
+  <rect x="124" y="72" width="34" height="16" rx="4" fill="#FF9800"/>
+  <text x="141" y="83" font-family="Arial, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF" text-anchor="middle">20%</text>
+</svg>

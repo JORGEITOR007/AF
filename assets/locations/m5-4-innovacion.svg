@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM5_4" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#37474F"/>
+      <stop offset="100%" stop-color="#102027"/>
+    </linearGradient>
+    <linearGradient id="holoDome" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E040FB"/>
+      <stop offset="50%" stop-color="#7C4DFF"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+    <filter id="locShM5_4" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#0D47A1" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM5_4)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#80DEEA" opacity="0.4"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM5_4)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#263238"/>
+
+    <!-- Futuristic Bioclimatic Dome / Innovation Hub -->
+    <path d="M60 98 Q100 46 140 98 Z" fill="url(#holoDome)" opacity="0.85" stroke="#E040FB" stroke-width="1.5"/>
+
+    <!-- Geodesic Triangle Lines on Dome -->
+    <line x1="100" y1="58" x2="100" y2="98" stroke="#FFF" stroke-width="1" opacity="0.7"/>
+    <line x1="80" y1="74" x2="100" y2="74" stroke="#FFF" stroke-width="1" opacity="0.7"/>
+    <line x1="100" y1="74" x2="120" y2="74" stroke="#FFF" stroke-width="1" opacity="0.7"/>
+    <line x1="100" y1="58" x2="80" y2="74" stroke="#FFF" stroke-width="1" opacity="0.7"/>
+    <line x1="100" y1="58" x2="120" y2="74" stroke="#FFF" stroke-width="1" opacity="0.7"/>
+
+    <!-- Glowing Antenna with Floating Ring -->
+    <line x1="100" y1="58" x2="100" y2="34" stroke="#00E5FF" stroke-width="2"/>
+    <ellipse cx="100" cy="38" rx="8" ry="3" fill="none" stroke="#E040FB" stroke-width="1.5"/>
+    <circle cx="100" cy="34" r="2.5" fill="#FFF"/>
+
+    <!-- Base Pods / Labs around Dome -->
+    <ellipse cx="64" cy="94" rx="10" ry="7" fill="#37474F" stroke="#00E5FF" stroke-width="1"/>
+    <ellipse cx="136" cy="94" rx="10" ry="7" fill="#37474F" stroke="#00E5FF" stroke-width="1"/>
+  </g>
+</svg>

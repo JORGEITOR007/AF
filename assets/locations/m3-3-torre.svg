@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="cliffM3_3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5C6BC0"/>
+      <stop offset="100%" stop-color="#1A237E"/>
+    </linearGradient>
+    <filter id="locShM3_3" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#1A237E" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <g filter="url(#locShM3_3)">
+    <ellipse cx="100" cy="148" rx="68" ry="14" fill="#C5CAE9" opacity="0.6"/>
+    <path d="M34 98 Q100 86 166 98 L146 140 Q100 156 54 140 Z" fill="url(#cliffM3_3)"/>
+    <ellipse cx="100" cy="98" rx="66" ry="20" fill="#81C784"/>
+
+    <!-- The Tall Stepped Budget Tower (50/30/20) -->
+    <!-- Base Level: 50% Necesidades (Cyan) -->
+    <rect x="80" y="74" width="40" height="28" fill="#E0F7FA" stroke="#00BCD4" stroke-width="1.5"/>
+    <rect x="84" y="80" width="32" height="6" fill="#00BCD4"/>
+    <text x="100" y="85" font-family="Arial" font-size="5" font-weight="bold" fill="#FFF" text-anchor="middle">50% NECESIDADES</text>
+
+    <!-- Mid Level: 30% Gustos (Green) -->
+    <rect x="86" y="52" width="28" height="22" fill="#E8F5E9" stroke="#4CAF50" stroke-width="1.5"/>
+    <rect x="88" y="58" width="24" height="6" fill="#4CAF50"/>
+    <text x="100" y="63" font-family="Arial" font-size="5" font-weight="bold" fill="#FFF" text-anchor="middle">30% GUSTOS</text>
+
+    <!-- Top Level: 20% Ahorro (Orange & Gold) -->
+    <rect x="91" y="34" width="18" height="18" fill="#FFF3E0" stroke="#FF9800" stroke-width="1.5"/>
+    <rect x="92" y="38" width="16" height="5" fill="#FF9800"/>
+    <text x="100" y="42" font-family="Arial" font-size="4" font-weight="bold" fill="#FFF" text-anchor="middle">20%</text>
+
+    <!-- Golden Spire & Star on Crown -->
+    <polygon points="88,34 112,34 100,20" fill="#FFD54F" stroke="#FFA000" stroke-width="1"/>
+    <circle cx="100" cy="18" r="3.5" fill="#FFC107"/>
+
+    <!-- Clock / Gauge on Tower Base -->
+    <circle cx="100" cy="92" r="5" fill="#FFFFFF" stroke="#00838F" stroke-width="1"/>
+    <line x1="100" y1="92" x2="100" y2="89" stroke="#00838F" stroke-width="1"/>
+    <line x1="100" y1="92" x2="102" y2="92" stroke="#00838F" stroke-width="1"/>
+  </g>
+</svg>

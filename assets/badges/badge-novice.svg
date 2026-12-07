@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+  <defs>
+    <linearGradient id="bronzeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D7CCC8"/>
+      <stop offset="40%" stop-color="#A1887F"/>
+      <stop offset="80%" stop-color="#8D6E63"/>
+      <stop offset="100%" stop-color="#4E342E"/>
+    </linearGradient>
+    <filter id="badgeShad" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#badgeShad)">
+    <!-- Ribbon -->
+    <path d="M26 44 L26 72 L36 64 L46 72 L46 44" fill="#3E2723" opacity="0.8"/>
+    <!-- Outer Medallion -->
+    <circle cx="40" cy="38" r="28" fill="url(#bronzeGrad)" stroke="#5D4037" stroke-width="2.5"/>
+    <circle cx="40" cy="38" r="23" fill="#D7CCC8" stroke="#8D6E63" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <!-- Icon / Sprout symbol -->
+    <path d="M40 48 V34 M40 38 Q32 30 30 40 Q38 42 40 38 M40 34 Q48 26 50 36 Q42 38 40 34" fill="#689F38" stroke="#33691E" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
